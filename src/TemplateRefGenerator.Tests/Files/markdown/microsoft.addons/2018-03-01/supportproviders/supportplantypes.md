@@ -39,7 +39,7 @@ resource symbolicname 'Microsoft.Addons/supportProviders/supportPlanTypes@2018-0
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | 'Advanced', 'Essential', 'Standard' |
+| name | Yes | The resource name | `'Advanced'`, `'Essential'`, `'Standard'` |
 | parent | No | In Bicep, you can specify the parent resource for a child resource. You only need to add this property when the child resource is declared outside of the parent resource.<br /><br />For more information, see [Child resource outside parent resource](/azure/azure-resource-manager/bicep/child-resource-name-type#outside-parent-resource). | Symbolic name for resource of type: supportProviders |
 
 
@@ -72,9 +72,9 @@ To create a Microsoft.Addons/supportProviders/supportPlanTypes resource, add the
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| apiVersion | Yes | The api version | '2018-03-01' |
-| name | Yes | The resource name | 'Advanced', 'Essential', 'Standard' |
-| type | Yes | The resource type | 'Microsoft.Addons/supportProviders/supportPlanTypes' |
+| apiVersion | Yes | The api version | `'2018-03-01'` |
+| name | Yes | The resource name | `'Advanced'`, `'Essential'`, `'Standard'` |
+| type | Yes | The resource type | `'Microsoft.Addons/supportProviders/supportPlanTypes'` |
 
 
 ::: zone-end
@@ -105,8 +105,8 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | 'Advanced', 'Essential', 'Standard' |
-| type | Yes | The resource type | "Microsoft.Addons/supportProviders/supportPlanTypes@2018-03-01" |
+| name | Yes | The resource name | `'Advanced'`, `'Essential'`, `'Standard'` |
+| type | Yes | The resource type | `"Microsoft.Addons/supportProviders/supportPlanTypes@2018-03-01"` |
 | parent_id | No | The ID of the resource that is the parent for this resource. | ID for resource of type: supportProviders |
 
 

@@ -130,73 +130,73 @@ resource symbolicname 'Microsoft.CostManagement/exports@2019-01-01' = {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | string |
-| properties | No | The properties of the export. | [ExportProperties](#exportproperties) |
+| name | Yes | The resource name | `string` |
+| properties | No | The properties of the export. | [`ExportProperties`](#exportproperties) |
 | scope | No | Use when creating a resource at a scope that is different than the deployment scope. | Set this property to the symbolic name of a resource to apply the [extension resource](/azure/azure-resource-manager/bicep/scope-extension-resources). |
 
 ### ExportDeliveryDestination
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| container | Yes | The name of the container where exports will be uploaded. | string |
-| resourceId | Yes | The resource id of the storage account where exports will be delivered. | string |
-| rootFolderPath | No | The name of the directory where exports will be uploaded. | string |
+| container | Yes | The name of the container where exports will be uploaded. | `string` |
+| resourceId | Yes | The resource id of the storage account where exports will be delivered. | `string` |
+| rootFolderPath | No | The name of the directory where exports will be uploaded. | `string` |
 
 ### ExportDeliveryInfo
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| destination | Yes | Has destination for the export being delivered. | [ExportDeliveryDestination](#exportdeliverydestination) |
+| destination | Yes | Has destination for the export being delivered. | [`ExportDeliveryDestination`](#exportdeliverydestination) |
 
 ### ExportProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| definition | Yes | Has definition for the export. | [QueryDefinition](#querydefinition) |
-| deliveryInfo | Yes | Has delivery information for the export. | [ExportDeliveryInfo](#exportdeliveryinfo) |
-| format | No | The format of the export being delivered. | 'Csv' |
-| schedule | No | Has schedule information for the export. | [ExportSchedule](#exportschedule) |
+| definition | Yes | Has definition for the export. | [`QueryDefinition`](#querydefinition) |
+| deliveryInfo | Yes | Has delivery information for the export. | [`ExportDeliveryInfo`](#exportdeliveryinfo) |
+| format | No | The format of the export being delivered. | `'Csv'` |
+| schedule | No | Has schedule information for the export. | [`ExportSchedule`](#exportschedule) |
 
 ### ExportRecurrencePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date of recurrence. | string |
-| to | No | The end date of recurrence. | string |
+| from | Yes | The start date of recurrence. | `string` |
+| to | No | The end date of recurrence. | `string` |
 
 ### ExportSchedule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| recurrence | Yes | The schedule recurrence. | 'Annually', 'Daily', 'Monthly', 'Weekly' |
-| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [ExportRecurrencePeriod](#exportrecurrenceperiod) |
-| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | 'Active', 'Inactive' |
+| recurrence | Yes | The schedule recurrence. | `'Annually'`, `'Daily'`, `'Monthly'`, `'Weekly'` |
+| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [`ExportRecurrencePeriod`](#exportrecurrenceperiod) |
+| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | `'Active'`, `'Inactive'` |
 
 ### QueryAggregation
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| function | Yes | The name of the aggregation function to use. | 'Sum' |
-| name | Yes | The name of the column to aggregate. | string |
+| function | Yes | The name of the aggregation function to use. | `'Sum'` |
+| name | Yes | The name of the column to aggregate. | `string` |
 
 ### QueryComparisonExpression
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to use in comparison. | string |
-| operator | Yes | The operator to use for comparison. | 'In' |
-| values | Yes | Array of values to use for comparison | string[] |
+| name | Yes | The name of the column to use in comparison. | `string` |
+| operator | Yes | The operator to use for comparison. | `'In'` |
+| values | Yes | Array of values to use for comparison | `string[]` |
 
 ### QueryDataset
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [QueryDatasetAggregation](#querydatasetaggregation) |
-| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [QueryDatasetConfiguration](#querydatasetconfiguration) |
-| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [QueryFilter](#queryfilter) |
-| granularity | No | The granularity of rows in the query. | 'Daily', 'Hourly' |
-| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [QueryGrouping](#querygrouping)[] |
-| sorting | No | Array of sorting by columns in query. | [QuerySortingConfiguration](#querysortingconfiguration)[] |
+| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [`QueryDatasetAggregation`](#querydatasetaggregation) |
+| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [`QueryDatasetConfiguration`](#querydatasetconfiguration) |
+| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [`QueryFilter`](#queryfilter) |
+| granularity | No | The granularity of rows in the query. | `'Daily'`, `'Hourly'` |
+| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [`QueryGrouping[]`](#querygrouping) |
+| sorting | No | Array of sorting by columns in query. | [`QuerySortingConfiguration[]`](#querysortingconfiguration) |
 
 ### QueryDatasetAggregation
 
@@ -207,47 +207,47 @@ resource symbolicname 'Microsoft.CostManagement/exports@2019-01-01' = {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | string[] |
+| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | `string[]` |
 
 ### QueryDefinition
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | 'BillingMonthToDate', 'Custom', 'MonthToDate', 'TheLastBillingMonth', 'TheLastMonth', 'TheLastWeek', 'TheLastYear', 'WeekToDate', 'YearToDate' |
-| type | Yes | The type of the query. | 'Usage' |
-| dataset | No | Has definition for data in this query. | [QueryDataset](#querydataset) |
-| timePeriod | No | Has time period for pulling data for the query. | [QueryTimePeriod](#querytimeperiod) |
+| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | `'BillingMonthToDate'`, `'Custom'`, `'MonthToDate'`, `'TheLastBillingMonth'`, `'TheLastMonth'`, `'TheLastWeek'`, `'TheLastYear'`, `'WeekToDate'`, `'YearToDate'` |
+| type | Yes | The type of the query. | `'Usage'` |
+| dataset | No | Has definition for data in this query. | [`QueryDataset`](#querydataset) |
+| timePeriod | No | Has time period for pulling data for the query. | [`QueryTimePeriod`](#querytimeperiod) |
 
 ### QueryFilter
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| and | No | The logical "AND" expression. Must have at least 2 items. | [QueryFilter](#queryfilter)[] |
-| dimension | No | Has comparison expression for a dimension | [QueryComparisonExpression](#querycomparisonexpression) |
-| not | No | The logical "NOT" expression. | [QueryFilter](#queryfilter) |
-| or | No | The logical "OR" expression. Must have at least 2 items. | [QueryFilter](#queryfilter)[] |
-| tag | No | Has comparison expression for a tag | [QueryComparisonExpression](#querycomparisonexpression) |
+| and | No | The logical "AND" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter) |
+| dimension | No | Has comparison expression for a dimension | [`QueryComparisonExpression`](#querycomparisonexpression) |
+| not | No | The logical "NOT" expression. | [`QueryFilter`](#queryfilter) |
+| or | No | The logical "OR" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter) |
+| tag | No | Has comparison expression for a tag | [`QueryComparisonExpression`](#querycomparisonexpression) |
 
 ### QueryGrouping
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to group. | string |
-| type | Yes | Has type of the column to group. | 'Dimension', 'Tag' |
+| name | Yes | The name of the column to group. | `string` |
+| type | Yes | Has type of the column to group. | `'Dimension'`, `'Tag'` |
 
 ### QuerySortingConfiguration
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | No | The name of the column to use in sorting. | string |
-| querySortingDirection | No | The sorting direction | 'Ascending', 'Descending' |
+| name | No | The name of the column to use in sorting. | `string` |
+| querySortingDirection | No | The sorting direction | `'Ascending'`, `'Descending'` |
 
 ### QueryTimePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date to pull data from. | string |
-| to | Yes | The end date to pull data to. | string |
+| from | Yes | The start date to pull data from. | `string` |
+| to | Yes | The end date to pull data to. | `string` |
 
 
 ::: zone-end
@@ -348,74 +348,74 @@ To create a Microsoft.CostManagement/exports resource, add the following JSON to
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| apiVersion | Yes | The api version | '2019-01-01' |
-| name | Yes | The resource name | string |
-| type | Yes | The resource type | 'Microsoft.CostManagement/exports' |
-| properties | No | The properties of the export. | [ExportProperties](#exportproperties-1) |
+| apiVersion | Yes | The api version | `'2019-01-01'` |
+| name | Yes | The resource name | `string` |
+| type | Yes | The resource type | `'Microsoft.CostManagement/exports'` |
+| properties | No | The properties of the export. | [`ExportProperties`](#exportproperties-1) |
 
 ### ExportDeliveryDestination
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| container | Yes | The name of the container where exports will be uploaded. | string |
-| resourceId | Yes | The resource id of the storage account where exports will be delivered. | string |
-| rootFolderPath | No | The name of the directory where exports will be uploaded. | string |
+| container | Yes | The name of the container where exports will be uploaded. | `string` |
+| resourceId | Yes | The resource id of the storage account where exports will be delivered. | `string` |
+| rootFolderPath | No | The name of the directory where exports will be uploaded. | `string` |
 
 ### ExportDeliveryInfo
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| destination | Yes | Has destination for the export being delivered. | [ExportDeliveryDestination](#exportdeliverydestination-1) |
+| destination | Yes | Has destination for the export being delivered. | [`ExportDeliveryDestination`](#exportdeliverydestination-1) |
 
 ### ExportProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| definition | Yes | Has definition for the export. | [QueryDefinition](#querydefinition-1) |
-| deliveryInfo | Yes | Has delivery information for the export. | [ExportDeliveryInfo](#exportdeliveryinfo-1) |
-| format | No | The format of the export being delivered. | 'Csv' |
-| schedule | No | Has schedule information for the export. | [ExportSchedule](#exportschedule-1) |
+| definition | Yes | Has definition for the export. | [`QueryDefinition`](#querydefinition-1) |
+| deliveryInfo | Yes | Has delivery information for the export. | [`ExportDeliveryInfo`](#exportdeliveryinfo-1) |
+| format | No | The format of the export being delivered. | `'Csv'` |
+| schedule | No | Has schedule information for the export. | [`ExportSchedule`](#exportschedule-1) |
 
 ### ExportRecurrencePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date of recurrence. | string |
-| to | No | The end date of recurrence. | string |
+| from | Yes | The start date of recurrence. | `string` |
+| to | No | The end date of recurrence. | `string` |
 
 ### ExportSchedule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| recurrence | Yes | The schedule recurrence. | 'Annually', 'Daily', 'Monthly', 'Weekly' |
-| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [ExportRecurrencePeriod](#exportrecurrenceperiod-1) |
-| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | 'Active', 'Inactive' |
+| recurrence | Yes | The schedule recurrence. | `'Annually'`, `'Daily'`, `'Monthly'`, `'Weekly'` |
+| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [`ExportRecurrencePeriod`](#exportrecurrenceperiod-1) |
+| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | `'Active'`, `'Inactive'` |
 
 ### QueryAggregation
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| function | Yes | The name of the aggregation function to use. | 'Sum' |
-| name | Yes | The name of the column to aggregate. | string |
+| function | Yes | The name of the aggregation function to use. | `'Sum'` |
+| name | Yes | The name of the column to aggregate. | `string` |
 
 ### QueryComparisonExpression
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to use in comparison. | string |
-| operator | Yes | The operator to use for comparison. | 'In' |
-| values | Yes | Array of values to use for comparison | string[] |
+| name | Yes | The name of the column to use in comparison. | `string` |
+| operator | Yes | The operator to use for comparison. | `'In'` |
+| values | Yes | Array of values to use for comparison | `string[]` |
 
 ### QueryDataset
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [QueryDatasetAggregation](#querydatasetaggregation-1) |
-| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [QueryDatasetConfiguration](#querydatasetconfiguration-1) |
-| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [QueryFilter](#queryfilter-1) |
-| granularity | No | The granularity of rows in the query. | 'Daily', 'Hourly' |
-| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [QueryGrouping](#querygrouping-1)[] |
-| sorting | No | Array of sorting by columns in query. | [QuerySortingConfiguration](#querysortingconfiguration-1)[] |
+| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [`QueryDatasetAggregation`](#querydatasetaggregation-1) |
+| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [`QueryDatasetConfiguration`](#querydatasetconfiguration-1) |
+| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [`QueryFilter`](#queryfilter-1) |
+| granularity | No | The granularity of rows in the query. | `'Daily'`, `'Hourly'` |
+| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [`QueryGrouping[]`](#querygrouping-1) |
+| sorting | No | Array of sorting by columns in query. | [`QuerySortingConfiguration[]`](#querysortingconfiguration-1) |
 
 ### QueryDatasetAggregation
 
@@ -426,47 +426,47 @@ To create a Microsoft.CostManagement/exports resource, add the following JSON to
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | string[] |
+| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | `string[]` |
 
 ### QueryDefinition
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | 'BillingMonthToDate', 'Custom', 'MonthToDate', 'TheLastBillingMonth', 'TheLastMonth', 'TheLastWeek', 'TheLastYear', 'WeekToDate', 'YearToDate' |
-| type | Yes | The type of the query. | 'Usage' |
-| dataset | No | Has definition for data in this query. | [QueryDataset](#querydataset-1) |
-| timePeriod | No | Has time period for pulling data for the query. | [QueryTimePeriod](#querytimeperiod-1) |
+| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | `'BillingMonthToDate'`, `'Custom'`, `'MonthToDate'`, `'TheLastBillingMonth'`, `'TheLastMonth'`, `'TheLastWeek'`, `'TheLastYear'`, `'WeekToDate'`, `'YearToDate'` |
+| type | Yes | The type of the query. | `'Usage'` |
+| dataset | No | Has definition for data in this query. | [`QueryDataset`](#querydataset-1) |
+| timePeriod | No | Has time period for pulling data for the query. | [`QueryTimePeriod`](#querytimeperiod-1) |
 
 ### QueryFilter
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| and | No | The logical "AND" expression. Must have at least 2 items. | [QueryFilter](#queryfilter-1)[] |
-| dimension | No | Has comparison expression for a dimension | [QueryComparisonExpression](#querycomparisonexpression-1) |
-| not | No | The logical "NOT" expression. | [QueryFilter](#queryfilter-1) |
-| or | No | The logical "OR" expression. Must have at least 2 items. | [QueryFilter](#queryfilter-1)[] |
-| tag | No | Has comparison expression for a tag | [QueryComparisonExpression](#querycomparisonexpression-1) |
+| and | No | The logical "AND" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter-1) |
+| dimension | No | Has comparison expression for a dimension | [`QueryComparisonExpression`](#querycomparisonexpression-1) |
+| not | No | The logical "NOT" expression. | [`QueryFilter`](#queryfilter-1) |
+| or | No | The logical "OR" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter-1) |
+| tag | No | Has comparison expression for a tag | [`QueryComparisonExpression`](#querycomparisonexpression-1) |
 
 ### QueryGrouping
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to group. | string |
-| type | Yes | Has type of the column to group. | 'Dimension', 'Tag' |
+| name | Yes | The name of the column to group. | `string` |
+| type | Yes | Has type of the column to group. | `'Dimension'`, `'Tag'` |
 
 ### QuerySortingConfiguration
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | No | The name of the column to use in sorting. | string |
-| querySortingDirection | No | The sorting direction | 'Ascending', 'Descending' |
+| name | No | The name of the column to use in sorting. | `string` |
+| querySortingDirection | No | The sorting direction | `'Ascending'`, `'Descending'` |
 
 ### QueryTimePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date to pull data from. | string |
-| to | Yes | The end date to pull data to. | string |
+| from | Yes | The start date to pull data from. | `string` |
+| to | Yes | The end date to pull data to. | `string` |
 
 
 ::: zone-end
@@ -692,74 +692,74 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | string |
-| parent_id | Yes | The ID of the resource to apply this extension resource to. | string |
-| type | Yes | The resource type | "Microsoft.CostManagement/exports@2019-01-01" |
-| properties | No | The properties of the export. | [ExportProperties](#exportproperties-2) |
+| name | Yes | The resource name | `string` |
+| parent_id | Yes | The ID of the resource to apply this extension resource to. | `string` |
+| type | Yes | The resource type | `"Microsoft.CostManagement/exports@2019-01-01"` |
+| properties | No | The properties of the export. | [`ExportProperties`](#exportproperties-2) |
 
 ### ExportDeliveryDestination
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| container | Yes | The name of the container where exports will be uploaded. | string |
-| resourceId | Yes | The resource id of the storage account where exports will be delivered. | string |
-| rootFolderPath | No | The name of the directory where exports will be uploaded. | string |
+| container | Yes | The name of the container where exports will be uploaded. | `string` |
+| resourceId | Yes | The resource id of the storage account where exports will be delivered. | `string` |
+| rootFolderPath | No | The name of the directory where exports will be uploaded. | `string` |
 
 ### ExportDeliveryInfo
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| destination | Yes | Has destination for the export being delivered. | [ExportDeliveryDestination](#exportdeliverydestination-2) |
+| destination | Yes | Has destination for the export being delivered. | [`ExportDeliveryDestination`](#exportdeliverydestination-2) |
 
 ### ExportProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| definition | Yes | Has definition for the export. | [QueryDefinition](#querydefinition-2) |
-| deliveryInfo | Yes | Has delivery information for the export. | [ExportDeliveryInfo](#exportdeliveryinfo-2) |
-| format | No | The format of the export being delivered. | 'Csv' |
-| schedule | No | Has schedule information for the export. | [ExportSchedule](#exportschedule-2) |
+| definition | Yes | Has definition for the export. | [`QueryDefinition`](#querydefinition-2) |
+| deliveryInfo | Yes | Has delivery information for the export. | [`ExportDeliveryInfo`](#exportdeliveryinfo-2) |
+| format | No | The format of the export being delivered. | `'Csv'` |
+| schedule | No | Has schedule information for the export. | [`ExportSchedule`](#exportschedule-2) |
 
 ### ExportRecurrencePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date of recurrence. | string |
-| to | No | The end date of recurrence. | string |
+| from | Yes | The start date of recurrence. | `string` |
+| to | No | The end date of recurrence. | `string` |
 
 ### ExportSchedule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| recurrence | Yes | The schedule recurrence. | 'Annually', 'Daily', 'Monthly', 'Weekly' |
-| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [ExportRecurrencePeriod](#exportrecurrenceperiod-2) |
-| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | 'Active', 'Inactive' |
+| recurrence | Yes | The schedule recurrence. | `'Annually'`, `'Daily'`, `'Monthly'`, `'Weekly'` |
+| recurrencePeriod | No | Has start and end date of the recurrence. The start date must be in future. If present, the end date must be greater than start date. | [`ExportRecurrencePeriod`](#exportrecurrenceperiod-2) |
+| status | No | The status of the schedule. Whether active or not. If inactive, the export's scheduled execution is paused. | `'Active'`, `'Inactive'` |
 
 ### QueryAggregation
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| function | Yes | The name of the aggregation function to use. | 'Sum' |
-| name | Yes | The name of the column to aggregate. | string |
+| function | Yes | The name of the aggregation function to use. | `'Sum'` |
+| name | Yes | The name of the column to aggregate. | `string` |
 
 ### QueryComparisonExpression
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to use in comparison. | string |
-| operator | Yes | The operator to use for comparison. | 'In' |
-| values | Yes | Array of values to use for comparison | string[] |
+| name | Yes | The name of the column to use in comparison. | `string` |
+| operator | Yes | The operator to use for comparison. | `'In'` |
+| values | Yes | Array of values to use for comparison | `string[]` |
 
 ### QueryDataset
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [QueryDatasetAggregation](#querydatasetaggregation-2) |
-| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [QueryDatasetConfiguration](#querydatasetconfiguration-2) |
-| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [QueryFilter](#queryfilter-2) |
-| granularity | No | The granularity of rows in the query. | 'Daily', 'Hourly' |
-| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [QueryGrouping](#querygrouping-2)[] |
-| sorting | No | Array of sorting by columns in query. | [QuerySortingConfiguration](#querysortingconfiguration-2)[] |
+| aggregation | No | Dictionary of aggregation expression to use in the query. The key of each item in the dictionary is the alias for the aggregated column. Query can have up to 2 aggregation clauses. | [`QueryDatasetAggregation`](#querydatasetaggregation-2) |
+| configuration | No | Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. | [`QueryDatasetConfiguration`](#querydatasetconfiguration-2) |
+| filter | No | The filter expression to use in the query. Please reference our Query API REST documentation for how to properly format the filter. | [`QueryFilter`](#queryfilter-2) |
+| granularity | No | The granularity of rows in the query. | `'Daily'`, `'Hourly'` |
+| grouping | No | Array of group by expression to use in the query. Query can have up to 2 group by clauses. | [`QueryGrouping[]`](#querygrouping-2) |
+| sorting | No | Array of sorting by columns in query. | [`QuerySortingConfiguration[]`](#querysortingconfiguration-2) |
 
 ### QueryDatasetAggregation
 
@@ -770,47 +770,47 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | string[] |
+| columns | No | Array of column names to be included in the query. Any valid query column name is allowed. If not provided, then query includes all columns. | `string[]` |
 
 ### QueryDefinition
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | 'BillingMonthToDate', 'Custom', 'MonthToDate', 'TheLastBillingMonth', 'TheLastMonth', 'TheLastWeek', 'TheLastYear', 'WeekToDate', 'YearToDate' |
-| type | Yes | The type of the query. | 'Usage' |
-| dataset | No | Has definition for data in this query. | [QueryDataset](#querydataset-2) |
-| timePeriod | No | Has time period for pulling data for the query. | [QueryTimePeriod](#querytimeperiod-2) |
+| timeframe | Yes | The time frame for pulling data for the query. If custom, then a specific time period must be provided. | `'BillingMonthToDate'`, `'Custom'`, `'MonthToDate'`, `'TheLastBillingMonth'`, `'TheLastMonth'`, `'TheLastWeek'`, `'TheLastYear'`, `'WeekToDate'`, `'YearToDate'` |
+| type | Yes | The type of the query. | `'Usage'` |
+| dataset | No | Has definition for data in this query. | [`QueryDataset`](#querydataset-2) |
+| timePeriod | No | Has time period for pulling data for the query. | [`QueryTimePeriod`](#querytimeperiod-2) |
 
 ### QueryFilter
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| and | No | The logical "AND" expression. Must have at least 2 items. | [QueryFilter](#queryfilter-2)[] |
-| dimension | No | Has comparison expression for a dimension | [QueryComparisonExpression](#querycomparisonexpression-2) |
-| not | No | The logical "NOT" expression. | [QueryFilter](#queryfilter-2) |
-| or | No | The logical "OR" expression. Must have at least 2 items. | [QueryFilter](#queryfilter-2)[] |
-| tag | No | Has comparison expression for a tag | [QueryComparisonExpression](#querycomparisonexpression-2) |
+| and | No | The logical "AND" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter-2) |
+| dimension | No | Has comparison expression for a dimension | [`QueryComparisonExpression`](#querycomparisonexpression-2) |
+| not | No | The logical "NOT" expression. | [`QueryFilter`](#queryfilter-2) |
+| or | No | The logical "OR" expression. Must have at least 2 items. | [`QueryFilter[]`](#queryfilter-2) |
+| tag | No | Has comparison expression for a tag | [`QueryComparisonExpression`](#querycomparisonexpression-2) |
 
 ### QueryGrouping
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The name of the column to group. | string |
-| type | Yes | Has type of the column to group. | 'Dimension', 'Tag' |
+| name | Yes | The name of the column to group. | `string` |
+| type | Yes | Has type of the column to group. | `'Dimension'`, `'Tag'` |
 
 ### QuerySortingConfiguration
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | No | The name of the column to use in sorting. | string |
-| querySortingDirection | No | The sorting direction | 'Ascending', 'Descending' |
+| name | No | The name of the column to use in sorting. | `string` |
+| querySortingDirection | No | The sorting direction | `'Ascending'`, `'Descending'` |
 
 ### QueryTimePeriod
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| from | Yes | The start date to pull data from. | string |
-| to | Yes | The end date to pull data to. | string |
+| from | Yes | The start date to pull data from. | `string` |
+| to | Yes | The end date to pull data to. | `string` |
 
 
 ::: zone-end

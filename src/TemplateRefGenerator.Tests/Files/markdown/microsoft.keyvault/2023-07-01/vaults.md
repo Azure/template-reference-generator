@@ -226,50 +226,50 @@ resource symbolicname 'Microsoft.KeyVault/vaults@2023-07-01' = {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| location | Yes | The supported Azure location where the key vault should be created. | string |
-| name | Yes | The resource name | string<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
-| properties | Yes | Properties of the vault | [VaultProperties](#vaultproperties) |
+| location | Yes | The supported Azure location where the key vault should be created. | `string` |
+| name | Yes | The resource name | `string`<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
+| properties | Yes | Properties of the vault | [`VaultProperties`](#vaultproperties) |
 | tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### AccessPolicyEntry
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | string |
-| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [Permissions](#permissions) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| applicationId | No | Application ID of the client making request on behalf of a principal | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | `string` |
+| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [`Permissions`](#permissions) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| applicationId | No | Application ID of the client making request on behalf of a principal | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
 
 ### IPRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | string |
+| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | `string` |
 
 ### NetworkRuleSet
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | 'AzureServices', 'None' |
-| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | 'Allow', 'Deny' |
-| ipRules | No | The list of IP address rules. | [IPRule](#iprule)[] |
-| virtualNetworkRules | No | The list of virtual network rules. | [VirtualNetworkRule](#virtualnetworkrule)[] |
+| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | `'AzureServices'`, `'None'` |
+| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | `'Allow'`, `'Deny'` |
+| ipRules | No | The list of IP address rules. | [`IPRule[]`](#iprule) |
+| virtualNetworkRules | No | The list of virtual network rules. | [`VirtualNetworkRule[]`](#virtualnetworkrule) |
 
 ### Permissions
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| certificates | No | Permissions to certificates | String array containing any of:<br />'all', 'backup', 'create', 'delete', 'deleteissuers', 'get', 'getissuers', 'import', 'list', 'listissuers', 'managecontacts', 'manageissuers', 'purge', 'recover', 'restore', 'setissuers', 'update' |
-| keys | No | Permissions to keys | String array containing any of:<br />'all', 'backup', 'create', 'decrypt', 'delete', 'encrypt', 'get', 'getrotationpolicy', 'import', 'list', 'purge', 'recover', 'release', 'restore', 'rotate', 'setrotationpolicy', 'sign', 'unwrapKey', 'update', 'verify', 'wrapKey' |
-| secrets | No | Permissions to secrets | String array containing any of:<br />'all', 'backup', 'delete', 'get', 'list', 'purge', 'recover', 'restore', 'set' |
-| storage | No | Permissions to storage accounts | String array containing any of:<br />'all', 'backup', 'delete', 'deletesas', 'get', 'getsas', 'list', 'listsas', 'purge', 'recover', 'regeneratekey', 'restore', 'set', 'setsas', 'update' |
+| certificates | No | Permissions to certificates | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'delete'`, `'deleteissuers'`, `'get'`, `'getissuers'`, `'import'`, `'list'`, `'listissuers'`, `'managecontacts'`, `'manageissuers'`, `'purge'`, `'recover'`, `'restore'`, `'setissuers'`, `'update'` |
+| keys | No | Permissions to keys | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'decrypt'`, `'delete'`, `'encrypt'`, `'get'`, `'getrotationpolicy'`, `'import'`, `'list'`, `'purge'`, `'recover'`, `'release'`, `'restore'`, `'rotate'`, `'setrotationpolicy'`, `'sign'`, `'unwrapKey'`, `'update'`, `'verify'`, `'wrapKey'` |
+| secrets | No | Permissions to secrets | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'get'`, `'list'`, `'purge'`, `'recover'`, `'restore'`, `'set'` |
+| storage | No | Permissions to storage accounts | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'deletesas'`, `'get'`, `'getsas'`, `'list'`, `'listsas'`, `'purge'`, `'recover'`, `'regeneratekey'`, `'restore'`, `'set'`, `'setsas'`, `'update'` |
 
 ### Sku
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| family | Yes | SKU family name | 'A' |
-| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | 'premium', 'standard' |
+| family | Yes | SKU family name | `'A'` |
+| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | `'premium'`, `'standard'` |
 
 ### VaultCreateOrUpdateParametersTags
 
@@ -280,28 +280,28 @@ resource symbolicname 'Microsoft.KeyVault/vaults@2023-07-01' = {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| sku | Yes | SKU details | [Sku](#sku) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [AccessPolicyEntry](#accesspolicyentry)[] |
-| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | 'default', 'recover' |
-| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | bool |
-| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | bool |
-| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | bool |
-| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | bool |
-| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | bool |
-| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | bool |
-| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [NetworkRuleSet](#networkruleset) |
-| provisioningState | No | Provisioning state of the vault. | 'RegisteringDns', 'Succeeded' |
-| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | string |
-| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | int |
-| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | string |
+| sku | Yes | SKU details | [`Sku`](#sku) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [`AccessPolicyEntry[]`](#accesspolicyentry) |
+| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | `'default'`, `'recover'` |
+| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | `bool` |
+| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | `bool` |
+| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | `bool` |
+| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | `bool` |
+| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | `bool` |
+| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | `bool` |
+| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [`NetworkRuleSet`](#networkruleset) |
+| provisioningState | No | Provisioning state of the vault. | `'RegisteringDns'`, `'Succeeded'` |
+| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | `string` |
+| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | `int` |
+| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | `string` |
 
 ### VirtualNetworkRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | string |
-| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | bool |
+| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | `string` |
+| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | `bool` |
 
 
 ::: zone-end
@@ -441,52 +441,52 @@ To create a Microsoft.KeyVault/vaults resource, add the following JSON to your t
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| apiVersion | Yes | The api version | '2023-07-01' |
-| location | Yes | The supported Azure location where the key vault should be created. | string |
-| name | Yes | The resource name | string<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
-| properties | Yes | Properties of the vault | [VaultProperties](#vaultproperties-1) |
-| type | Yes | The resource type | 'Microsoft.KeyVault/vaults' |
+| apiVersion | Yes | The api version | `'2023-07-01'` |
+| location | Yes | The supported Azure location where the key vault should be created. | `string` |
+| name | Yes | The resource name | `string`<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
+| properties | Yes | Properties of the vault | [`VaultProperties`](#vaultproperties-1) |
+| type | Yes | The resource type | `'Microsoft.KeyVault/vaults'` |
 | tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### AccessPolicyEntry
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | string |
-| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [Permissions](#permissions-1) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| applicationId | No | Application ID of the client making request on behalf of a principal | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | `string` |
+| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [`Permissions`](#permissions-1) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| applicationId | No | Application ID of the client making request on behalf of a principal | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
 
 ### IPRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | string |
+| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | `string` |
 
 ### NetworkRuleSet
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | 'AzureServices', 'None' |
-| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | 'Allow', 'Deny' |
-| ipRules | No | The list of IP address rules. | [IPRule](#iprule-1)[] |
-| virtualNetworkRules | No | The list of virtual network rules. | [VirtualNetworkRule](#virtualnetworkrule-1)[] |
+| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | `'AzureServices'`, `'None'` |
+| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | `'Allow'`, `'Deny'` |
+| ipRules | No | The list of IP address rules. | [`IPRule[]`](#iprule-1) |
+| virtualNetworkRules | No | The list of virtual network rules. | [`VirtualNetworkRule[]`](#virtualnetworkrule-1) |
 
 ### Permissions
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| certificates | No | Permissions to certificates | String array containing any of:<br />'all', 'backup', 'create', 'delete', 'deleteissuers', 'get', 'getissuers', 'import', 'list', 'listissuers', 'managecontacts', 'manageissuers', 'purge', 'recover', 'restore', 'setissuers', 'update' |
-| keys | No | Permissions to keys | String array containing any of:<br />'all', 'backup', 'create', 'decrypt', 'delete', 'encrypt', 'get', 'getrotationpolicy', 'import', 'list', 'purge', 'recover', 'release', 'restore', 'rotate', 'setrotationpolicy', 'sign', 'unwrapKey', 'update', 'verify', 'wrapKey' |
-| secrets | No | Permissions to secrets | String array containing any of:<br />'all', 'backup', 'delete', 'get', 'list', 'purge', 'recover', 'restore', 'set' |
-| storage | No | Permissions to storage accounts | String array containing any of:<br />'all', 'backup', 'delete', 'deletesas', 'get', 'getsas', 'list', 'listsas', 'purge', 'recover', 'regeneratekey', 'restore', 'set', 'setsas', 'update' |
+| certificates | No | Permissions to certificates | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'delete'`, `'deleteissuers'`, `'get'`, `'getissuers'`, `'import'`, `'list'`, `'listissuers'`, `'managecontacts'`, `'manageissuers'`, `'purge'`, `'recover'`, `'restore'`, `'setissuers'`, `'update'` |
+| keys | No | Permissions to keys | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'decrypt'`, `'delete'`, `'encrypt'`, `'get'`, `'getrotationpolicy'`, `'import'`, `'list'`, `'purge'`, `'recover'`, `'release'`, `'restore'`, `'rotate'`, `'setrotationpolicy'`, `'sign'`, `'unwrapKey'`, `'update'`, `'verify'`, `'wrapKey'` |
+| secrets | No | Permissions to secrets | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'get'`, `'list'`, `'purge'`, `'recover'`, `'restore'`, `'set'` |
+| storage | No | Permissions to storage accounts | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'deletesas'`, `'get'`, `'getsas'`, `'list'`, `'listsas'`, `'purge'`, `'recover'`, `'regeneratekey'`, `'restore'`, `'set'`, `'setsas'`, `'update'` |
 
 ### Sku
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| family | Yes | SKU family name | 'A' |
-| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | 'premium', 'standard' |
+| family | Yes | SKU family name | `'A'` |
+| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | `'premium'`, `'standard'` |
 
 ### VaultCreateOrUpdateParametersTags
 
@@ -497,28 +497,28 @@ To create a Microsoft.KeyVault/vaults resource, add the following JSON to your t
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| sku | Yes | SKU details | [Sku](#sku-1) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [AccessPolicyEntry](#accesspolicyentry-1)[] |
-| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | 'default', 'recover' |
-| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | bool |
-| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | bool |
-| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | bool |
-| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | bool |
-| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | bool |
-| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | bool |
-| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [NetworkRuleSet](#networkruleset-1) |
-| provisioningState | No | Provisioning state of the vault. | 'RegisteringDns', 'Succeeded' |
-| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | string |
-| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | int |
-| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | string |
+| sku | Yes | SKU details | [`Sku`](#sku-1) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [`AccessPolicyEntry[]`](#accesspolicyentry-1) |
+| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | `'default'`, `'recover'` |
+| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | `bool` |
+| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | `bool` |
+| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | `bool` |
+| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | `bool` |
+| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | `bool` |
+| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | `bool` |
+| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [`NetworkRuleSet`](#networkruleset-1) |
+| provisioningState | No | Provisioning state of the vault. | `'RegisteringDns'`, `'Succeeded'` |
+| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | `string` |
+| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | `int` |
+| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | `string` |
 
 ### VirtualNetworkRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | string |
-| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | bool |
+| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | `string` |
+| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | `bool` |
 
 
 ::: zone-end
@@ -711,51 +711,51 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| location | Yes | The supported Azure location where the key vault should be created. | string |
-| name | Yes | The resource name | string<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
-| properties | Yes | Properties of the vault | [VaultProperties](#vaultproperties-2) |
-| type | Yes | The resource type | "Microsoft.KeyVault/vaults@2023-07-01" |
+| location | Yes | The supported Azure location where the key vault should be created. | `string` |
+| name | Yes | The resource name | `string`<br />Constraints: pattern `^[a-zA-Z0-9-]{3,24}$` |
+| properties | Yes | Properties of the vault | [`VaultProperties`](#vaultproperties-2) |
+| type | Yes | The resource type | `"Microsoft.KeyVault/vaults@2023-07-01"` |
 | tags | No | Resource tags | Dictionary of tag names and values. |
 
 ### AccessPolicyEntry
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | string |
-| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [Permissions](#permissions-2) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| applicationId | No | Application ID of the client making request on behalf of a principal | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| objectId | Yes | The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies. | `string` |
+| permissions | Yes | Permissions the identity has for keys, secrets and certificates. | [`Permissions`](#permissions-2) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| applicationId | No | Application ID of the client making request on behalf of a principal | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
 
 ### IPRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | string |
+| value | Yes | An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). | `string` |
 
 ### NetworkRuleSet
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | 'AzureServices', 'None' |
-| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | 'Allow', 'Deny' |
-| ipRules | No | The list of IP address rules. | [IPRule](#iprule-2)[] |
-| virtualNetworkRules | No | The list of virtual network rules. | [VirtualNetworkRule](#virtualnetworkrule-2)[] |
+| bypass | No | Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'. | `'AzureServices'`, `'None'` |
+| defaultAction | No | The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. | `'Allow'`, `'Deny'` |
+| ipRules | No | The list of IP address rules. | [`IPRule[]`](#iprule-2) |
+| virtualNetworkRules | No | The list of virtual network rules. | [`VirtualNetworkRule[]`](#virtualnetworkrule-2) |
 
 ### Permissions
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| certificates | No | Permissions to certificates | String array containing any of:<br />'all', 'backup', 'create', 'delete', 'deleteissuers', 'get', 'getissuers', 'import', 'list', 'listissuers', 'managecontacts', 'manageissuers', 'purge', 'recover', 'restore', 'setissuers', 'update' |
-| keys | No | Permissions to keys | String array containing any of:<br />'all', 'backup', 'create', 'decrypt', 'delete', 'encrypt', 'get', 'getrotationpolicy', 'import', 'list', 'purge', 'recover', 'release', 'restore', 'rotate', 'setrotationpolicy', 'sign', 'unwrapKey', 'update', 'verify', 'wrapKey' |
-| secrets | No | Permissions to secrets | String array containing any of:<br />'all', 'backup', 'delete', 'get', 'list', 'purge', 'recover', 'restore', 'set' |
-| storage | No | Permissions to storage accounts | String array containing any of:<br />'all', 'backup', 'delete', 'deletesas', 'get', 'getsas', 'list', 'listsas', 'purge', 'recover', 'regeneratekey', 'restore', 'set', 'setsas', 'update' |
+| certificates | No | Permissions to certificates | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'delete'`, `'deleteissuers'`, `'get'`, `'getissuers'`, `'import'`, `'list'`, `'listissuers'`, `'managecontacts'`, `'manageissuers'`, `'purge'`, `'recover'`, `'restore'`, `'setissuers'`, `'update'` |
+| keys | No | Permissions to keys | String array containing any of:<br />`'all'`, `'backup'`, `'create'`, `'decrypt'`, `'delete'`, `'encrypt'`, `'get'`, `'getrotationpolicy'`, `'import'`, `'list'`, `'purge'`, `'recover'`, `'release'`, `'restore'`, `'rotate'`, `'setrotationpolicy'`, `'sign'`, `'unwrapKey'`, `'update'`, `'verify'`, `'wrapKey'` |
+| secrets | No | Permissions to secrets | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'get'`, `'list'`, `'purge'`, `'recover'`, `'restore'`, `'set'` |
+| storage | No | Permissions to storage accounts | String array containing any of:<br />`'all'`, `'backup'`, `'delete'`, `'deletesas'`, `'get'`, `'getsas'`, `'list'`, `'listsas'`, `'purge'`, `'recover'`, `'regeneratekey'`, `'restore'`, `'set'`, `'setsas'`, `'update'` |
 
 ### Sku
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| family | Yes | SKU family name | 'A' |
-| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | 'premium', 'standard' |
+| family | Yes | SKU family name | `'A'` |
+| name | Yes | SKU name to specify whether the key vault is a standard vault or a premium vault. | `'premium'`, `'standard'` |
 
 ### VaultCreateOrUpdateParametersTags
 
@@ -766,28 +766,28 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| sku | Yes | SKU details | [Sku](#sku-2) |
-| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | string<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
-| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [AccessPolicyEntry](#accesspolicyentry-2)[] |
-| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | 'default', 'recover' |
-| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | bool |
-| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | bool |
-| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | bool |
-| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | bool |
-| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | bool |
-| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | bool |
-| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [NetworkRuleSet](#networkruleset-2) |
-| provisioningState | No | Provisioning state of the vault. | 'RegisteringDns', 'Succeeded' |
-| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | string |
-| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | int |
-| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | string |
+| sku | Yes | SKU details | [`Sku`](#sku-2) |
+| tenantId | Yes | The Azure Active Directory tenant ID that should be used for authenticating requests to the key vault. | `string`<br />Constraints: length 36; pattern `^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$` |
+| accessPolicies | No | An array of 0 to 1024 identities that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID. When `createMode` is set to `recover`, access policies are not required. Otherwise, access policies are required. | [`AccessPolicyEntry[]`](#accesspolicyentry-2) |
+| createMode | No | The vault's create mode to indicate whether the vault need to be recovered or not. | `'default'`, `'recover'` |
+| enabledForDeployment | No | Property to specify whether Azure Virtual Machines are permitted to retrieve certificates stored as secrets from the key vault. | `bool` |
+| enabledForDiskEncryption | No | Property to specify whether Azure Disk Encryption is permitted to retrieve secrets from the vault and unwrap keys. | `bool` |
+| enabledForTemplateDeployment | No | Property to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | `bool` |
+| enablePurgeProtection | No | Property specifying whether protection against purge is enabled for this vault. Setting this property to true activates protection against purge for this vault and its content - only the Key Vault service may initiate a hard, irrecoverable deletion. The setting is effective only if soft delete is also enabled. Enabling this functionality is irreversible - that is, the property does not accept false as its value. | `bool` |
+| enableRbacAuthorization | No | Property that controls how data actions are authorized. When true, the key vault will use Role Based Access Control (RBAC) for authorization of data actions, and the access policies specified in vault properties will be  ignored. When false, the key vault will use the access policies specified in vault properties, and any policy stored on Azure Resource Manager will be ignored. If null or not specified, the vault is created with the default value of false. Note that management actions are always authorized with RBAC. | `bool` |
+| enableSoftDelete | No | Property to specify whether the 'soft delete' functionality is enabled for this key vault. If it's not set to any value(true or false) when creating new key vault, it will be set to true by default. Once set to true, it cannot be reverted to false. | `bool` |
+| networkAcls | No | Rules governing the accessibility of the key vault from specific network locations. | [`NetworkRuleSet`](#networkruleset-2) |
+| provisioningState | No | Provisioning state of the vault. | `'RegisteringDns'`, `'Succeeded'` |
+| publicNetworkAccess | No | Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules. | `string` |
+| softDeleteRetentionInDays | No | softDelete data retention days. It accepts &gt;=7 and &lt;=90. | `int` |
+| vaultUri | No | The URI of the vault for performing operations on keys and secrets. | `string` |
 
 ### VirtualNetworkRule
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | string |
-| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | bool |
+| id | Yes | Full resource id of a vnet subnet, such as '/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1'. | `string` |
+| ignoreMissingVnetServiceEndpoint | No | Property to specify whether NRP will ignore the check if parent subnet has serviceEndpoints configured. | `bool` |
 
 
 ::: zone-end

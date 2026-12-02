@@ -116,28 +116,28 @@ resource symbolicname 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | string |
-| properties | No | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties) |
+| name | Yes | The resource name | `string` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties) |
 | scope | No | Use when creating a resource at a scope that is different than the deployment scope. | Set this property to the symbolic name of a resource to apply the [extension resource](/azure/azure-resource-manager/bicep/scope-extension-resources). |
 
 ### Permission
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| actions | No | Allowed actions. | string[] |
-| dataActions | No | Allowed Data actions. | string[] |
-| notActions | No | Denied actions. | string[] |
-| notDataActions | No | Denied Data actions. | string[] |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| assignableScopes | No | Role definition assignable scopes. | string[] |
-| description | No | The role definition description. | string |
-| permissions | No | Role definition permissions. | [Permission](#permission)[] |
-| roleName | No | The role name. | string |
-| type | No | The role type. | string |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end
@@ -197,29 +197,29 @@ To create a Microsoft.Authorization/roleDefinitions resource, add the following 
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| apiVersion | Yes | The api version | '2022-04-01' |
-| name | Yes | The resource name | string |
-| type | Yes | The resource type | 'Microsoft.Authorization/roleDefinitions' |
-| properties | No | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties-1) |
+| apiVersion | Yes | The api version | `'2022-04-01'` |
+| name | Yes | The resource name | `string` |
+| type | Yes | The resource type | `'Microsoft.Authorization/roleDefinitions'` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties-1) |
 
 ### Permission
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| actions | No | Allowed actions. | string[] |
-| dataActions | No | Allowed Data actions. | string[] |
-| notActions | No | Denied actions. | string[] |
-| notDataActions | No | Denied Data actions. | string[] |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| assignableScopes | No | Role definition assignable scopes. | string[] |
-| description | No | The role definition description. | string |
-| permissions | No | Role definition permissions. | [Permission](#permission-1)[] |
-| roleName | No | The role name. | string |
-| type | No | The role type. | string |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission-1) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end
@@ -355,29 +355,29 @@ resource "azapi_resource" "symbolicname" {
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| name | Yes | The resource name | string |
-| parent_id | Yes | The ID of the resource to apply this extension resource to. | string |
-| type | Yes | The resource type | "Microsoft.Authorization/roleDefinitions@2022-04-01" |
-| properties | No | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties-2) |
+| name | Yes | The resource name | `string` |
+| parent_id | Yes | The ID of the resource to apply this extension resource to. | `string` |
+| type | Yes | The resource type | `"Microsoft.Authorization/roleDefinitions@2022-04-01"` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties-2) |
 
 ### Permission
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| actions | No | Allowed actions. | string[] |
-| dataActions | No | Allowed Data actions. | string[] |
-| notActions | No | Denied actions. | string[] |
-| notDataActions | No | Denied Data actions. | string[] |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
 | Name | Required | Description | Value |
 | ---- | -------- | ----------- | ----- |
-| assignableScopes | No | Role definition assignable scopes. | string[] |
-| description | No | The role definition description. | string |
-| permissions | No | Role definition permissions. | [Permission](#permission-2)[] |
-| roleName | No | The role name. | string |
-| type | No | The role type. | string |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission-2) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end

@@ -839,33 +839,43 @@ For **{discSample.DiscriminatorValue}**, use:
         => string.Join(Br, values);
 
     private static string GetTypeValue(TypeBase type, int anchorIndex)
+        => type switch {
+            UnionType unionType when unionType.Elements.Select(x => x.Type).OfType<StringLiteralType>() is {} elements
+                => string.Join(", ", elements.Select(x => Code($"'{x.Value}'")).OrderBy(x => x, StringComparer.OrdinalIgnoreCase)),
+            ArrayType arrayType when arrayType.ItemType.Type is UnionType
+                => $"String array containing any of:{Br}{GetTypeValue(arrayType.ItemType.Type, anchorIndex)}",
+            _ => FormatTypeReference(GetTypeReference(type, anchorIndex)),
+        };
+
+    private record TypeReference(string Text, string? Anchor = null, string Constraints = "");
+
+    private static string Code(string value) => $"`{value}`";
+
+    private static string FormatTypeReference(TypeReference reference)
+        => (reference.Anchor is not null ? MarkdownUtils.GetLink(Code(reference.Text), reference.Anchor) : Code(reference.Text)) + reference.Constraints;
+
+    private static TypeReference GetTypeReference(TypeBase type, int anchorIndex)
     {
+        var anchorSuffix = anchorIndex > 0 ? $"-{anchorIndex}" : "";
         switch (type)
         {
-            case UnionType unionType when unionType.Elements.Select(x => x.Type).OfType<StringLiteralType>() is {} elements:
-                return string.Join(", ", elements.Select(GetTypeValue).OrderBy(x => x, StringComparer.OrdinalIgnoreCase));
             case StringLiteralType stringLiteral:
-                return $"'{stringLiteral.Value}'";
+                return new($"'{stringLiteral.Value}'");
             case IntegerType intType:
-                var intConstraints = GetConstraintText(intType);
-                return $"int{intConstraints}";
+                return new("int", Constraints: GetConstraintText(intType));
             case BooleanType:
-                return "bool";
-            case AnyType anyType:
-                return "any";
+                return new("bool");
+            case AnyType:
+                return new("any");
             case StringType stringType:
-                var stringConstraints = GetConstraintText(stringType);
-                return $"string{stringConstraints}";
+                return new("string", Constraints: GetConstraintText(stringType));
             case ObjectType objectType:
-                var anchorSuffixO = anchorIndex > 0 ? $"-{anchorIndex}" : "";
-                return MarkdownUtils.GetLink(objectType.Name, MarkdownUtils.GetDocAnchor($"{objectType.Name}{anchorSuffixO}"));
+                return new(objectType.Name, MarkdownUtils.GetDocAnchor($"{objectType.Name}{anchorSuffix}"));
             case DiscriminatedObjectType objectType:
-                var anchorSuffixDo = anchorIndex > 0 ? $"-{anchorIndex}" : "";
-                return MarkdownUtils.GetLink(objectType.Name, MarkdownUtils.GetDocAnchor($"{objectType.Name}{anchorSuffixDo}"));
-            case ArrayType arrayType when arrayType.ItemType.Type is UnionType:
-                return $"String array containing any of:{Br}{GetTypeValue(arrayType.ItemType.Type, anchorIndex)}";
+                return new(objectType.Name, MarkdownUtils.GetDocAnchor($"{objectType.Name}{anchorSuffix}"));
             case ArrayType arrayType:
-                return $"{GetTypeValue(arrayType.ItemType.Type, anchorIndex)}[]";
+                var item = GetTypeReference(arrayType.ItemType.Type, anchorIndex);
+                return item with { Text = $"{item.Text}[]" };
             default:
                 throw new NotImplementedException($"Type {type.GetType()} not implemented");
         }
@@ -962,26 +972,26 @@ For **{discSample.DiscriminatorValue}**, use:
                         yield return new(
                             "parent_id",
                             "The ID of the resource to apply this extension resource to.",
-                            "string",
+                            Code("string"),
                             IsRequired: true);
                     }
 
                     yield return new(
                         "type",
                         "The resource type",
-                        $"\"{resource.ResourceType}@{resource.ApiVersion}\"",
+                        Code($"\"{resource.ResourceType}@{resource.ApiVersion}\""),
                         IsRequired: true);
                     break;
                 case DeploymentType.Json:
                     yield return new(
                         "type",
                         "The resource type",
-                        $"'{resource.ResourceType}'",
+                        Code($"'{resource.ResourceType}'"),
                         IsRequired: true);
                     yield return new(
                         "apiVersion",
                         "The api version",
-                        $"'{resource.ApiVersion}'",
+                        Code($"'{resource.ApiVersion}'"),
                         IsRequired: true);
                     break;
             }
