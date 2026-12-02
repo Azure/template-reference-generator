@@ -14,7 +14,7 @@
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/flexibleServers/configurations",
       "Path": "samples/flexibleservers/configurations/main.tf",
-      "Description": "A basic example of deploying Sets a PostgreSQL Configuration value on a Azure PostgreSQL Flexible Server."
+      "Description": "A basic example of setting a PostgreSQL Configuration value on an Azure PostgreSQL Flexible Server."
     },
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/flexibleServers/databases",
@@ -49,7 +49,7 @@
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/servers/configurations",
       "Path": "samples/servers/configurations/main.tf",
-      "Description": "A basic example of deploying Sets a PostgreSQL Configuration value on a PostgreSQL Server."
+      "Description": "A basic example of setting a PostgreSQL Configuration value on a PostgreSQL Server."
     },
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/servers/databases",
@@ -81,7 +81,7 @@
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/flexibleServers/configurations",
       "Path": "samples/flexibleservers/configurations/main.bicep",
-      "Description": "A basic example of deploying Sets a PostgreSQL Configuration value on a Azure PostgreSQL Flexible Server."
+      "Description": "A basic example of setting a PostgreSQL Configuration value on an Azure PostgreSQL Flexible Server."
     },
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/flexibleServers/databases",
@@ -116,7 +116,7 @@
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/servers/configurations",
       "Path": "samples/servers/configurations/main.bicep",
-      "Description": "A basic example of deploying Sets a PostgreSQL Configuration value on a PostgreSQL Server."
+      "Description": "A basic example of setting a PostgreSQL Configuration value on a PostgreSQL Server."
     },
     {
       "ResourceType": "Microsoft.DBforPostgreSQL/servers/databases",

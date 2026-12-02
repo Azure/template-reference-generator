@@ -48,6 +48,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 
 A basic example of deploying Managed Disk.
 
+> [!NOTE]
+> This sample uses API version `2022-03-02`, but this page documents API version `2024-03-02`. Some properties might differ between versions.
+
 ```bicep
 param location string = 'westeurope'
 param resourceName string = 'acctest0001'
@@ -201,153 +204,153 @@ resource symbolicname 'Microsoft.Compute/disks@2024-03-02' = {
 ## Property Values
 ### Microsoft.Compute/disks
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| extendedLocation | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation) |
-| location | The geo-location where the resource lives | string (required) |
-| name | The resource name | string (required) |
-| properties | Disk resource properties. | [DiskProperties](#diskproperties) |
-| sku | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
-| zones | The Logical zone list for Disk. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| location | Yes | The geo-location where the resource lives | string |
+| name | Yes | The resource name | string |
+| extendedLocation | No | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation) |
+| properties | No | Disk resource properties. | [DiskProperties](#diskproperties) |
+| sku | No | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku) |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
+| zones | No | The Logical zone list for Disk. | string[] |
 
 ### CreationData
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| createOption | This enumerates the possible sources of a disk's creation. | 'Attach'<br />'Copy'<br />'CopyFromSanSnapshot'<br />'CopyStart'<br />'Empty'<br />'FromImage'<br />'Import'<br />'ImportSecure'<br />'Restore'<br />'Upload'<br />'UploadPreparedSecure' (required) |
-| elasticSanResourceId | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
-| galleryImageReference | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference) |
-| imageReference | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference) |
-| logicalSectorSize | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
-| performancePlus | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
-| provisionedBandwidthCopySpeed | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced'<br />'None' |
-| securityDataUri | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
-| sourceResourceId | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
-| sourceUri | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
-| storageAccountId | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
-| uploadSizeBytes | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| createOption | Yes | This enumerates the possible sources of a disk's creation. | 'Attach', 'Copy', 'CopyFromSanSnapshot', 'CopyStart', 'Empty', 'FromImage', 'Import', 'ImportSecure', 'Restore', 'Upload', 'UploadPreparedSecure' |
+| elasticSanResourceId | No | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
+| galleryImageReference | No | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference) |
+| imageReference | No | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference) |
+| logicalSectorSize | No | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
+| performancePlus | No | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
+| provisionedBandwidthCopySpeed | No | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced', 'None' |
+| securityDataUri | No | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
+| sourceResourceId | No | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
+| sourceUri | No | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
+| storageAccountId | No | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
+| uploadSizeBytes | No | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
 
 ### DiskProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| burstingEnabled | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
-| completionPercent | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
-| creationData | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata) (required) |
-| dataAccessAuthMode | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory'<br />'None' |
-| diskAccessId | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
-| diskIOPSReadOnly | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
-| diskIOPSReadWrite | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
-| diskMBpsReadOnly | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskMBpsReadWrite | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskSizeGB | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
-| encryption | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption) |
-| encryptionSettingsCollection | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection) |
-| hyperVGeneration | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1'<br />'V2' |
-| maxShares | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
-| networkAccessPolicy | Policy for accessing the disk via network. | 'AllowAll'<br />'AllowPrivate'<br />'DenyAll' |
-| optimizedForFrequentAttach | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
-| osType | The Operating System type. | 'Linux'<br />'Windows' |
-| publicNetworkAccess | Policy for controlling export on the disk. | 'Disabled'<br />'Enabled' |
-| purchasePlan | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan) |
-| securityProfile | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile) |
-| supportedCapabilities | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities) |
-| supportsHibernation | Indicates the OS on a disk supports hibernation. | bool |
-| tier | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| creationData | Yes | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata) |
+| burstingEnabled | No | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
+| completionPercent | No | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
+| dataAccessAuthMode | No | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory', 'None' |
+| diskAccessId | No | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
+| diskIOPSReadOnly | No | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
+| diskIOPSReadWrite | No | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
+| diskMBpsReadOnly | No | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskMBpsReadWrite | No | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskSizeGB | No | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
+| encryption | No | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption) |
+| encryptionSettingsCollection | No | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection) |
+| hyperVGeneration | No | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1', 'V2' |
+| maxShares | No | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
+| networkAccessPolicy | No | Policy for accessing the disk via network. | 'AllowAll', 'AllowPrivate', 'DenyAll' |
+| optimizedForFrequentAttach | No | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
+| osType | No | The Operating System type. | 'Linux', 'Windows' |
+| publicNetworkAccess | No | Policy for controlling export on the disk. | 'Disabled', 'Enabled' |
+| purchasePlan | No | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan) |
+| securityProfile | No | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile) |
+| supportedCapabilities | No | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities) |
+| supportsHibernation | No | Indicates the OS on a disk supports hibernation. | bool |
+| tier | No | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
 
 ### DiskPurchasePlan
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The plan ID. | string (required) |
-| product | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string (required) |
-| promotionCode | The Offer Promotion Code. | string |
-| publisher | The publisher ID. | string (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The plan ID. | string |
+| product | Yes | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string |
+| publisher | Yes | The publisher ID. | string |
+| promotionCode | No | The Offer Promotion Code. | string |
 
 ### DiskSecurityProfile
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secureVMDiskEncryptionSetId | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
-| securityType | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey'<br />'ConfidentialVM_DiskEncryptedWithPlatformKey'<br />'ConfidentialVM_NonPersistedTPM'<br />'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey'<br />'TrustedLaunch' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secureVMDiskEncryptionSetId | No | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
+| securityType | No | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey', 'ConfidentialVM_DiskEncryptedWithPlatformKey', 'ConfidentialVM_NonPersistedTPM', 'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey', 'TrustedLaunch' |
 
 ### DiskSku
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The sku name. | 'PremiumV2_LRS'<br />'Premium_LRS'<br />'Premium_ZRS'<br />'StandardSSD_LRS'<br />'StandardSSD_ZRS'<br />'Standard_LRS'<br />'UltraSSD_LRS' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The sku name. | 'PremiumV2_LRS', 'Premium_LRS', 'Premium_ZRS', 'StandardSSD_LRS', 'StandardSSD_ZRS', 'Standard_LRS', 'UltraSSD_LRS' |
 
 ### Encryption
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionSetId | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
-| type | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey'<br />'EncryptionAtRestWithPlatformAndCustomerKeys'<br />'EncryptionAtRestWithPlatformKey' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionSetId | No | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
+| type | No | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey', 'EncryptionAtRestWithPlatformAndCustomerKeys', 'EncryptionAtRestWithPlatformKey' |
 
 ### EncryptionSettingsCollection
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| enabled | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool (required) |
-| encryptionSettings | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement)[] |
-| encryptionSettingsVersion | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| enabled | Yes | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool |
+| encryptionSettings | No | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement)[] |
+| encryptionSettingsVersion | No | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
 
 ### EncryptionSettingsElement
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionKey | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference) |
-| keyEncryptionKey | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionKey | No | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference) |
+| keyEncryptionKey | No | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference) |
 
 ### ExtendedLocation
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The name of the extended location. | string |
-| type | The type of the extended location. | 'EdgeZone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The name of the extended location. | string |
+| type | No | The type of the extended location. | 'EdgeZone' |
 
 ### ImageDiskReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| communityGalleryImageId | A relative uri containing a community Azure Compute Gallery image reference. | string |
-| id | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
-| lun | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
-| sharedGalleryImageId | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| communityGalleryImageId | No | A relative uri containing a community Azure Compute Gallery image reference. | string |
+| id | No | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
+| lun | No | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
+| sharedGalleryImageId | No | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
 
 ### KeyVaultAndKeyReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| keyUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| keyUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault) |
 
 ### KeyVaultAndSecretReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secretUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secretUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault) |
 
 ### SourceVault
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource Id | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource Id | string |
 
 ### SupportedCapabilities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| acceleratedNetwork | True if the image from which the OS disk is created supports accelerated networking. | bool |
-| architecture | CPU architecture supported by an OS disk. | 'Arm64'<br />'x64' |
-| diskControllerTypes | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| acceleratedNetwork | No | True if the image from which the OS disk is created supports accelerated networking. | bool |
+| architecture | No | CPU architecture supported by an OS disk. | 'Arm64', 'x64' |
+| diskControllerTypes | No | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
 
 ### TrackedResourceTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end
@@ -489,155 +492,155 @@ To create a Microsoft.Compute/disks resource, add the following JSON to your tem
 ## Property Values
 ### Microsoft.Compute/disks
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| apiVersion | The api version | '2024-03-02' |
-| extendedLocation | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation-1) |
-| location | The geo-location where the resource lives | string (required) |
-| name | The resource name | string (required) |
-| properties | Disk resource properties. | [DiskProperties](#diskproperties-1) |
-| sku | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku-1) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
-| type | The resource type | 'Microsoft.Compute/disks' |
-| zones | The Logical zone list for Disk. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| apiVersion | Yes | The api version | '2024-03-02' |
+| location | Yes | The geo-location where the resource lives | string |
+| name | Yes | The resource name | string |
+| type | Yes | The resource type | 'Microsoft.Compute/disks' |
+| extendedLocation | No | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation-1) |
+| properties | No | Disk resource properties. | [DiskProperties](#diskproperties-1) |
+| sku | No | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku-1) |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
+| zones | No | The Logical zone list for Disk. | string[] |
 
 ### CreationData
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| createOption | This enumerates the possible sources of a disk's creation. | 'Attach'<br />'Copy'<br />'CopyFromSanSnapshot'<br />'CopyStart'<br />'Empty'<br />'FromImage'<br />'Import'<br />'ImportSecure'<br />'Restore'<br />'Upload'<br />'UploadPreparedSecure' (required) |
-| elasticSanResourceId | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
-| galleryImageReference | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference-1) |
-| imageReference | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference-1) |
-| logicalSectorSize | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
-| performancePlus | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
-| provisionedBandwidthCopySpeed | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced'<br />'None' |
-| securityDataUri | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
-| sourceResourceId | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
-| sourceUri | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
-| storageAccountId | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
-| uploadSizeBytes | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| createOption | Yes | This enumerates the possible sources of a disk's creation. | 'Attach', 'Copy', 'CopyFromSanSnapshot', 'CopyStart', 'Empty', 'FromImage', 'Import', 'ImportSecure', 'Restore', 'Upload', 'UploadPreparedSecure' |
+| elasticSanResourceId | No | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
+| galleryImageReference | No | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference-1) |
+| imageReference | No | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference-1) |
+| logicalSectorSize | No | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
+| performancePlus | No | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
+| provisionedBandwidthCopySpeed | No | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced', 'None' |
+| securityDataUri | No | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
+| sourceResourceId | No | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
+| sourceUri | No | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
+| storageAccountId | No | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
+| uploadSizeBytes | No | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
 
 ### DiskProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| burstingEnabled | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
-| completionPercent | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
-| creationData | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata-1) (required) |
-| dataAccessAuthMode | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory'<br />'None' |
-| diskAccessId | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
-| diskIOPSReadOnly | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
-| diskIOPSReadWrite | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
-| diskMBpsReadOnly | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskMBpsReadWrite | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskSizeGB | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
-| encryption | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption-1) |
-| encryptionSettingsCollection | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection-1) |
-| hyperVGeneration | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1'<br />'V2' |
-| maxShares | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
-| networkAccessPolicy | Policy for accessing the disk via network. | 'AllowAll'<br />'AllowPrivate'<br />'DenyAll' |
-| optimizedForFrequentAttach | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
-| osType | The Operating System type. | 'Linux'<br />'Windows' |
-| publicNetworkAccess | Policy for controlling export on the disk. | 'Disabled'<br />'Enabled' |
-| purchasePlan | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan-1) |
-| securityProfile | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile-1) |
-| supportedCapabilities | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities-1) |
-| supportsHibernation | Indicates the OS on a disk supports hibernation. | bool |
-| tier | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| creationData | Yes | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata-1) |
+| burstingEnabled | No | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
+| completionPercent | No | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
+| dataAccessAuthMode | No | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory', 'None' |
+| diskAccessId | No | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
+| diskIOPSReadOnly | No | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
+| diskIOPSReadWrite | No | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
+| diskMBpsReadOnly | No | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskMBpsReadWrite | No | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskSizeGB | No | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
+| encryption | No | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption-1) |
+| encryptionSettingsCollection | No | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection-1) |
+| hyperVGeneration | No | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1', 'V2' |
+| maxShares | No | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
+| networkAccessPolicy | No | Policy for accessing the disk via network. | 'AllowAll', 'AllowPrivate', 'DenyAll' |
+| optimizedForFrequentAttach | No | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
+| osType | No | The Operating System type. | 'Linux', 'Windows' |
+| publicNetworkAccess | No | Policy for controlling export on the disk. | 'Disabled', 'Enabled' |
+| purchasePlan | No | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan-1) |
+| securityProfile | No | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile-1) |
+| supportedCapabilities | No | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities-1) |
+| supportsHibernation | No | Indicates the OS on a disk supports hibernation. | bool |
+| tier | No | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
 
 ### DiskPurchasePlan
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The plan ID. | string (required) |
-| product | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string (required) |
-| promotionCode | The Offer Promotion Code. | string |
-| publisher | The publisher ID. | string (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The plan ID. | string |
+| product | Yes | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string |
+| publisher | Yes | The publisher ID. | string |
+| promotionCode | No | The Offer Promotion Code. | string |
 
 ### DiskSecurityProfile
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secureVMDiskEncryptionSetId | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
-| securityType | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey'<br />'ConfidentialVM_DiskEncryptedWithPlatformKey'<br />'ConfidentialVM_NonPersistedTPM'<br />'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey'<br />'TrustedLaunch' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secureVMDiskEncryptionSetId | No | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
+| securityType | No | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey', 'ConfidentialVM_DiskEncryptedWithPlatformKey', 'ConfidentialVM_NonPersistedTPM', 'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey', 'TrustedLaunch' |
 
 ### DiskSku
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The sku name. | 'PremiumV2_LRS'<br />'Premium_LRS'<br />'Premium_ZRS'<br />'StandardSSD_LRS'<br />'StandardSSD_ZRS'<br />'Standard_LRS'<br />'UltraSSD_LRS' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The sku name. | 'PremiumV2_LRS', 'Premium_LRS', 'Premium_ZRS', 'StandardSSD_LRS', 'StandardSSD_ZRS', 'Standard_LRS', 'UltraSSD_LRS' |
 
 ### Encryption
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionSetId | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
-| type | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey'<br />'EncryptionAtRestWithPlatformAndCustomerKeys'<br />'EncryptionAtRestWithPlatformKey' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionSetId | No | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
+| type | No | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey', 'EncryptionAtRestWithPlatformAndCustomerKeys', 'EncryptionAtRestWithPlatformKey' |
 
 ### EncryptionSettingsCollection
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| enabled | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool (required) |
-| encryptionSettings | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement-1)[] |
-| encryptionSettingsVersion | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| enabled | Yes | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool |
+| encryptionSettings | No | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement-1)[] |
+| encryptionSettingsVersion | No | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
 
 ### EncryptionSettingsElement
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionKey | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference-1) |
-| keyEncryptionKey | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference-1) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionKey | No | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference-1) |
+| keyEncryptionKey | No | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference-1) |
 
 ### ExtendedLocation
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The name of the extended location. | string |
-| type | The type of the extended location. | 'EdgeZone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The name of the extended location. | string |
+| type | No | The type of the extended location. | 'EdgeZone' |
 
 ### ImageDiskReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| communityGalleryImageId | A relative uri containing a community Azure Compute Gallery image reference. | string |
-| id | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
-| lun | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
-| sharedGalleryImageId | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| communityGalleryImageId | No | A relative uri containing a community Azure Compute Gallery image reference. | string |
+| id | No | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
+| lun | No | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
+| sharedGalleryImageId | No | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
 
 ### KeyVaultAndKeyReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| keyUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-1) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| keyUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-1) |
 
 ### KeyVaultAndSecretReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secretUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-1) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secretUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-1) |
 
 ### SourceVault
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource Id | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource Id | string |
 
 ### SupportedCapabilities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| acceleratedNetwork | True if the image from which the OS disk is created supports accelerated networking. | bool |
-| architecture | CPU architecture supported by an OS disk. | 'Arm64'<br />'x64' |
-| diskControllerTypes | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| acceleratedNetwork | No | True if the image from which the OS disk is created supports accelerated networking. | bool |
+| architecture | No | CPU architecture supported by an OS disk. | 'Arm64', 'x64' |
+| diskControllerTypes | No | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
 
 ### TrackedResourceTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end
@@ -655,6 +658,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 ### Terraform Samples
 
 A basic example of deploying Managed Disk.
+
+> [!NOTE]
+> This sample uses API version `2022-03-02`, but this page documents API version `2024-03-02`. Some properties might differ between versions.
 
 ```terraform
 terraform {
@@ -833,154 +839,154 @@ resource "azapi_resource" "symbolicname" {
 ## Property Values
 ### Microsoft.Compute/disks
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| extendedLocation | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation-2) |
-| location | The geo-location where the resource lives | string (required) |
-| name | The resource name | string (required) |
-| properties | Disk resource properties. | [DiskProperties](#diskproperties-2) |
-| sku | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku-2) |
-| tags | Resource tags | Dictionary of tag names and values. |
-| type | The resource type | "Microsoft.Compute/disks@2024-03-02" |
-| zones | The Logical zone list for Disk. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| location | Yes | The geo-location where the resource lives | string |
+| name | Yes | The resource name | string |
+| type | Yes | The resource type | "Microsoft.Compute/disks@2024-03-02" |
+| extendedLocation | No | The extended location where the disk will be created. Extended location cannot be changed. | [ExtendedLocation](#extendedlocation-2) |
+| properties | No | Disk resource properties. | [DiskProperties](#diskproperties-2) |
+| sku | No | The disks sku name. Can be Standard_LRS, Premium_LRS, StandardSSD_LRS, UltraSSD_LRS, Premium_ZRS, StandardSSD_ZRS, or PremiumV2_LRS. | [DiskSku](#disksku-2) |
+| tags | No | Resource tags | Dictionary of tag names and values. |
+| zones | No | The Logical zone list for Disk. | string[] |
 
 ### CreationData
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| createOption | This enumerates the possible sources of a disk's creation. | 'Attach'<br />'Copy'<br />'CopyFromSanSnapshot'<br />'CopyStart'<br />'Empty'<br />'FromImage'<br />'Import'<br />'ImportSecure'<br />'Restore'<br />'Upload'<br />'UploadPreparedSecure' (required) |
-| elasticSanResourceId | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
-| galleryImageReference | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference-2) |
-| imageReference | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference-2) |
-| logicalSectorSize | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
-| performancePlus | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
-| provisionedBandwidthCopySpeed | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced'<br />'None' |
-| securityDataUri | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
-| sourceResourceId | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
-| sourceUri | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
-| storageAccountId | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
-| uploadSizeBytes | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| createOption | Yes | This enumerates the possible sources of a disk's creation. | 'Attach', 'Copy', 'CopyFromSanSnapshot', 'CopyStart', 'Empty', 'FromImage', 'Import', 'ImportSecure', 'Restore', 'Upload', 'UploadPreparedSecure' |
+| elasticSanResourceId | No | Required if createOption is CopyFromSanSnapshot. This is the ARM id of the source elastic san volume snapshot. | string |
+| galleryImageReference | No | Required if creating from a Gallery Image. The id/sharedGalleryImageId/communityGalleryImageId of the ImageDiskReference will be the ARM id of the shared galley image version from which to create a disk. | [ImageDiskReference](#imagediskreference-2) |
+| imageReference | No | Disk source information for PIR or user images. | [ImageDiskReference](#imagediskreference-2) |
+| logicalSectorSize | No | Logical sector size in bytes for Ultra disks. Supported values are 512 ad 4096. 4096 is the default. | int |
+| performancePlus | No | Set this flag to true to get a boost on the performance target of the disk deployed, see here on the respective performance target. This flag can only be set on disk creation time and cannot be disabled after enabled. | bool |
+| provisionedBandwidthCopySpeed | No | If this field is set on a snapshot and createOption is CopyStart, the snapshot will be copied at a quicker speed. | 'Enhanced', 'None' |
+| securityDataUri | No | If createOption is ImportSecure, this is the URI of a blob to be imported into VM guest state. | string |
+| sourceResourceId | No | If createOption is Copy, this is the ARM id of the source snapshot or disk. | string |
+| sourceUri | No | If createOption is Import, this is the URI of a blob to be imported into a managed disk. | string |
+| storageAccountId | No | Required if createOption is Import. The Azure Resource Manager identifier of the storage account containing the blob to import as a disk. | string |
+| uploadSizeBytes | No | If createOption is Upload, this is the size of the contents of the upload including the VHD footer. This value should be between 20972032 (20 MiB + 512 bytes for the VHD footer) and 35183298347520 bytes (32 TiB + 512 bytes for the VHD footer). | int |
 
 ### DiskProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| burstingEnabled | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
-| completionPercent | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
-| creationData | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata-2) (required) |
-| dataAccessAuthMode | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory'<br />'None' |
-| diskAccessId | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
-| diskIOPSReadOnly | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
-| diskIOPSReadWrite | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
-| diskMBpsReadOnly | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskMBpsReadWrite | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
-| diskSizeGB | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
-| encryption | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption-2) |
-| encryptionSettingsCollection | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection-2) |
-| hyperVGeneration | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1'<br />'V2' |
-| maxShares | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
-| networkAccessPolicy | Policy for accessing the disk via network. | 'AllowAll'<br />'AllowPrivate'<br />'DenyAll' |
-| optimizedForFrequentAttach | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
-| osType | The Operating System type. | 'Linux'<br />'Windows' |
-| publicNetworkAccess | Policy for controlling export on the disk. | 'Disabled'<br />'Enabled' |
-| purchasePlan | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan-2) |
-| securityProfile | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile-2) |
-| supportedCapabilities | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities-2) |
-| supportsHibernation | Indicates the OS on a disk supports hibernation. | bool |
-| tier | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| creationData | Yes | Disk source information. CreationData information cannot be changed after the disk has been created. | [CreationData](#creationdata-2) |
+| burstingEnabled | No | Set to true to enable bursting beyond the provisioned performance target of the disk. Bursting is disabled by default. Does not apply to Ultra disks. | bool |
+| completionPercent | No | Percentage complete for the background copy when a resource is created via the CopyStart operation. | int |
+| dataAccessAuthMode | No | Additional authentication requirements when exporting or uploading to a disk or snapshot. | 'AzureActiveDirectory', 'None' |
+| diskAccessId | No | ARM id of the DiskAccess resource for using private endpoints on disks. | string |
+| diskIOPSReadOnly | No | The total number of IOPS that will be allowed across all VMs mounting the shared disk as ReadOnly. One operation can transfer between 4k and 256k bytes. | int |
+| diskIOPSReadWrite | No | The number of IOPS allowed for this disk; only settable for UltraSSD disks. One operation can transfer between 4k and 256k bytes. | int |
+| diskMBpsReadOnly | No | The total throughput (MBps) that will be allowed across all VMs mounting the shared disk as ReadOnly. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskMBpsReadWrite | No | The bandwidth allowed for this disk; only settable for UltraSSD disks. MBps means millions of bytes per second - MB here uses the ISO notation, of powers of 10. | int |
+| diskSizeGB | No | If creationData.createOption is Empty, this field is mandatory and it indicates the size of the disk to create. If this field is present for updates or creation with other options, it indicates a resize. Resizes are only allowed if the disk is not attached to a running VM, and can only increase the disk's size. | int |
+| encryption | No | Encryption property can be used to encrypt data at rest with customer managed keys or platform managed keys. | [Encryption](#encryption-2) |
+| encryptionSettingsCollection | No | Encryption settings collection used for Azure Disk Encryption, can contain multiple encryption settings per disk or snapshot. | [EncryptionSettingsCollection](#encryptionsettingscollection-2) |
+| hyperVGeneration | No | The hypervisor generation of the Virtual Machine. Applicable to OS disks only. | 'V1', 'V2' |
+| maxShares | No | The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. | int |
+| networkAccessPolicy | No | Policy for accessing the disk via network. | 'AllowAll', 'AllowPrivate', 'DenyAll' |
+| optimizedForFrequentAttach | No | Setting this property to true improves reliability and performance of data disks that are frequently (more than 5 times a day) by detached from one virtual machine and attached to another. This property should not be set for disks that are not detached and attached frequently as it causes the disks to not align with the fault domain of the virtual machine. | bool |
+| osType | No | The Operating System type. | 'Linux', 'Windows' |
+| publicNetworkAccess | No | Policy for controlling export on the disk. | 'Disabled', 'Enabled' |
+| purchasePlan | No | Purchase plan information for the the image from which the OS disk was created. E.g. - {name: 2019-Datacenter, publisher: MicrosoftWindowsServer, product: WindowsServer} | [DiskPurchasePlan](#diskpurchaseplan-2) |
+| securityProfile | No | Contains the security related information for the resource. | [DiskSecurityProfile](#disksecurityprofile-2) |
+| supportedCapabilities | No | List of supported capabilities for the image from which the OS disk was created. | [SupportedCapabilities](#supportedcapabilities-2) |
+| supportsHibernation | No | Indicates the OS on a disk supports hibernation. | bool |
+| tier | No | Performance tier of the disk (e.g, P4, S10) as described here: https://azure.microsoft.com/en-us/pricing/details/managed-disks/. Does not apply to Ultra disks. | string |
 
 ### DiskPurchasePlan
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The plan ID. | string (required) |
-| product | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string (required) |
-| promotionCode | The Offer Promotion Code. | string |
-| publisher | The publisher ID. | string (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The plan ID. | string |
+| product | Yes | Specifies the product of the image from the marketplace. This is the same value as Offer under the imageReference element. | string |
+| publisher | Yes | The publisher ID. | string |
+| promotionCode | No | The Offer Promotion Code. | string |
 
 ### DiskSecurityProfile
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secureVMDiskEncryptionSetId | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
-| securityType | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey'<br />'ConfidentialVM_DiskEncryptedWithPlatformKey'<br />'ConfidentialVM_NonPersistedTPM'<br />'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey'<br />'TrustedLaunch' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secureVMDiskEncryptionSetId | No | ResourceId of the disk encryption set associated to Confidential VM supported disk encrypted with customer managed key | string |
+| securityType | No | Specifies the SecurityType of the VM. Applicable for OS disks only. | 'ConfidentialVM_DiskEncryptedWithCustomerKey', 'ConfidentialVM_DiskEncryptedWithPlatformKey', 'ConfidentialVM_NonPersistedTPM', 'ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey', 'TrustedLaunch' |
 
 ### DiskSku
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The sku name. | 'PremiumV2_LRS'<br />'Premium_LRS'<br />'Premium_ZRS'<br />'StandardSSD_LRS'<br />'StandardSSD_ZRS'<br />'Standard_LRS'<br />'UltraSSD_LRS' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The sku name. | 'PremiumV2_LRS', 'Premium_LRS', 'Premium_ZRS', 'StandardSSD_LRS', 'StandardSSD_ZRS', 'Standard_LRS', 'UltraSSD_LRS' |
 
 ### Encryption
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionSetId | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
-| type | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey'<br />'EncryptionAtRestWithPlatformAndCustomerKeys'<br />'EncryptionAtRestWithPlatformKey' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionSetId | No | ResourceId of the disk encryption set to use for enabling encryption at rest. | string |
+| type | No | The type of key used to encrypt the data of the disk. | 'EncryptionAtRestWithCustomerKey', 'EncryptionAtRestWithPlatformAndCustomerKeys', 'EncryptionAtRestWithPlatformKey' |
 
 ### EncryptionSettingsCollection
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| enabled | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool (required) |
-| encryptionSettings | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement-2)[] |
-| encryptionSettingsVersion | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| enabled | Yes | Set this flag to true and provide DiskEncryptionKey and optional KeyEncryptionKey to enable encryption. Set this flag to false and remove DiskEncryptionKey and KeyEncryptionKey to disable encryption. If EncryptionSettings is null in the request object, the existing settings remain unchanged. | bool |
+| encryptionSettings | No | A collection of encryption settings, one for each disk volume. | [EncryptionSettingsElement](#encryptionsettingselement-2)[] |
+| encryptionSettingsVersion | No | Describes what type of encryption is used for the disks. Once this field is set, it cannot be overwritten. '1.0' corresponds to Azure Disk Encryption with AAD app.'1.1' corresponds to Azure Disk Encryption. | string |
 
 ### EncryptionSettingsElement
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| diskEncryptionKey | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference-2) |
-| keyEncryptionKey | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference-2) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| diskEncryptionKey | No | Key Vault Secret Url and vault id of the disk encryption key | [KeyVaultAndSecretReference](#keyvaultandsecretreference-2) |
+| keyEncryptionKey | No | Key Vault Key Url and vault id of the key encryption key. KeyEncryptionKey is optional and when provided is used to unwrap the disk encryption key. | [KeyVaultAndKeyReference](#keyvaultandkeyreference-2) |
 
 ### ExtendedLocation
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The name of the extended location. | string |
-| type | The type of the extended location. | 'EdgeZone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | The name of the extended location. | string |
+| type | No | The type of the extended location. | 'EdgeZone' |
 
 ### ImageDiskReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| communityGalleryImageId | A relative uri containing a community Azure Compute Gallery image reference. | string |
-| id | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
-| lun | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
-| sharedGalleryImageId | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| communityGalleryImageId | No | A relative uri containing a community Azure Compute Gallery image reference. | string |
+| id | No | A relative uri containing either a Platform Image Repository, user image, or Azure Compute Gallery image reference. | string |
+| lun | No | If the disk is created from an image's data disk, this is an index that indicates which of the data disks in the image to use. For OS disks, this field is null. | int |
+| sharedGalleryImageId | No | A relative uri containing a direct shared Azure Compute Gallery image reference. | string |
 
 ### KeyVaultAndKeyReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| keyUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-2) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| keyUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-2) |
 
 ### KeyVaultAndSecretReference
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| secretUrl | Url pointing to a key or secret in KeyVault | string (required) |
-| sourceVault | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-2) (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| secretUrl | Yes | Url pointing to a key or secret in KeyVault | string |
+| sourceVault | Yes | Resource id of the KeyVault containing the key or secret | [SourceVault](#sourcevault-2) |
 
 ### SourceVault
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource Id | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource Id | string |
 
 ### SupportedCapabilities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| acceleratedNetwork | True if the image from which the OS disk is created supports accelerated networking. | bool |
-| architecture | CPU architecture supported by an OS disk. | 'Arm64'<br />'x64' |
-| diskControllerTypes | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| acceleratedNetwork | No | True if the image from which the OS disk is created supports accelerated networking. | bool |
+| architecture | No | CPU architecture supported by an OS disk. | 'Arm64', 'x64' |
+| diskControllerTypes | No | The disk controllers that an OS disk supports. If set it can be SCSI or SCSI, NVME or NVME, SCSI. | string |
 
 ### TrackedResourceTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end

@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Azure.Bicep.Types.Concrete;
 using static TemplateRefGenerator.ConfigLoader;
 using static TemplateRefGenerator.RemarksLoader;
@@ -682,59 +683,39 @@ For **{discSample.DiscriminatorValue}**, use:
     }
 
     private static string? GetBicepSamplesSection(RemarksLoader remarksLoader, ResourceMetadata resource, RemarksFile remarks)
-    {
-        var samples = remarks.GetBicepSamples(resource).ToArray();
-
-        if (!samples.Any())
-        {
-            return null;
-        }
-
-        var sb = new StringBuilder();
-        sb.Append($"""
-### Bicep Samples
-
-
-""");
-        
-        foreach (var sample in samples)
-        {
-            sb.Append($"""
-{sample.Description}
-
-```bicep
-{remarksLoader.GetCodeSample(resource.Provider, sample)}
-```
-
-""");
-        }
-
-        return sb.ToString();
-    }
+        => GetSamplesSection(remarksLoader, resource, remarks.GetBicepSamples(resource), DeploymentType.Bicep, "Bicep Samples", "bicep");
 
     private static string? GetTerraformSamplesSection(RemarksLoader remarksLoader, ResourceMetadata resource, RemarksFile remarks)
-    {
-        var samples = remarks.GetTerraformSamples(resource).ToArray();
+        => GetSamplesSection(remarksLoader, resource, remarks.GetTerraformSamples(resource), DeploymentType.Terraform, "Terraform Samples", "terraform");
 
-        if (!samples.Any())
+    private static string? GetArmTemplateSamplesSection(RemarksLoader remarksLoader, ResourceMetadata resource, RemarksFile remarks)
+        => GetSamplesSection(remarksLoader, resource, remarks.GetArmTemplateSamples(resource), DeploymentType.Json, "ARM Template Samples", "json");
+
+    private static string? GetSamplesSection(RemarksLoader remarksLoader, ResourceMetadata resource, IEnumerable<CodeSample> samples, DeploymentType deploymentType, string heading, string codeLanguage)
+    {
+        var samplesArray = samples.ToArray();
+
+        if (!samplesArray.Any())
         {
             return null;
         }
 
         var sb = new StringBuilder();
         sb.Append($"""
-### Terraform Samples
+### {heading}
 
 
 """);
 
-        foreach (var sample in samples)
+        foreach (var sample in samplesArray)
         {
+            var code = remarksLoader.GetCodeSample(resource.Provider, sample);
+
             sb.Append($"""
 {sample.Description}
 
-```terraform
-{remarksLoader.GetCodeSample(resource.Provider, sample)}
+{GetSampleApiVersionNote(resource, deploymentType, code)}```{codeLanguage}
+{code}
 ```
 
 """);
@@ -743,35 +724,33 @@ For **{discSample.DiscriminatorValue}**, use:
         return sb.ToString();
     }
 
-    private static string? GetArmTemplateSamplesSection(RemarksLoader remarksLoader, ResourceMetadata resource, RemarksFile remarks)
+    public static string GetSampleApiVersionNote(ResourceMetadata resource, DeploymentType deploymentType, string code)
     {
-        var samples = remarks.GetArmTemplateSamples(resource).ToArray();
+        var type = Regex.Escape(resource.ResourceType);
+        var pattern = deploymentType switch {
+            DeploymentType.Bicep => $"'{type}@([^']+)'",
+            DeploymentType.Terraform => $"\"{type}@([^\"]+)\"",
+            _ => $"\"type\"\\s*:\\s*\"{type}\"\\s*,\\s*\"apiVersion\"\\s*:\\s*\"([^\"]+)\"",
+        };
 
-        if (!samples.Any())
+        var sampleApiVersions = Regex.Matches(code, pattern, RegexOptions.IgnoreCase)
+            .Select(x => x.Groups[1].Value)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        if (!sampleApiVersions.Any() ||
+            sampleApiVersions.Contains(resource.ApiVersion, StringComparer.OrdinalIgnoreCase))
         {
-            return null;
+            return "";
         }
 
-        var sb = new StringBuilder();
-        sb.Append($"""
-### ARM Template Samples
+        var versionText = string.Join(", ", sampleApiVersions.Select(x => $"`{x}`"));
+        return $"""
+> [!NOTE]
+> This sample uses API version {versionText}, but this page documents API version `{resource.ApiVersion}`. Some properties might differ between versions.
 
 
-""");
-
-        foreach (var sample in samples)
-        {
-            sb.Append($"""
-{sample.Description}
-
-```json
-{remarksLoader.GetCodeSample(resource.Provider, sample)}
-```
-
-""");
-        }
-
-        return sb.ToString();
+""";
     }
 
     private static string GetDeploymentRemarks(ResourceMetadata resource, RemarksFile remarks, DeploymentType deploymentType)
@@ -859,15 +838,12 @@ For **{discSample.DiscriminatorValue}**, use:
     private static string JoinWithBr(IEnumerable<string> values)
         => string.Join(Br, values);
 
-    private static string JoinWithBr(params string[] values)
-        => JoinWithBr(values as IEnumerable<string>);
-
     private static string GetTypeValue(TypeBase type, int anchorIndex)
     {
         switch (type)
         {
             case UnionType unionType when unionType.Elements.Select(x => x.Type).OfType<StringLiteralType>() is {} elements:
-                return JoinWithBr(elements.Select(GetTypeValue).OrderBy(x => x, StringComparer.OrdinalIgnoreCase));
+                return string.Join(", ", elements.Select(GetTypeValue).OrderBy(x => x, StringComparer.OrdinalIgnoreCase));
             case StringLiteralType stringLiteral:
                 return $"'{stringLiteral.Value}'";
             case IntegerType intType:
@@ -895,50 +871,46 @@ For **{discSample.DiscriminatorValue}**, use:
         }
     }
 
-    private static string GetConstraintText(StringType stringType)
+    private static string? GetRangeText(string label, long? min, long? max)
+        => (min, max) switch {
+            (not null, not null) when min == max => $"{label} {min}",
+            (not null, not null) => $"{label} {min} to {max}",
+            (not null, null) => $"min {label} {min}",
+            (null, not null) => $"max {label} {max}",
+            _ => null,
+        };
+
+    private static string FormatConstraints(IEnumerable<string?> constraints, string? footnote = null)
     {
-        var constraints = new List<string>();
-        
-        if (stringType.MinLength is not null)
+        var lines = new List<string>();
+        if (constraints.OfType<string>().ToArray() is { Length: > 0 } nonNull)
         {
-            constraints.Add($"Min length = {stringType.MinLength}");
+            lines.Add($"Constraints: {string.Join("; ", nonNull)}");
         }
-        if (stringType.MaxLength is not null)
+        if (footnote is not null)
         {
-            constraints.Add($"Max length = {stringType.MaxLength}");
-        }
-        if (stringType.Sensitive is true)
-        {
-            constraints.Add($"Sensitive value. Pass in as a secure parameter.");
-        }
-        if (stringType.Pattern is not null)
-        {
-            constraints.Add($"Pattern = `{stringType.Pattern}`");
+            lines.Add(footnote);
         }
 
-        return constraints.Any() ? $" {Br}{Br}" + JoinWithBr("Constraints:", JoinWithBr(constraints)) : "";
+        return lines.Any() ? Br + JoinWithBr(lines) : "";
     }
+
+    private static string GetConstraintText(StringType stringType)
+        => FormatConstraints(
+            [
+                GetRangeText("length", stringType.MinLength, stringType.MaxLength),
+                stringType.Pattern is not null ? $"pattern `{stringType.Pattern}`" : null,
+            ],
+            stringType.Sensitive is true ? "Sensitive value. Pass in as a secure parameter." : null);
 
     private static string GetConstraintText(IntegerType intType)
-    {
-        var constraints = new List<string>();
-        
-        if (intType.MinValue is not null)
-        {
-            constraints.Add($"Min value = {intType.MinValue}");
-        }
-        if (intType.MaxValue is not null)
-        {
-            constraints.Add($"Max value = {intType.MaxValue}");
-        }
-
-        return constraints.Any() ? $" {Br}{Br}" + JoinWithBr("Constraints:", JoinWithBr(constraints)) : "";
-    }
+        => FormatConstraints([GetRangeText("value", intType.MinValue, intType.MaxValue)]);
 
     private record PropertyData(
         string Name,
         string? Description,
-        string Type);
+        string Type,
+        bool IsRequired = false);
 
     private static IEnumerable<PropertyData> GetProperties(
         ResourceMetadata resource,
@@ -990,23 +962,27 @@ For **{discSample.DiscriminatorValue}**, use:
                         yield return new(
                             "parent_id",
                             "The ID of the resource to apply this extension resource to.",
-                            "string (required)");
+                            "string",
+                            IsRequired: true);
                     }
 
                     yield return new(
                         "type",
                         "The resource type",
-                        $"\"{resource.ResourceType}@{resource.ApiVersion}\"");
+                        $"\"{resource.ResourceType}@{resource.ApiVersion}\"",
+                        IsRequired: true);
                     break;
                 case DeploymentType.Json:
                     yield return new(
                         "type",
                         "The resource type",
-                        $"'{resource.ResourceType}'");
+                        $"'{resource.ResourceType}'",
+                        IsRequired: true);
                     yield return new(
                         "apiVersion",
                         "The api version",
-                        $"'{resource.ApiVersion}'");
+                        $"'{resource.ApiVersion}'",
+                        IsRequired: true);
                     break;
             }
         }
@@ -1028,12 +1004,12 @@ For **{discSample.DiscriminatorValue}**, use:
 
             var remark = remarksByPropertyName.TryGetValue(propName, out var value) ? value : null;
             var description = remark?.Description ?? prop.Description;
-            var requiredSuffix = prop.Flags.HasFlag(ObjectTypePropertyFlags.Required) ? " (required)" : "";
 
             yield return new(
                 propName,
                 description,
-                $"{GetTypeValue(prop.Type.Type, anchorIndex)}{requiredSuffix}");
+                GetTypeValue(prop.Type.Type, anchorIndex),
+                prop.Flags.HasFlag(ObjectTypePropertyFlags.Required));
         }
     }
 
@@ -1047,8 +1023,8 @@ For **{discSample.DiscriminatorValue}**, use:
                     sb.Append($"""
 ### {name}
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 """);
         }
@@ -1058,14 +1034,16 @@ For **{discSample.DiscriminatorValue}**, use:
                 .ToDictionary(x => x.PropertyName, StringComparer.OrdinalIgnoreCase);
 
             var propertyData = GetProperties(resource, deploymentType, typeName, properties, remarksByObjectName[typeName], anchorIndex)
-                .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase);
+                .OrderByDescending(x => x.IsRequired)
+                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase);
 
             foreach (var property in propertyData)
             {
                 var description = MarkdownUtils.ConvertDocsLinks(property.Description ?? "");
+                var required = property.IsRequired ? "Yes" : "No";
 
                 sb.Append($"""
-| {property.Name} | {MarkdownUtils.Escape(description)} | {property.Type} |
+| {property.Name} | {required} | {MarkdownUtils.Escape(description)} | {property.Type} |
 
 """);
             }

@@ -51,6 +51,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 
 A basic example of deploying a resource group.
 
+> [!NOTE]
+> This sample uses API version `2021-04-01`, but this page documents API version `2024-07-01`. Some properties might differ between versions.
+
 ```bicep
 targetScope = 'subscription'
 
@@ -63,6 +66,9 @@ resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
 }
 ```
 A basic example of deploying Resource Group.
+
+> [!NOTE]
+> This sample uses API version `2020-06-01`, but this page documents API version `2024-07-01`. Some properties might differ between versions.
 
 ```bicep
 targetScope = 'subscription'
@@ -118,23 +124,23 @@ resource symbolicname 'Microsoft.Resources/resourceGroups@2024-07-01' = {
 ## Property Values
 ### Microsoft.Resources/resourceGroups
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| location | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string (required) |
-| managedBy | The ID of the resource that manages this resource group. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 1<br />Max length = 90<br />Pattern = `^[-\w\._\(\)]+$` (required) |
-| properties | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| location | Yes | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string |
+| name | Yes | The resource name | string<br />Constraints: length 1 to 90; pattern `^[-\w\._\(\)]+$` |
+| managedBy | No | The ID of the resource that manages this resource group. | string |
+| properties | No | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties) |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### ResourceGroupProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ResourceGroupTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end
@@ -186,25 +192,25 @@ To create a Microsoft.Resources/resourceGroups resource, add the following JSON 
 ## Property Values
 ### Microsoft.Resources/resourceGroups
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| apiVersion | The api version | '2024-07-01' |
-| location | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string (required) |
-| managedBy | The ID of the resource that manages this resource group. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 1<br />Max length = 90<br />Pattern = `^[-\w\._\(\)]+$` (required) |
-| properties | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties-1) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
-| type | The resource type | 'Microsoft.Resources/resourceGroups' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| apiVersion | Yes | The api version | '2024-07-01' |
+| location | Yes | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string |
+| name | Yes | The resource name | string<br />Constraints: length 1 to 90; pattern `^[-\w\._\(\)]+$` |
+| type | Yes | The resource type | 'Microsoft.Resources/resourceGroups' |
+| managedBy | No | The ID of the resource that manages this resource group. | string |
+| properties | No | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties-1) |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### ResourceGroupProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ResourceGroupTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end
@@ -222,6 +228,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 ### Terraform Samples
 
 A basic example of deploying Resource Group.
+
+> [!NOTE]
+> This sample uses API version `2020-06-01`, but this page documents API version `2024-07-01`. Some properties might differ between versions.
 
 ```terraform
 terraform {
@@ -285,24 +294,24 @@ resource "azapi_resource" "symbolicname" {
 ## Property Values
 ### Microsoft.Resources/resourceGroups
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| location | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string (required) |
-| managedBy | The ID of the resource that manages this resource group. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 1<br />Max length = 90<br />Pattern = `^[-\w\._\(\)]+$` (required) |
-| properties | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties-2) |
-| tags | Resource tags | Dictionary of tag names and values. |
-| type | The resource type | "Microsoft.Resources/resourceGroups@2024-07-01" |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| location | Yes | The location of the resource group. It cannot be changed after the resource group has been created. It must be one of the supported Azure locations. | string |
+| name | Yes | The resource name | string<br />Constraints: length 1 to 90; pattern `^[-\w\._\(\)]+$` |
+| type | Yes | The resource type | "Microsoft.Resources/resourceGroups@2024-07-01" |
+| managedBy | No | The ID of the resource that manages this resource group. | string |
+| properties | No | The resource group properties. | [ResourceGroupProperties](#resourcegroupproperties-2) |
+| tags | No | Resource tags | Dictionary of tag names and values. |
 
 ### ResourceGroupProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ResourceGroupTags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 
 ::: zone-end

@@ -321,7 +321,7 @@
     {
       "ResourceType": "Microsoft.Network/networkWatchers/packetCaptures",
       "Path": "samples/networkwatchers/packetcaptures/main.tf",
-      "Description": "A basic example of deploying Configures Packet Capturing against a Virtual Machine using a Network Watcher."
+      "Description": "A basic example of configuring packet capture against a Virtual Machine using a Network Watcher."
     },
     {
       "ResourceType": "Microsoft.Network/p2svpnGateways",
@@ -813,7 +813,7 @@
     {
       "ResourceType": "Microsoft.Network/networkWatchers/packetCaptures",
       "Path": "samples/networkwatchers/packetcaptures/main.bicep",
-      "Description": "A basic example of deploying Configures Packet Capturing against a Virtual Machine using a Network Watcher."
+      "Description": "A basic example of configuring packet capture against a Virtual Machine using a Network Watcher."
     },
     {
       "ResourceType": "Microsoft.Network/p2svpnGateways",

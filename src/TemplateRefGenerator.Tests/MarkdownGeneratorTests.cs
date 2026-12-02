@@ -46,6 +46,30 @@ public class MarkdownGeneratorTests
         markdownFile.ShouldHaveExpectedValue();
     }
 
+    private static MarkdownGenerator.ResourceMetadata GetStorageAccountMetadata()
+        => new("Microsoft.Storage", "Microsoft.Storage/storageAccounts", "storageAccounts", "2026-09-01", null!, false, false);
+
+    [TestMethod]
+    [DataRow(RemarksLoader.DeploymentType.Bicep, "resource sa 'Microsoft.Storage/storageAccounts@2021-09-01' = {}")]
+    [DataRow(RemarksLoader.DeploymentType.Terraform, "type = \"Microsoft.Storage/storageAccounts@2021-09-01\"")]
+    [DataRow(RemarksLoader.DeploymentType.Json, "{ \"type\": \"Microsoft.Storage/storageAccounts\",\n  \"apiVersion\": \"2021-09-01\" }")]
+    public void Sample_api_version_note_is_added_when_sample_version_differs(RemarksLoader.DeploymentType deploymentType, string code)
+    {
+        var note = MarkdownGenerator.GetSampleApiVersionNote(GetStorageAccountMetadata(), deploymentType, code);
+
+        note.Should().Contain("> [!NOTE]");
+        note.Should().Contain("This sample uses API version `2021-09-01`, but this page documents API version `2026-09-01`.");
+    }
+
+    [TestMethod]
+    [DataRow("resource sa 'Microsoft.Storage/storageAccounts@2026-09-01' = {}")]
+    [DataRow("resource rg 'Microsoft.Resources/resourceGroups@2020-06-01' = {}")]
+    public void Sample_api_version_note_is_omitted_when_versions_match_or_type_not_found(string code)
+    {
+        MarkdownGenerator.GetSampleApiVersionNote(GetStorageAccountMetadata(), RemarksLoader.DeploymentType.Bicep, code)
+            .Should().BeEmpty();
+    }
+
     [TestMethod]
     [DataRow(true, false)]
     [DataRow(true, true)]
