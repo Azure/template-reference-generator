@@ -2053,7 +2053,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver application server",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-apps",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2066,7 +2066,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver ASCS",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-ascs",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2079,7 +2079,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver database server",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-database",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2133,8 +2133,8 @@
       "HasBicep": false
     },
     {
-      "Title": "SharePoint Subscription / 2019 / 2016 fully configured",
-      "Description": "Create a DC, a SQL Server 2025, and from 1 to 5 server(s) hosting a SharePoint Subscription / 2019 / 2016 farm with an extensive configuration, including trusted authentication, user profiles with personal sites, an OAuth trust (using a certificate), a dedicated IIS site for hosting high-trust add-ins, etc... The latest version of key softwares (including Fiddler, vscode, np++, 7zip, ULS Viewer) is installed. SharePoint machines have additional fine-tuning to make them immediately usable (remote administration tools, custom policies for Edge and Chrome, shortcuts, etc...).",
+      "Title": "SharePoint Subscription Edition fully configured",
+      "Description": "Create a DC, a SQL Server 2025, and from 1 to 5 server(s) hosting a SharePoint Subscription Edition farm with an extensive configuration, including trusted authentication, user profiles with personal sites, an OAuth trust (using a certificate), a dedicated IIS site for hosting high-trust add-ins, etc... The latest version of key softwares (including Fiddler, vscode, np++, 7zip, ULS Viewer) is installed. SharePoint machines have additional fine-tuning to make them immediately usable (remote administration tools, custom policies for Edge and Chrome, shortcuts, etc...).",
       "Path": "application-workloads/sharepoint/sharepoint-adfs",
       "ResourceTypes": [],
       "HasBicep": true
@@ -4458,7 +4458,7 @@
     },
     {
       "Title": "WinRM on a Windows VM",
-      "Description": "This template installs a certificate from Azure Key Vault on a Virtual Machine and opens up WinRM HTTP and HTTPS listeners. Prerequisite: A certificate uploaded to Azure Key Vault. Create the Key Vault using the template at http://azure.microsoft.com/en-us/documentation/templates/101-create-key-vault",
+      "Description": "This template installs a certificate from Azure Key Vault on a Virtual Machine and opens up WinRM HTTP and HTTPS listeners. Prerequisite: A certificate uploaded to Azure Key Vault.",
       "Path": "demos/vm-winrm-keyvault-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -5487,6 +5487,13 @@
       "Title": "creates an Azure Stack HCI 24H2 cluster with RAC enabled ",
       "Description": "This template creates an Azure Stack HCI 24H2 cluster with RAC enabled using an ARM template.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-rac-enabled",
+      "ResourceTypes": [],
+      "HasBicep": false
+    },
+    {
+      "Title": "Create an Azure Local cluster with iSCSI SAN storage",
+      "Description": "This ARM template validates and deploys an Active Directory domain-joined Azure Local cluster with external iSCSI SAN storage, per-node iSCSI networking, and optional CHAP authentication backed by Azure Key Vault.",
+      "Path": "quickstarts/microsoft.azurestackhci/create-cluster-san-iscsi",
       "ResourceTypes": [],
       "HasBicep": false
     },
@@ -6983,7 +6990,7 @@
     },
     {
       "Title": "Push a certificate onto a Windows VM",
-      "Description": "Push a certificate onto a Windows VM. Create the Key Vault using the template at http://azure.microsoft.com/en-us/documentation/templates/101-create-key-vault",
+      "Description": "Push a certificate onto a Windows VM",
       "Path": "quickstarts/microsoft.compute/vm-push-certificate-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7248,7 +7255,7 @@
     },
     {
       "Title": "Deploy a trusted launch capable Linux virtual machine",
-      "Description": "This template allows you to deploy a trusted launch capable Linux virtual machine using a few different options for the Linux version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
+      "Description": "This template allows you to deploy a trusted launch capable Linux virtual machine using a few different options for the Linux version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
       "Path": "quickstarts/microsoft.compute/vm-trustedlaunch-linux",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7262,7 +7269,7 @@
     },
     {
       "Title": "Deploy a trusted launch capable Windows virtual machine",
-      "Description": "This template allows you to deploy a trusted launch capable Windows virtual machine using a few different options for the Windows version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
+      "Description": "This template allows you to deploy a trusted launch capable Windows virtual machine using a few different options for the Windows version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
       "Path": "quickstarts/microsoft.compute/vm-trustedlaunch-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7592,7 +7599,7 @@
     },
     {
       "Title": "Deploy a trusted launch capable Windows VM Scale Set",
-      "Description": "This template allows you to deploy a trusted launch capable VM Scale Set of Windows VMs using the latest patched version of Windows Server 2016, Windows Server 2019 or Windows Server 2022 Azure Edition. These VMs are behind a load balancer with NAT rules for RDP connections. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VMSS. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud.",
+      "Description": "This template allows you to deploy a trusted launch capable VM Scale Set of Windows VMs using the latest patched version of Windows Server 2016, Windows Server 2019 or Windows Server 2022 Azure Edition. These VMs are behind a load balancer with NAT rules for RDP connections. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VMSS. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud.",
       "Path": "quickstarts/microsoft.compute/vmss-trustedlaunch-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets",
@@ -7951,28 +7958,7 @@
       "Title": "FinOps hub",
       "Description": "This template creates a new FinOps hub instance, including Data Explorer, Data Lake storage, and Data Factory.",
       "Path": "quickstarts/microsoft.costmanagement/finops-hub",
-      "ResourceTypes": [
-        "Microsoft.Authorization/roleAssignments",
-        "Microsoft.DataFactory/factories",
-        "Microsoft.KeyVault/vaults",
-        "Microsoft.KeyVault/vaults/accessPolicies",
-        "Microsoft.KeyVault/vaults/secrets",
-        "Microsoft.Kusto/clusters",
-        "Microsoft.Kusto/clusters/databases",
-        "Microsoft.Kusto/clusters/databases/scripts",
-        "Microsoft.Kusto/clusters/principalAssignments",
-        "Microsoft.ManagedIdentity/userAssignedIdentities",
-        "Microsoft.Network/networkSecurityGroups",
-        "Microsoft.Network/privateDnsZones",
-        "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-        "Microsoft.Network/privateEndpoints",
-        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-        "Microsoft.Network/virtualNetworks",
-        "Microsoft.Resources/deploymentScripts",
-        "Microsoft.Storage/storageAccounts",
-        "Microsoft.Storage/storageAccounts/blobServices",
-        "Microsoft.Storage/storageAccounts/blobServices/containers"
-      ],
+      "ResourceTypes": [],
       "HasBicep": true
     },
     {
@@ -8801,7 +8787,7 @@
     },
     {
       "Title": "Configure Dev Box service",
-      "Description": "This template would create all Dev Box admin resources as per Dev Box quick start guide (https://learn.microsoft.com/en-us/azure/dev-box/quickstart-create-dev-box). You can view all resources created, or directly go to DevPortal.microsoft.com to create your first Dev Box.",
+      "Description": "This template would create all Dev Box admin resources as per the [Dev Box quick start guide](https://learn.microsoft.com/azure/dev-box/quickstart-create-dev-box). You can view all resources created, or directly go to DevPortal.microsoft.com to create your first Dev Box.",
       "Path": "quickstarts/microsoft.devcenter/devbox-with-customized-image",
       "ResourceTypes": [
         "Microsoft.Authorization/roleAssignments",
@@ -8967,6 +8953,8 @@
         "Microsoft.Discovery/workspaces/chatModelDeployments",
         "Microsoft.Discovery/workspaces/projects",
         "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.Network/natGateways",
+        "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts",
         "Microsoft.Storage/storageAccounts/blobServices",
@@ -9555,8 +9543,8 @@
       "HasBicep": false
     },
     {
-      "Title": "Deploy an Interative Hive cluster in HDInsight",
-      "Description": "This template allows you to create an Interative Hive (LLAP) cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey",
+      "Title": "Deploy an Interactive Hive cluster in HDInsight",
+      "Description": "This template allows you to create an Interactive Hive (LLAP) cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-interactive-hive",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9566,7 +9554,7 @@
     },
     {
       "Title": "Deploy HDInsight cluster + Confluent Schema Registry node",
-      "Description": "This template allows you to create an HDInsight cluster running Linux with a schema registry edge node. For more information, see https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an HDInsight cluster running Linux with a schema registry edge node. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node)",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-kafka-with-edge-schema-registry",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9577,7 +9565,7 @@
     },
     {
       "Title": "Deploy Kafka on HDInsight in a virtual network",
-      "Description": "This template allows you to create an Azure Virtual Network and a Kafka on HDInsight cluster in the virtual network. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey/",
+      "Description": "This template allows you to create an Azure Virtual Network and a Kafka on HDInsight cluster in the virtual network. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-kafka",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9587,7 +9575,7 @@
     },
     {
       "Title": "Deploy an edge node to an existing HDInsight cluster",
-      "Description": "This template allows you to create an empty edge node and add it to an existing HDInsight cluster. For more information, see https://docs.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an empty edge node and add it to an existing HDInsight cluster. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-add-edge-node",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters/applications"
@@ -9596,7 +9584,7 @@
     },
     {
       "Title": "Deploy HDInsight cluster with Storage and SSH password",
-      "Description": "This template allows you to create a Linux-based Hadoop cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey/",
+      "Description": "This template allows you to create a Linux-based Hadoop cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-ssh-password",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9625,7 +9613,7 @@
     },
     {
       "Title": "Deploy a HDInsight cluster with an edge node",
-      "Description": "This template allows you to create an HDInsight cluster running Linux with an empty edge node. For more information, see https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an HDInsight cluster running Linux with an empty edge node. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-with-edge-node",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -10889,7 +10877,7 @@
     {
       "Title": "Deploy private Key Vault for Azure Enclave workload",
       "Description": "This sample deploys a private Azure Key Vault at subscription scope with private endpoint networking and optional Azure Enclave workload association.",
-      "Path": "quickstarts/microsoft.mission/azure-enclave-keyvault",
+      "Path": "quickstarts/microsoft.mission/enclave-keyvault",
       "ResourceTypes": [
         "Microsoft.Insights/diagnosticSettings",
         "Microsoft.KeyVault/vaults",
@@ -10899,8 +10887,33 @@
         "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
         "Microsoft.Network/privateEndpoints",
         "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+        "Microsoft.OperationalInsights/workspaces",
+        "Microsoft.OperationalInsights/workspaces/linkedStorageAccounts",
         "Microsoft.Resources/resourceGroups",
         "Microsoft.Resources/tags"
+      ],
+      "HasBicep": true
+    },
+    {
+      "Title": "Deploy private Storage account for Azure Enclave workload",
+      "Description": "This sample deploys a private Azure Storage account at subscription scope with private endpoints, CMK encryption, and optional Azure Enclave workload association.",
+      "Path": "quickstarts/microsoft.mission/enclave-storage-account",
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.Insights/diagnosticSettings",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/keys",
+        "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.Mission/virtualEnclaves/workloads",
+        "Microsoft.Network/privateDnsZones",
+        "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+        "Microsoft.Network/privateEndpoints",
+        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+        "Microsoft.Resources/resourceGroups",
+        "Microsoft.Resources/tags",
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/blobServices",
+        "Microsoft.Storage/storageAccounts/blobServices/containers"
       ],
       "HasBicep": true
     },
@@ -11499,6 +11512,26 @@
       "HasBicep": false
     },
     {
+      "Title": "Azure Firewall for Containers with AKS",
+      "Description": "This template deploys an AKS cluster, an Azure Firewall Premium with a firewall policy, and the identity and routing for Azure Firewall for Containers. Optionally, it installs the Azure Firewall Controller and a sample label-based security policy.",
+      "Path": "quickstarts/microsoft.network/azurefirewall-for-containers-aks",
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.ContainerService/managedClusters",
+        "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials",
+        "Microsoft.Network/azureFirewalls",
+        "Microsoft.Network/firewallPolicies",
+        "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
+        "Microsoft.Network/publicIPAddresses",
+        "Microsoft.Network/routeTables",
+        "Microsoft.Network/virtualNetworks",
+        "Microsoft.Network/virtualNetworks/subnets",
+        "Microsoft.Resources/deploymentScripts"
+      ],
+      "HasBicep": true
+    },
+    {
       "Title": "Create an Azure Firewall sandbox with forced tunneling",
       "Description": "This template creates an Azure Firewall sandbox (Linux) with one firewall force tunneled through another firewall in a peered VNET",
       "Path": "quickstarts/microsoft.network/azurefirewall-forced-tunneling",
@@ -11924,7 +11957,7 @@
     },
     {
       "Title": "Standard Load Balancer with Backend Pool by IP Addresses",
-      "Description": "This template is used to demonstrate how ARM Templates can be used to configure the Backend Pool of a Load Balancer by IP Address as outlined in the [Backend Pool management](https://docs.microsoft.com/azure/load-balancer/backend-pool-management) document.",
+      "Description": "This template is used to demonstrate how ARM Templates can be used to configure the Backend Pool of a Load Balancer by IP Address as outlined in the [Backend Pool management](https://learn.microsoft.com/azure/load-balancer/backend-pool-management) document.",
       "Path": "quickstarts/microsoft.network/load-balancer-ip-configured-backend-pool",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -12327,6 +12360,17 @@
       "Description": "This template shows how to create an Azure Traffic Manager profile using external endpoints.",
       "Path": "quickstarts/microsoft.network/traffic-manager-external-endpoint",
       "ResourceTypes": [
+        "Microsoft.Network/trafficmanagerprofiles"
+      ],
+      "HasBicep": true
+    },
+    {
+      "Title": "Traffic Manager linked record",
+      "Description": "This template creates an Azure DNS zone, a strictly typed Azure Traffic Manager profile with two priority-routed external endpoints, and an Azure DNS A record linked directly to the Traffic Manager profile.",
+      "Path": "quickstarts/microsoft.network/traffic-manager-linked-record",
+      "ResourceTypes": [
+        "Microsoft.Network/dnsZones",
+        "Microsoft.Network/dnsZones/A",
         "Microsoft.Network/trafficmanagerprofiles"
       ],
       "HasBicep": true
@@ -13288,6 +13332,17 @@
       "HasBicep": true
     },
     {
+      "Title": "Create an Azure SQL Database with the free tier",
+      "Description": "Deploys an Azure SQL logical server with Microsoft Entra-only authentication, a firewall rule for one client IPv4 address, and a General Purpose serverless database using the free tier. The database pauses when its monthly free allowance is exhausted instead of enabling paid overages.",
+      "Path": "quickstarts/microsoft.sql/sql-database-free-tier",
+      "ResourceTypes": [
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/firewallRules"
+      ],
+      "HasBicep": true
+    },
+    {
       "Title": "Provision a SQL Database with TDE",
       "Description": "This template provisions a SQL Server with firewall opened for Azure traffic and a SQL database with Transparent Data Encryption (TDE).",
       "Path": "quickstarts/microsoft.sql/sql-database-transparent-encryption-create",
@@ -13724,7 +13779,7 @@
     },
     {
       "Title": "App Service Quickstart - Linux App",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-linux).",
       "Path": "quickstarts/microsoft.web/app-service-docs-linux",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -13735,7 +13790,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows container app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows-container).",
       "Path": "quickstarts/microsoft.web/app-service-docs-windows-container",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -13745,7 +13800,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows).",
       "Path": "quickstarts/microsoft.web/app-service-docs-windows",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -14481,7 +14536,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows).",
       "Path": "quickstarts/microsoft.web/webapp-basic-windows",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -15792,7 +15847,7 @@
       "Type": "Bicep",
       "Title": "Data Protection Backup Vault - Backup Instance",
       "Description": "AVM Child Module for Data Protection Backup Vault - Backup Instance",
-      "ResourceType": "Microsoft.Authorization/roleAssignments",
+      "ResourceType": "Microsoft.DataProtection/backupVaults/backupInstances",
       "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/data-protection/backup-vault/backup-instance"
     },
     {
@@ -15829,6 +15884,13 @@
       "Description": "AVM Child Module for DB for MySQL Flexible Server - Administrator",
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/administrators",
       "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/db-for-my-sql/flexible-server/administrator"
+    },
+    {
+      "Type": "Bicep",
+      "Title": "DB for MySQL Flexible Server - Advanced Threat Protection",
+      "Description": "AVM Child Module for DB for MySQL Flexible Server - Advanced Threat Protection",
+      "ResourceType": "Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings",
+      "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/db-for-my-sql/flexible-server/advanced-threat-protection-setting"
     },
     {
       "Type": "Bicep",
@@ -17876,6 +17938,13 @@
     },
     {
       "Type": "Bicep",
+      "Title": "Sql Virtual Machine",
+      "Description": "AVM Resource Module for SQL Virtual Machine",
+      "ResourceType": "Microsoft.SqlVirtualMachine/sqlVirtualMachines",
+      "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/sql-virtual-machine/sql-virtual-machine"
+    },
+    {
+      "Type": "Bicep",
       "Title": "SQL Instance Pool",
       "Description": "AVM Resource Module for SQL Instance Pool",
       "ResourceType": "Microsoft.Sql/instancePools",
@@ -18317,6 +18386,13 @@
     },
     {
       "Type": "Terraform",
+      "Title": "Azure SRE Agent",
+      "Description": "AVM resource module for Azure SRE Agent.",
+      "ResourceType": "Microsoft.App/agents",
+      "RepoUrl": "https://github.com/Azure/terraform-azure-avm-res-app-agent"
+    },
+    {
+      "Type": "Terraform",
       "Title": "Container App",
       "Description": "AVM Resource Module for Container App",
       "ResourceType": "Microsoft.App/containerApps",
@@ -18527,6 +18603,13 @@
     },
     {
       "Type": "Terraform",
+      "Title": "Azure Managed Grafana",
+      "Description": "AVM Resource Module for Azure Managed Grafana",
+      "ResourceType": "Microsoft.Dashboard/grafana",
+      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-dashboard-grafana"
+    },
+    {
+      "Type": "Terraform",
       "Title": "Azure Databricks Access Connector",
       "Description": "AVM Resource Module for Azure Databricks Access Connector",
       "ResourceType": "Microsoft.Databricks/accessConnectors",
@@ -18727,6 +18810,13 @@
       "Description": "AVM Resource Module for Data Collection Rule",
       "ResourceType": "Microsoft.Insights/dataCollectionRules",
       "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-insights-datacollectionrule"
+    },
+    {
+      "Type": "Terraform",
+      "Title": "Metric Alert",
+      "Description": "AVM Resource Module for Metric Alert",
+      "ResourceType": "Microsoft.Insights/metricAlerts",
+      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-insights-metricalert"
     },
     {
       "Type": "Terraform",
@@ -19014,6 +19104,13 @@
       "Description": "AVM Resource Module for Azure Portal Dashboard",
       "ResourceType": "Microsoft.Portal/dashboards",
       "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-portal-dashboard"
+    },
+    {
+      "Type": "Terraform",
+      "Title": "Purview Account",
+      "Description": "AVM Terraform resource module for Purview Account.",
+      "ResourceType": "Microsoft.Purview/accounts",
+      "RepoUrl": "https://github.com/Azure/terraform-azure-avm-res-purview-account"
     },
     {
       "Type": "Terraform",
