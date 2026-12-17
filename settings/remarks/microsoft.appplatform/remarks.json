@@ -166,7 +166,7 @@
     {
       "ResourceType": "Microsoft.AppPlatform/Spring/apps/bindings",
       "Path": "samples/spring/apps/bindings/main.tf",
-      "Description": "A basic example of deploying Associates a Spring Cloud Application with a resource."
+      "Description": "A basic example of associating a Spring Cloud Application with a resource."
     },
     {
       "ResourceType": "Microsoft.AppPlatform/Spring/apps/deployments",
@@ -268,7 +268,7 @@
     {
       "ResourceType": "Microsoft.AppPlatform/Spring/apps/bindings",
       "Path": "samples/spring/apps/bindings/main.bicep",
-      "Description": "A basic example of deploying Associates a Spring Cloud Application with a resource."
+      "Description": "A basic example of associating a Spring Cloud Application with a resource."
     },
     {
       "ResourceType": "Microsoft.AppPlatform/Spring/apps/deployments",

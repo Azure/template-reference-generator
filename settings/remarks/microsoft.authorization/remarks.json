@@ -43,7 +43,7 @@
     {
       "ResourceType": "Microsoft.Authorization/roleAssignments",
       "Path": "samples/roleassignments/main.tf",
-      "Description": "A basic example of deploying Assigns a given Principal (User or Group) to a given Role."
+      "Description": "A basic example of assigning a given Principal (User or Group) to a given Role."
     },
     {
       "ResourceType": "Microsoft.Authorization/roleDefinitions",

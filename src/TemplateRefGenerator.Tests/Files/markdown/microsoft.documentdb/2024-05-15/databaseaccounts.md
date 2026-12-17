@@ -74,6 +74,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 
 A basic example of deploying CosmosDB (formally DocumentDB) Account.
 
+> [!NOTE]
+> This sample uses API version `2021-10-15`, but this page documents API version `2024-05-15`. Some properties might differ between versions.
+
 ```bicep
 param resourceName string = 'acctest0001'
 param location string = 'westeurope'
@@ -310,203 +313,203 @@ For **Periodic**, use:
 ## Property Values
 ### Microsoft.DocumentDB/databaseAccounts
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| identity | Identity for the resource. | [ManagedServiceIdentity](#managedserviceidentity) |
-| kind | Indicates the type of database account. This can only be set at database account creation. | 'GlobalDocumentDB'<br />'MongoDB'<br />'Parse' |
-| location | The location of the resource group to which the resource belongs. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 3<br />Max length = 50<br />Pattern = `^[a-z0-9]+(-[a-z0-9]+)*` (required) |
-| properties | Properties to create and update Azure Cosmos DB database accounts. | [DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties) (required) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The resource name | `string`<br />Constraints: length 3 to 50; pattern `^[a-z0-9]+(-[a-z0-9]+)*` |
+| properties | Yes | Properties to create and update Azure Cosmos DB database accounts. | [`DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties`](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties) |
+| identity | No | Identity for the resource. | [`ManagedServiceIdentity`](#managedserviceidentity) |
+| kind | No | Indicates the type of database account. This can only be set at database account creation. | `'GlobalDocumentDB'`, `'MongoDB'`, `'Parse'` |
+| location | No | The location of the resource group to which the resource belongs. | `string` |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### AnalyticalStorageConfiguration
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| schemaType | Describes the types of schema for analytical storage. | 'FullFidelity'<br />'WellDefined' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| schemaType | No | Describes the types of schema for analytical storage. | `'FullFidelity'`, `'WellDefined'` |
 
 ### ApiProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| serverVersion | Describes the ServerVersion of an a MongoDB account. | '3.2'<br />'3.6'<br />'4.0'<br />'4.2'<br />'5.0'<br />'6.0' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| serverVersion | No | Describes the ServerVersion of an a MongoDB account. | `'3.2'`, `'3.6'`, `'4.0'`, `'4.2'`, `'5.0'`, `'6.0'` |
 
 ### BackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| migrationState | The object representing the state of the migration between the backup policies. | [BackupPolicyMigrationState](#backuppolicymigrationstate) |
-| type | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy). | 'Continuous'<br />'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy). | `'Continuous'`, `'Periodic'` |
+| migrationState | No | The object representing the state of the migration between the backup policies. | [`BackupPolicyMigrationState`](#backuppolicymigrationstate) |
 
 ### BackupPolicyMigrationState
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| startTime | Time at which the backup policy migration started (ISO-8601 format). | string |
-| status | Describes the status of migration between backup policy types. | 'Completed'<br />'Failed'<br />'InProgress'<br />'Invalid' |
-| targetType | Describes the target backup policy type of the backup policy migration. | 'Continuous'<br />'Periodic' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| startTime | No | Time at which the backup policy migration started (ISO-8601 format). | `string` |
+| status | No | Describes the status of migration between backup policy types. | `'Completed'`, `'Failed'`, `'InProgress'`, `'Invalid'` |
+| targetType | No | Describes the target backup policy type of the backup policy migration. | `'Continuous'`, `'Periodic'` |
 
 ### Capability
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | `string` |
 
 ### Capacity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| totalThroughputLimit | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | int <br /><br />Constraints:<br />Min value = -1 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| totalThroughputLimit | No | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | `int`<br />Constraints: min value -1 |
 
 ### Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ConsistencyPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| defaultConsistencyLevel | The default consistency level and configuration settings of the Cosmos DB account. | 'BoundedStaleness'<br />'ConsistentPrefix'<br />'Eventual'<br />'Session'<br />'Strong' (required) |
-| maxIntervalInSeconds | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 5<br />Max value = 86400 |
-| maxStalenessPrefix | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| defaultConsistencyLevel | Yes | The default consistency level and configuration settings of the Cosmos DB account. | `'BoundedStaleness'`, `'ConsistentPrefix'`, `'Eventual'`, `'Session'`, `'Strong'` |
+| maxIntervalInSeconds | No | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 5 to 86400 |
+| maxStalenessPrefix | No | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### ContinuousModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| continuousModeProperties | Configuration values for continuous mode backup | [ContinuousModeProperties](#continuousmodeproperties) |
-| type | Describes the mode of backups. | 'Continuous' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Continuous'` |
+| continuousModeProperties | No | Configuration values for continuous mode backup | [`ContinuousModeProperties`](#continuousmodeproperties) |
 
 ### ContinuousModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| tier | Enum to indicate type of Continuous backup mode | 'Continuous30Days'<br />'Continuous7Days' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| tier | No | Enum to indicate type of Continuous backup mode | `'Continuous30Days'`, `'Continuous7Days'` |
 
 ### CorsPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| allowedHeaders | The request headers that the origin domain may specify on the CORS request. | string |
-| allowedMethods | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | string |
-| allowedOrigins | The origin domains that are permitted to make a request against the service via CORS. | string (required) |
-| exposedHeaders | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | string |
-| maxAgeInSeconds | The maximum amount time that a browser should cache the preflight OPTIONS request. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| allowedOrigins | Yes | The origin domains that are permitted to make a request against the service via CORS. | `string` |
+| allowedHeaders | No | The request headers that the origin domain may specify on the CORS request. | `string` |
+| allowedMethods | No | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | `string` |
+| exposedHeaders | No | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | `string` |
+| maxAgeInSeconds | No | The maximum amount time that a browser should cache the preflight OPTIONS request. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| analyticalStorageConfiguration | Analytical storage specific properties. | [AnalyticalStorageConfiguration](#analyticalstorageconfiguration) |
-| apiProperties | API specific properties. Currently, supported only for MongoDB API. | [ApiProperties](#apiproperties) |
-| backupPolicy | The object representing the policy for taking backups on an account. | [BackupPolicy](#backuppolicy) |
-| capabilities | List of Cosmos DB capabilities for the account | [Capability](#capability)[] |
-| capacity | The object that represents all properties related to capacity enforcement on an account. | [Capacity](#capacity) |
-| connectorOffer | The cassandra connector offer type for the Cosmos DB database C* account. | 'Small' |
-| consistencyPolicy | The consistency policy for the Cosmos DB account. | [ConsistencyPolicy](#consistencypolicy) |
-| cors | The CORS policy for the Cosmos DB database account. | [CorsPolicy](#corspolicy)[] |
-| createMode | Enum to indicate the mode of account creation. | 'Default'<br />'Restore' |
-| customerManagedKeyStatus | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | string |
-| databaseAccountOfferType | The offer type for the database | 'Standard' (required) |
-| defaultIdentity | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | string |
-| disableKeyBasedMetadataWriteAccess | Disable write operations on metadata resources (databases, containers, throughput) via account keys | bool |
-| disableLocalAuth | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | bool |
-| enableAnalyticalStorage | Flag to indicate whether to enable storage analytics. | bool |
-| enableAutomaticFailover | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | bool |
-| enableBurstCapacity | Flag to indicate enabling/disabling of Burst Capacity feature on the account | bool |
-| enableCassandraConnector | Enables the cassandra connector on the Cosmos DB C* account | bool |
-| enableFreeTier | Flag to indicate whether Free Tier is enabled. | bool |
-| enableMultipleWriteLocations | Enables the account to write in multiple locations | bool |
-| enablePartitionMerge | Flag to indicate enabling/disabling of Partition Merge feature on the account | bool |
-| ipRules | List of IpRules. | [IpAddressOrRange](#ipaddressorrange)[] |
-| isVirtualNetworkFilterEnabled | Flag to indicate whether to enable/disable Virtual Network ACL rules. | bool |
-| keyVaultKeyUri | The URI of the key vault | string |
-| locations | An array that contains the georeplication locations enabled for the Cosmos DB account. | [Location](#location)[] (required) |
-| minimalTlsVersion | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | 'Tls'<br />'Tls11'<br />'Tls12' |
-| networkAclBypass | Indicates what services are allowed to bypass firewall checks. | 'AzureServices'<br />'None' |
-| networkAclBypassResourceIds | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | string[] |
-| publicNetworkAccess | Whether requests from Public Network are allowed | 'Disabled'<br />'Enabled'<br />'SecuredByPerimeter' |
-| restoreParameters | Parameters to indicate the information about the restore. | [RestoreParameters](#restoreparameters) |
-| virtualNetworkRules | List of Virtual Network ACL rules configured for the Cosmos DB account. | [VirtualNetworkRule](#virtualnetworkrule)[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseAccountOfferType | Yes | The offer type for the database | `'Standard'` |
+| locations | Yes | An array that contains the georeplication locations enabled for the Cosmos DB account. | [`Location[]`](#location) |
+| analyticalStorageConfiguration | No | Analytical storage specific properties. | [`AnalyticalStorageConfiguration`](#analyticalstorageconfiguration) |
+| apiProperties | No | API specific properties. Currently, supported only for MongoDB API. | [`ApiProperties`](#apiproperties) |
+| backupPolicy | No | The object representing the policy for taking backups on an account. | [`BackupPolicy`](#backuppolicy) |
+| capabilities | No | List of Cosmos DB capabilities for the account | [`Capability[]`](#capability) |
+| capacity | No | The object that represents all properties related to capacity enforcement on an account. | [`Capacity`](#capacity) |
+| connectorOffer | No | The cassandra connector offer type for the Cosmos DB database C* account. | `'Small'` |
+| consistencyPolicy | No | The consistency policy for the Cosmos DB account. | [`ConsistencyPolicy`](#consistencypolicy) |
+| cors | No | The CORS policy for the Cosmos DB database account. | [`CorsPolicy[]`](#corspolicy) |
+| createMode | No | Enum to indicate the mode of account creation. | `'Default'`, `'Restore'` |
+| customerManagedKeyStatus | No | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | `string` |
+| defaultIdentity | No | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | `string` |
+| disableKeyBasedMetadataWriteAccess | No | Disable write operations on metadata resources (databases, containers, throughput) via account keys | `bool` |
+| disableLocalAuth | No | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | `bool` |
+| enableAnalyticalStorage | No | Flag to indicate whether to enable storage analytics. | `bool` |
+| enableAutomaticFailover | No | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | `bool` |
+| enableBurstCapacity | No | Flag to indicate enabling/disabling of Burst Capacity feature on the account | `bool` |
+| enableCassandraConnector | No | Enables the cassandra connector on the Cosmos DB C* account | `bool` |
+| enableFreeTier | No | Flag to indicate whether Free Tier is enabled. | `bool` |
+| enableMultipleWriteLocations | No | Enables the account to write in multiple locations | `bool` |
+| enablePartitionMerge | No | Flag to indicate enabling/disabling of Partition Merge feature on the account | `bool` |
+| ipRules | No | List of IpRules. | [`IpAddressOrRange[]`](#ipaddressorrange) |
+| isVirtualNetworkFilterEnabled | No | Flag to indicate whether to enable/disable Virtual Network ACL rules. | `bool` |
+| keyVaultKeyUri | No | The URI of the key vault | `string` |
+| minimalTlsVersion | No | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | `'Tls'`, `'Tls11'`, `'Tls12'` |
+| networkAclBypass | No | Indicates what services are allowed to bypass firewall checks. | `'AzureServices'`, `'None'` |
+| networkAclBypassResourceIds | No | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | `string[]` |
+| publicNetworkAccess | No | Whether requests from Public Network are allowed | `'Disabled'`, `'Enabled'`, `'SecuredByPerimeter'` |
+| restoreParameters | No | Parameters to indicate the information about the restore. | [`RestoreParameters`](#restoreparameters) |
+| virtualNetworkRules | No | List of Virtual Network ACL rules configured for the Cosmos DB account. | [`VirtualNetworkRule[]`](#virtualnetworkrule) |
 
 ### DatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| collectionNames | The names of the collections available for restore. | string[] |
-| databaseName | The name of the database available for restore. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| collectionNames | No | The names of the collections available for restore. | `string[]` |
+| databaseName | No | The name of the database available for restore. | `string` |
 
 ### GremlinDatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databaseName | The name of the gremlin database available for restore. | string |
-| graphNames | The names of the graphs available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseName | No | The name of the gremlin database available for restore. | `string` |
+| graphNames | No | The names of the graphs available for restore. | `string[]` |
 
 ### IpAddressOrRange
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| ipAddressOrRange | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| ipAddressOrRange | No | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | `string` |
 
 ### Location
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| failoverPriority | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | int <br /><br />Constraints:<br />Min value = 0 |
-| isZoneRedundant | Flag to indicate whether or not this region is an AvailabilityZone region | bool |
-| locationName | The name of the region. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| failoverPriority | No | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | `int`<br />Constraints: min value 0 |
+| isZoneRedundant | No | Flag to indicate whether or not this region is an AvailabilityZone region | `bool` |
+| locationName | No | The name of the region. | `string` |
 
 ### ManagedServiceIdentity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| type | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | 'None'<br />'SystemAssigned'<br />'SystemAssigned,UserAssigned'<br />'UserAssigned' |
-| userAssignedIdentities | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [ManagedServiceIdentityUserAssignedIdentities](#managedserviceidentityuserassignedidentities) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | No | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | `'None'`, `'SystemAssigned'`, `'SystemAssigned,UserAssigned'`, `'UserAssigned'` |
+| userAssignedIdentities | No | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [`ManagedServiceIdentityUserAssignedIdentities`](#managedserviceidentityuserassignedidentities) |
 
 ### ManagedServiceIdentityUserAssignedIdentities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### PeriodicModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| periodicModeProperties | Configuration values for periodic mode backup | [PeriodicModeProperties](#periodicmodeproperties) |
-| type | Describes the mode of backups. | 'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Periodic'` |
+| periodicModeProperties | No | Configuration values for periodic mode backup | [`PeriodicModeProperties`](#periodicmodeproperties) |
 
 ### PeriodicModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| backupIntervalInMinutes | An integer representing the interval in minutes between two backups | int <br /><br />Constraints:<br />Min value = 0 |
-| backupRetentionIntervalInHours | An integer representing the time (in hours) that each backup is retained | int <br /><br />Constraints:<br />Min value = 0 |
-| backupStorageRedundancy | Enum to indicate type of backup residency | 'Geo'<br />'Local'<br />'Zone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| backupIntervalInMinutes | No | An integer representing the interval in minutes between two backups | `int`<br />Constraints: min value 0 |
+| backupRetentionIntervalInHours | No | An integer representing the time (in hours) that each backup is retained | `int`<br />Constraints: min value 0 |
+| backupStorageRedundancy | No | Enum to indicate type of backup residency | `'Geo'`, `'Local'`, `'Zone'` |
 
 ### RestoreParameters
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databasesToRestore | List of specific databases available for restore. | [DatabaseRestoreResource](#databaserestoreresource)[] |
-| gremlinDatabasesToRestore | List of specific gremlin databases available for restore. | [GremlinDatabaseRestoreResource](#gremlindatabaserestoreresource)[] |
-| restoreMode | Describes the mode of the restore. | 'PointInTime' |
-| restoreSource | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | string |
-| restoreTimestampInUtc | Time to which the account has to be restored (ISO-8601 format). | string |
-| tablesToRestore | List of specific tables available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databasesToRestore | No | List of specific databases available for restore. | [`DatabaseRestoreResource[]`](#databaserestoreresource) |
+| gremlinDatabasesToRestore | No | List of specific gremlin databases available for restore. | [`GremlinDatabaseRestoreResource[]`](#gremlindatabaserestoreresource) |
+| restoreMode | No | Describes the mode of the restore. | `'PointInTime'` |
+| restoreSource | No | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | `string` |
+| restoreTimestampInUtc | No | Time to which the account has to be restored (ISO-8601 format). | `string` |
+| tablesToRestore | No | List of specific tables available for restore. | `string[]` |
 
 ### Tags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### VirtualNetworkRule
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | string |
-| ignoreMissingVNetServiceEndpoint | Create firewall rule before the virtual network has vnet service endpoint enabled. | bool |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | `string` |
+| ignoreMissingVNetServiceEndpoint | No | Create firewall rule before the virtual network has vnet service endpoint enabled. | `bool` |
 
 
 ::: zone-end
@@ -707,205 +710,205 @@ For **Periodic**, use:
 ## Property Values
 ### Microsoft.DocumentDB/databaseAccounts
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| apiVersion | The api version | '2024-05-15' |
-| identity | Identity for the resource. | [ManagedServiceIdentity](#managedserviceidentity-1) |
-| kind | Indicates the type of database account. This can only be set at database account creation. | 'GlobalDocumentDB'<br />'MongoDB'<br />'Parse' |
-| location | The location of the resource group to which the resource belongs. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 3<br />Max length = 50<br />Pattern = `^[a-z0-9]+(-[a-z0-9]+)*` (required) |
-| properties | Properties to create and update Azure Cosmos DB database accounts. | [DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties-1) (required) |
-| tags | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
-| type | The resource type | 'Microsoft.DocumentDB/databaseAccounts' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| apiVersion | Yes | The api version | `'2024-05-15'` |
+| name | Yes | The resource name | `string`<br />Constraints: length 3 to 50; pattern `^[a-z0-9]+(-[a-z0-9]+)*` |
+| properties | Yes | Properties to create and update Azure Cosmos DB database accounts. | [`DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties`](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties-1) |
+| type | Yes | The resource type | `'Microsoft.DocumentDB/databaseAccounts'` |
+| identity | No | Identity for the resource. | [`ManagedServiceIdentity`](#managedserviceidentity-1) |
+| kind | No | Indicates the type of database account. This can only be set at database account creation. | `'GlobalDocumentDB'`, `'MongoDB'`, `'Parse'` |
+| location | No | The location of the resource group to which the resource belongs. | `string` |
+| tags | No | Resource tags | Dictionary of tag names and values. See [Tags in templates](/azure/azure-resource-manager/management/tag-resources#arm-templates) |
 
 ### AnalyticalStorageConfiguration
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| schemaType | Describes the types of schema for analytical storage. | 'FullFidelity'<br />'WellDefined' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| schemaType | No | Describes the types of schema for analytical storage. | `'FullFidelity'`, `'WellDefined'` |
 
 ### ApiProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| serverVersion | Describes the ServerVersion of an a MongoDB account. | '3.2'<br />'3.6'<br />'4.0'<br />'4.2'<br />'5.0'<br />'6.0' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| serverVersion | No | Describes the ServerVersion of an a MongoDB account. | `'3.2'`, `'3.6'`, `'4.0'`, `'4.2'`, `'5.0'`, `'6.0'` |
 
 ### BackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| migrationState | The object representing the state of the migration between the backup policies. | [BackupPolicyMigrationState](#backuppolicymigrationstate-1) |
-| type | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy-1). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy-1). | 'Continuous'<br />'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy-1). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy-1). | `'Continuous'`, `'Periodic'` |
+| migrationState | No | The object representing the state of the migration between the backup policies. | [`BackupPolicyMigrationState`](#backuppolicymigrationstate-1) |
 
 ### BackupPolicyMigrationState
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| startTime | Time at which the backup policy migration started (ISO-8601 format). | string |
-| status | Describes the status of migration between backup policy types. | 'Completed'<br />'Failed'<br />'InProgress'<br />'Invalid' |
-| targetType | Describes the target backup policy type of the backup policy migration. | 'Continuous'<br />'Periodic' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| startTime | No | Time at which the backup policy migration started (ISO-8601 format). | `string` |
+| status | No | Describes the status of migration between backup policy types. | `'Completed'`, `'Failed'`, `'InProgress'`, `'Invalid'` |
+| targetType | No | Describes the target backup policy type of the backup policy migration. | `'Continuous'`, `'Periodic'` |
 
 ### Capability
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | `string` |
 
 ### Capacity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| totalThroughputLimit | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | int <br /><br />Constraints:<br />Min value = -1 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| totalThroughputLimit | No | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | `int`<br />Constraints: min value -1 |
 
 ### Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ConsistencyPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| defaultConsistencyLevel | The default consistency level and configuration settings of the Cosmos DB account. | 'BoundedStaleness'<br />'ConsistentPrefix'<br />'Eventual'<br />'Session'<br />'Strong' (required) |
-| maxIntervalInSeconds | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 5<br />Max value = 86400 |
-| maxStalenessPrefix | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| defaultConsistencyLevel | Yes | The default consistency level and configuration settings of the Cosmos DB account. | `'BoundedStaleness'`, `'ConsistentPrefix'`, `'Eventual'`, `'Session'`, `'Strong'` |
+| maxIntervalInSeconds | No | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 5 to 86400 |
+| maxStalenessPrefix | No | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### ContinuousModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| continuousModeProperties | Configuration values for continuous mode backup | [ContinuousModeProperties](#continuousmodeproperties-1) |
-| type | Describes the mode of backups. | 'Continuous' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Continuous'` |
+| continuousModeProperties | No | Configuration values for continuous mode backup | [`ContinuousModeProperties`](#continuousmodeproperties-1) |
 
 ### ContinuousModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| tier | Enum to indicate type of Continuous backup mode | 'Continuous30Days'<br />'Continuous7Days' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| tier | No | Enum to indicate type of Continuous backup mode | `'Continuous30Days'`, `'Continuous7Days'` |
 
 ### CorsPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| allowedHeaders | The request headers that the origin domain may specify on the CORS request. | string |
-| allowedMethods | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | string |
-| allowedOrigins | The origin domains that are permitted to make a request against the service via CORS. | string (required) |
-| exposedHeaders | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | string |
-| maxAgeInSeconds | The maximum amount time that a browser should cache the preflight OPTIONS request. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| allowedOrigins | Yes | The origin domains that are permitted to make a request against the service via CORS. | `string` |
+| allowedHeaders | No | The request headers that the origin domain may specify on the CORS request. | `string` |
+| allowedMethods | No | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | `string` |
+| exposedHeaders | No | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | `string` |
+| maxAgeInSeconds | No | The maximum amount time that a browser should cache the preflight OPTIONS request. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| analyticalStorageConfiguration | Analytical storage specific properties. | [AnalyticalStorageConfiguration](#analyticalstorageconfiguration-1) |
-| apiProperties | API specific properties. Currently, supported only for MongoDB API. | [ApiProperties](#apiproperties-1) |
-| backupPolicy | The object representing the policy for taking backups on an account. | [BackupPolicy](#backuppolicy-1) |
-| capabilities | List of Cosmos DB capabilities for the account | [Capability](#capability-1)[] |
-| capacity | The object that represents all properties related to capacity enforcement on an account. | [Capacity](#capacity-1) |
-| connectorOffer | The cassandra connector offer type for the Cosmos DB database C* account. | 'Small' |
-| consistencyPolicy | The consistency policy for the Cosmos DB account. | [ConsistencyPolicy](#consistencypolicy-1) |
-| cors | The CORS policy for the Cosmos DB database account. | [CorsPolicy](#corspolicy-1)[] |
-| createMode | Enum to indicate the mode of account creation. | 'Default'<br />'Restore' |
-| customerManagedKeyStatus | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | string |
-| databaseAccountOfferType | The offer type for the database | 'Standard' (required) |
-| defaultIdentity | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | string |
-| disableKeyBasedMetadataWriteAccess | Disable write operations on metadata resources (databases, containers, throughput) via account keys | bool |
-| disableLocalAuth | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | bool |
-| enableAnalyticalStorage | Flag to indicate whether to enable storage analytics. | bool |
-| enableAutomaticFailover | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | bool |
-| enableBurstCapacity | Flag to indicate enabling/disabling of Burst Capacity feature on the account | bool |
-| enableCassandraConnector | Enables the cassandra connector on the Cosmos DB C* account | bool |
-| enableFreeTier | Flag to indicate whether Free Tier is enabled. | bool |
-| enableMultipleWriteLocations | Enables the account to write in multiple locations | bool |
-| enablePartitionMerge | Flag to indicate enabling/disabling of Partition Merge feature on the account | bool |
-| ipRules | List of IpRules. | [IpAddressOrRange](#ipaddressorrange-1)[] |
-| isVirtualNetworkFilterEnabled | Flag to indicate whether to enable/disable Virtual Network ACL rules. | bool |
-| keyVaultKeyUri | The URI of the key vault | string |
-| locations | An array that contains the georeplication locations enabled for the Cosmos DB account. | [Location](#location-1)[] (required) |
-| minimalTlsVersion | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | 'Tls'<br />'Tls11'<br />'Tls12' |
-| networkAclBypass | Indicates what services are allowed to bypass firewall checks. | 'AzureServices'<br />'None' |
-| networkAclBypassResourceIds | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | string[] |
-| publicNetworkAccess | Whether requests from Public Network are allowed | 'Disabled'<br />'Enabled'<br />'SecuredByPerimeter' |
-| restoreParameters | Parameters to indicate the information about the restore. | [RestoreParameters](#restoreparameters-1) |
-| virtualNetworkRules | List of Virtual Network ACL rules configured for the Cosmos DB account. | [VirtualNetworkRule](#virtualnetworkrule-1)[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseAccountOfferType | Yes | The offer type for the database | `'Standard'` |
+| locations | Yes | An array that contains the georeplication locations enabled for the Cosmos DB account. | [`Location[]`](#location-1) |
+| analyticalStorageConfiguration | No | Analytical storage specific properties. | [`AnalyticalStorageConfiguration`](#analyticalstorageconfiguration-1) |
+| apiProperties | No | API specific properties. Currently, supported only for MongoDB API. | [`ApiProperties`](#apiproperties-1) |
+| backupPolicy | No | The object representing the policy for taking backups on an account. | [`BackupPolicy`](#backuppolicy-1) |
+| capabilities | No | List of Cosmos DB capabilities for the account | [`Capability[]`](#capability-1) |
+| capacity | No | The object that represents all properties related to capacity enforcement on an account. | [`Capacity`](#capacity-1) |
+| connectorOffer | No | The cassandra connector offer type for the Cosmos DB database C* account. | `'Small'` |
+| consistencyPolicy | No | The consistency policy for the Cosmos DB account. | [`ConsistencyPolicy`](#consistencypolicy-1) |
+| cors | No | The CORS policy for the Cosmos DB database account. | [`CorsPolicy[]`](#corspolicy-1) |
+| createMode | No | Enum to indicate the mode of account creation. | `'Default'`, `'Restore'` |
+| customerManagedKeyStatus | No | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | `string` |
+| defaultIdentity | No | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | `string` |
+| disableKeyBasedMetadataWriteAccess | No | Disable write operations on metadata resources (databases, containers, throughput) via account keys | `bool` |
+| disableLocalAuth | No | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | `bool` |
+| enableAnalyticalStorage | No | Flag to indicate whether to enable storage analytics. | `bool` |
+| enableAutomaticFailover | No | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | `bool` |
+| enableBurstCapacity | No | Flag to indicate enabling/disabling of Burst Capacity feature on the account | `bool` |
+| enableCassandraConnector | No | Enables the cassandra connector on the Cosmos DB C* account | `bool` |
+| enableFreeTier | No | Flag to indicate whether Free Tier is enabled. | `bool` |
+| enableMultipleWriteLocations | No | Enables the account to write in multiple locations | `bool` |
+| enablePartitionMerge | No | Flag to indicate enabling/disabling of Partition Merge feature on the account | `bool` |
+| ipRules | No | List of IpRules. | [`IpAddressOrRange[]`](#ipaddressorrange-1) |
+| isVirtualNetworkFilterEnabled | No | Flag to indicate whether to enable/disable Virtual Network ACL rules. | `bool` |
+| keyVaultKeyUri | No | The URI of the key vault | `string` |
+| minimalTlsVersion | No | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | `'Tls'`, `'Tls11'`, `'Tls12'` |
+| networkAclBypass | No | Indicates what services are allowed to bypass firewall checks. | `'AzureServices'`, `'None'` |
+| networkAclBypassResourceIds | No | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | `string[]` |
+| publicNetworkAccess | No | Whether requests from Public Network are allowed | `'Disabled'`, `'Enabled'`, `'SecuredByPerimeter'` |
+| restoreParameters | No | Parameters to indicate the information about the restore. | [`RestoreParameters`](#restoreparameters-1) |
+| virtualNetworkRules | No | List of Virtual Network ACL rules configured for the Cosmos DB account. | [`VirtualNetworkRule[]`](#virtualnetworkrule-1) |
 
 ### DatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| collectionNames | The names of the collections available for restore. | string[] |
-| databaseName | The name of the database available for restore. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| collectionNames | No | The names of the collections available for restore. | `string[]` |
+| databaseName | No | The name of the database available for restore. | `string` |
 
 ### GremlinDatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databaseName | The name of the gremlin database available for restore. | string |
-| graphNames | The names of the graphs available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseName | No | The name of the gremlin database available for restore. | `string` |
+| graphNames | No | The names of the graphs available for restore. | `string[]` |
 
 ### IpAddressOrRange
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| ipAddressOrRange | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| ipAddressOrRange | No | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | `string` |
 
 ### Location
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| failoverPriority | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | int <br /><br />Constraints:<br />Min value = 0 |
-| isZoneRedundant | Flag to indicate whether or not this region is an AvailabilityZone region | bool |
-| locationName | The name of the region. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| failoverPriority | No | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | `int`<br />Constraints: min value 0 |
+| isZoneRedundant | No | Flag to indicate whether or not this region is an AvailabilityZone region | `bool` |
+| locationName | No | The name of the region. | `string` |
 
 ### ManagedServiceIdentity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| type | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | 'None'<br />'SystemAssigned'<br />'SystemAssigned,UserAssigned'<br />'UserAssigned' |
-| userAssignedIdentities | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [ManagedServiceIdentityUserAssignedIdentities](#managedserviceidentityuserassignedidentities-1) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | No | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | `'None'`, `'SystemAssigned'`, `'SystemAssigned,UserAssigned'`, `'UserAssigned'` |
+| userAssignedIdentities | No | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [`ManagedServiceIdentityUserAssignedIdentities`](#managedserviceidentityuserassignedidentities-1) |
 
 ### ManagedServiceIdentityUserAssignedIdentities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### PeriodicModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| periodicModeProperties | Configuration values for periodic mode backup | [PeriodicModeProperties](#periodicmodeproperties-1) |
-| type | Describes the mode of backups. | 'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Periodic'` |
+| periodicModeProperties | No | Configuration values for periodic mode backup | [`PeriodicModeProperties`](#periodicmodeproperties-1) |
 
 ### PeriodicModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| backupIntervalInMinutes | An integer representing the interval in minutes between two backups | int <br /><br />Constraints:<br />Min value = 0 |
-| backupRetentionIntervalInHours | An integer representing the time (in hours) that each backup is retained | int <br /><br />Constraints:<br />Min value = 0 |
-| backupStorageRedundancy | Enum to indicate type of backup residency | 'Geo'<br />'Local'<br />'Zone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| backupIntervalInMinutes | No | An integer representing the interval in minutes between two backups | `int`<br />Constraints: min value 0 |
+| backupRetentionIntervalInHours | No | An integer representing the time (in hours) that each backup is retained | `int`<br />Constraints: min value 0 |
+| backupStorageRedundancy | No | Enum to indicate type of backup residency | `'Geo'`, `'Local'`, `'Zone'` |
 
 ### RestoreParameters
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databasesToRestore | List of specific databases available for restore. | [DatabaseRestoreResource](#databaserestoreresource-1)[] |
-| gremlinDatabasesToRestore | List of specific gremlin databases available for restore. | [GremlinDatabaseRestoreResource](#gremlindatabaserestoreresource-1)[] |
-| restoreMode | Describes the mode of the restore. | 'PointInTime' |
-| restoreSource | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | string |
-| restoreTimestampInUtc | Time to which the account has to be restored (ISO-8601 format). | string |
-| tablesToRestore | List of specific tables available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databasesToRestore | No | List of specific databases available for restore. | [`DatabaseRestoreResource[]`](#databaserestoreresource-1) |
+| gremlinDatabasesToRestore | No | List of specific gremlin databases available for restore. | [`GremlinDatabaseRestoreResource[]`](#gremlindatabaserestoreresource-1) |
+| restoreMode | No | Describes the mode of the restore. | `'PointInTime'` |
+| restoreSource | No | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | `string` |
+| restoreTimestampInUtc | No | Time to which the account has to be restored (ISO-8601 format). | `string` |
+| tablesToRestore | No | List of specific tables available for restore. | `string[]` |
 
 ### Tags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### VirtualNetworkRule
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | string |
-| ignoreMissingVNetServiceEndpoint | Create firewall rule before the virtual network has vnet service endpoint enabled. | bool |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | `string` |
+| ignoreMissingVNetServiceEndpoint | No | Create firewall rule before the virtual network has vnet service endpoint enabled. | `bool` |
 
 
 ::: zone-end
@@ -923,6 +926,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 ### Terraform Samples
 
 A basic example of deploying CosmosDB (formally DocumentDB) Account.
+
+> [!NOTE]
+> This sample uses API version `2021-10-15`, but this page documents API version `2024-05-15`. Some properties might differ between versions.
 
 ```terraform
 terraform {
@@ -1166,204 +1172,204 @@ For **Periodic**, use:
 ## Property Values
 ### Microsoft.DocumentDB/databaseAccounts
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| identity | Identity for the resource. | [ManagedServiceIdentity](#managedserviceidentity-2) |
-| kind | Indicates the type of database account. This can only be set at database account creation. | 'GlobalDocumentDB'<br />'MongoDB'<br />'Parse' |
-| location | The location of the resource group to which the resource belongs. | string |
-| name | The resource name | string <br /><br />Constraints:<br />Min length = 3<br />Max length = 50<br />Pattern = `^[a-z0-9]+(-[a-z0-9]+)*` (required) |
-| properties | Properties to create and update Azure Cosmos DB database accounts. | [DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties-2) (required) |
-| tags | Resource tags | Dictionary of tag names and values. |
-| type | The resource type | "Microsoft.DocumentDB/databaseAccounts@2024-05-15" |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The resource name | `string`<br />Constraints: length 3 to 50; pattern `^[a-z0-9]+(-[a-z0-9]+)*` |
+| properties | Yes | Properties to create and update Azure Cosmos DB database accounts. | [`DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties`](#databaseaccountcreateupdatepropertiesordatabaseaccountgetproperties-2) |
+| type | Yes | The resource type | `"Microsoft.DocumentDB/databaseAccounts@2024-05-15"` |
+| identity | No | Identity for the resource. | [`ManagedServiceIdentity`](#managedserviceidentity-2) |
+| kind | No | Indicates the type of database account. This can only be set at database account creation. | `'GlobalDocumentDB'`, `'MongoDB'`, `'Parse'` |
+| location | No | The location of the resource group to which the resource belongs. | `string` |
+| tags | No | Resource tags | Dictionary of tag names and values. |
 
 ### AnalyticalStorageConfiguration
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| schemaType | Describes the types of schema for analytical storage. | 'FullFidelity'<br />'WellDefined' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| schemaType | No | Describes the types of schema for analytical storage. | `'FullFidelity'`, `'WellDefined'` |
 
 ### ApiProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| serverVersion | Describes the ServerVersion of an a MongoDB account. | '3.2'<br />'3.6'<br />'4.0'<br />'4.2'<br />'5.0'<br />'6.0' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| serverVersion | No | Describes the ServerVersion of an a MongoDB account. | `'3.2'`, `'3.6'`, `'4.0'`, `'4.2'`, `'5.0'`, `'6.0'` |
 
 ### BackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| migrationState | The object representing the state of the migration between the backup policies. | [BackupPolicyMigrationState](#backuppolicymigrationstate-2) |
-| type | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy-2). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy-2). | 'Continuous'<br />'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Set to 'Continuous' for type [ContinuousModeBackupPolicy](#continuousmodebackuppolicy-2). Set to 'Periodic' for type [PeriodicModeBackupPolicy](#periodicmodebackuppolicy-2). | `'Continuous'`, `'Periodic'` |
+| migrationState | No | The object representing the state of the migration between the backup policies. | [`BackupPolicyMigrationState`](#backuppolicymigrationstate-2) |
 
 ### BackupPolicyMigrationState
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| startTime | Time at which the backup policy migration started (ISO-8601 format). | string |
-| status | Describes the status of migration between backup policy types. | 'Completed'<br />'Failed'<br />'InProgress'<br />'Invalid' |
-| targetType | Describes the target backup policy type of the backup policy migration. | 'Continuous'<br />'Periodic' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| startTime | No | Time at which the backup policy migration started (ISO-8601 format). | `string` |
+| status | No | Describes the status of migration between backup policy types. | `'Completed'`, `'Failed'`, `'InProgress'`, `'Invalid'` |
+| targetType | No | Describes the target backup policy type of the backup policy migration. | `'Continuous'`, `'Periodic'` |
 
 ### Capability
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | No | Name of the Cosmos DB capability. For example, "name": "EnableCassandra". Current values also include "EnableTable" and "EnableGremlin". | `string` |
 
 ### Capacity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| totalThroughputLimit | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | int <br /><br />Constraints:<br />Min value = -1 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| totalThroughputLimit | No | The total throughput limit imposed on the account. A totalThroughputLimit of 2000 imposes a strict limit of max throughput that can be provisioned on that account to be 2000. A totalThroughputLimit of -1 indicates no limits on provisioning of throughput. | `int`<br />Constraints: min value -1 |
 
 ### Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### ConsistencyPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| defaultConsistencyLevel | The default consistency level and configuration settings of the Cosmos DB account. | 'BoundedStaleness'<br />'ConsistentPrefix'<br />'Eventual'<br />'Session'<br />'Strong' (required) |
-| maxIntervalInSeconds | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 5<br />Max value = 86400 |
-| maxStalenessPrefix | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| defaultConsistencyLevel | Yes | The default consistency level and configuration settings of the Cosmos DB account. | `'BoundedStaleness'`, `'ConsistentPrefix'`, `'Eventual'`, `'Session'`, `'Strong'` |
+| maxIntervalInSeconds | No | When used with the Bounded Staleness consistency level, this value represents the time amount of staleness (in seconds) tolerated. Accepted range for this value is 5 - 86400. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 5 to 86400 |
+| maxStalenessPrefix | No | When used with the Bounded Staleness consistency level, this value represents the number of stale requests tolerated. Accepted range for this value is 1 – 2,147,483,647. Required when defaultConsistencyPolicy is set to 'BoundedStaleness'. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### ContinuousModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| continuousModeProperties | Configuration values for continuous mode backup | [ContinuousModeProperties](#continuousmodeproperties-2) |
-| type | Describes the mode of backups. | 'Continuous' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Continuous'` |
+| continuousModeProperties | No | Configuration values for continuous mode backup | [`ContinuousModeProperties`](#continuousmodeproperties-2) |
 
 ### ContinuousModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| tier | Enum to indicate type of Continuous backup mode | 'Continuous30Days'<br />'Continuous7Days' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| tier | No | Enum to indicate type of Continuous backup mode | `'Continuous30Days'`, `'Continuous7Days'` |
 
 ### CorsPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| allowedHeaders | The request headers that the origin domain may specify on the CORS request. | string |
-| allowedMethods | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | string |
-| allowedOrigins | The origin domains that are permitted to make a request against the service via CORS. | string (required) |
-| exposedHeaders | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | string |
-| maxAgeInSeconds | The maximum amount time that a browser should cache the preflight OPTIONS request. | int <br /><br />Constraints:<br />Min value = 1<br />Max value = 2147483647 |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| allowedOrigins | Yes | The origin domains that are permitted to make a request against the service via CORS. | `string` |
+| allowedHeaders | No | The request headers that the origin domain may specify on the CORS request. | `string` |
+| allowedMethods | No | The methods (HTTP request verbs) that the origin domain may use for a CORS request. | `string` |
+| exposedHeaders | No | The response headers that may be sent in the response to the CORS request and exposed by the browser to the request issuer. | `string` |
+| maxAgeInSeconds | No | The maximum amount time that a browser should cache the preflight OPTIONS request. | `int`<br />Constraints: value 1 to 2147483647 |
 
 ### DatabaseAccountCreateUpdatePropertiesOrDatabaseAccountGetProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| analyticalStorageConfiguration | Analytical storage specific properties. | [AnalyticalStorageConfiguration](#analyticalstorageconfiguration-2) |
-| apiProperties | API specific properties. Currently, supported only for MongoDB API. | [ApiProperties](#apiproperties-2) |
-| backupPolicy | The object representing the policy for taking backups on an account. | [BackupPolicy](#backuppolicy-2) |
-| capabilities | List of Cosmos DB capabilities for the account | [Capability](#capability-2)[] |
-| capacity | The object that represents all properties related to capacity enforcement on an account. | [Capacity](#capacity-2) |
-| connectorOffer | The cassandra connector offer type for the Cosmos DB database C* account. | 'Small' |
-| consistencyPolicy | The consistency policy for the Cosmos DB account. | [ConsistencyPolicy](#consistencypolicy-2) |
-| cors | The CORS policy for the Cosmos DB database account. | [CorsPolicy](#corspolicy-2)[] |
-| createMode | Enum to indicate the mode of account creation. | 'Default'<br />'Restore' |
-| customerManagedKeyStatus | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | string |
-| databaseAccountOfferType | The offer type for the database | 'Standard' (required) |
-| defaultIdentity | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | string |
-| disableKeyBasedMetadataWriteAccess | Disable write operations on metadata resources (databases, containers, throughput) via account keys | bool |
-| disableLocalAuth | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | bool |
-| enableAnalyticalStorage | Flag to indicate whether to enable storage analytics. | bool |
-| enableAutomaticFailover | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | bool |
-| enableBurstCapacity | Flag to indicate enabling/disabling of Burst Capacity feature on the account | bool |
-| enableCassandraConnector | Enables the cassandra connector on the Cosmos DB C* account | bool |
-| enableFreeTier | Flag to indicate whether Free Tier is enabled. | bool |
-| enableMultipleWriteLocations | Enables the account to write in multiple locations | bool |
-| enablePartitionMerge | Flag to indicate enabling/disabling of Partition Merge feature on the account | bool |
-| ipRules | List of IpRules. | [IpAddressOrRange](#ipaddressorrange-2)[] |
-| isVirtualNetworkFilterEnabled | Flag to indicate whether to enable/disable Virtual Network ACL rules. | bool |
-| keyVaultKeyUri | The URI of the key vault | string |
-| locations | An array that contains the georeplication locations enabled for the Cosmos DB account. | [Location](#location-2)[] (required) |
-| minimalTlsVersion | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | 'Tls'<br />'Tls11'<br />'Tls12' |
-| networkAclBypass | Indicates what services are allowed to bypass firewall checks. | 'AzureServices'<br />'None' |
-| networkAclBypassResourceIds | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | string[] |
-| publicNetworkAccess | Whether requests from Public Network are allowed | 'Disabled'<br />'Enabled'<br />'SecuredByPerimeter' |
-| restoreParameters | Parameters to indicate the information about the restore. | [RestoreParameters](#restoreparameters-2) |
-| virtualNetworkRules | List of Virtual Network ACL rules configured for the Cosmos DB account. | [VirtualNetworkRule](#virtualnetworkrule-2)[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseAccountOfferType | Yes | The offer type for the database | `'Standard'` |
+| locations | Yes | An array that contains the georeplication locations enabled for the Cosmos DB account. | [`Location[]`](#location-2) |
+| analyticalStorageConfiguration | No | Analytical storage specific properties. | [`AnalyticalStorageConfiguration`](#analyticalstorageconfiguration-2) |
+| apiProperties | No | API specific properties. Currently, supported only for MongoDB API. | [`ApiProperties`](#apiproperties-2) |
+| backupPolicy | No | The object representing the policy for taking backups on an account. | [`BackupPolicy`](#backuppolicy-2) |
+| capabilities | No | List of Cosmos DB capabilities for the account | [`Capability[]`](#capability-2) |
+| capacity | No | The object that represents all properties related to capacity enforcement on an account. | [`Capacity`](#capacity-2) |
+| connectorOffer | No | The cassandra connector offer type for the Cosmos DB database C* account. | `'Small'` |
+| consistencyPolicy | No | The consistency policy for the Cosmos DB account. | [`ConsistencyPolicy`](#consistencypolicy-2) |
+| cors | No | The CORS policy for the Cosmos DB database account. | [`CorsPolicy[]`](#corspolicy-2) |
+| createMode | No | Enum to indicate the mode of account creation. | `'Default'`, `'Restore'` |
+| customerManagedKeyStatus | No | Indicates the status of the Customer Managed Key feature on the account. In case there are errors, the property provides troubleshooting guidance. | `string` |
+| defaultIdentity | No | The default identity for accessing key vault used in features like customer managed keys. The default identity needs to be explicitly set by the users. It can be "FirstPartyIdentity", "SystemAssignedIdentity" and more. | `string` |
+| disableKeyBasedMetadataWriteAccess | No | Disable write operations on metadata resources (databases, containers, throughput) via account keys | `bool` |
+| disableLocalAuth | No | Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. | `bool` |
+| enableAnalyticalStorage | No | Flag to indicate whether to enable storage analytics. | `bool` |
+| enableAutomaticFailover | No | Enables automatic failover of the write region in the rare event that the region is unavailable due to an outage. Automatic failover will result in a new write region for the account and is chosen based on the failover priorities configured for the account. | `bool` |
+| enableBurstCapacity | No | Flag to indicate enabling/disabling of Burst Capacity feature on the account | `bool` |
+| enableCassandraConnector | No | Enables the cassandra connector on the Cosmos DB C* account | `bool` |
+| enableFreeTier | No | Flag to indicate whether Free Tier is enabled. | `bool` |
+| enableMultipleWriteLocations | No | Enables the account to write in multiple locations | `bool` |
+| enablePartitionMerge | No | Flag to indicate enabling/disabling of Partition Merge feature on the account | `bool` |
+| ipRules | No | List of IpRules. | [`IpAddressOrRange[]`](#ipaddressorrange-2) |
+| isVirtualNetworkFilterEnabled | No | Flag to indicate whether to enable/disable Virtual Network ACL rules. | `bool` |
+| keyVaultKeyUri | No | The URI of the key vault | `string` |
+| minimalTlsVersion | No | Indicates the minimum allowed Tls version. The default value is Tls 1.2. Cassandra and Mongo APIs only work with Tls 1.2. | `'Tls'`, `'Tls11'`, `'Tls12'` |
+| networkAclBypass | No | Indicates what services are allowed to bypass firewall checks. | `'AzureServices'`, `'None'` |
+| networkAclBypassResourceIds | No | An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account. | `string[]` |
+| publicNetworkAccess | No | Whether requests from Public Network are allowed | `'Disabled'`, `'Enabled'`, `'SecuredByPerimeter'` |
+| restoreParameters | No | Parameters to indicate the information about the restore. | [`RestoreParameters`](#restoreparameters-2) |
+| virtualNetworkRules | No | List of Virtual Network ACL rules configured for the Cosmos DB account. | [`VirtualNetworkRule[]`](#virtualnetworkrule-2) |
 
 ### DatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| collectionNames | The names of the collections available for restore. | string[] |
-| databaseName | The name of the database available for restore. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| collectionNames | No | The names of the collections available for restore. | `string[]` |
+| databaseName | No | The name of the database available for restore. | `string` |
 
 ### GremlinDatabaseRestoreResource
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databaseName | The name of the gremlin database available for restore. | string |
-| graphNames | The names of the graphs available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databaseName | No | The name of the gremlin database available for restore. | `string` |
+| graphNames | No | The names of the graphs available for restore. | `string[]` |
 
 ### IpAddressOrRange
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| ipAddressOrRange | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| ipAddressOrRange | No | A single IPv4 address or a single IPv4 address range in CIDR format. Provided IPs must be well-formatted and cannot be contained in one of the following ranges: 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16, since these are not enforceable by the IP address filter. Example of valid inputs: “23.40.210.245” or “23.40.210.0/8”. | `string` |
 
 ### Location
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| failoverPriority | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | int <br /><br />Constraints:<br />Min value = 0 |
-| isZoneRedundant | Flag to indicate whether or not this region is an AvailabilityZone region | bool |
-| locationName | The name of the region. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| failoverPriority | No | The failover priority of the region. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists. | `int`<br />Constraints: min value 0 |
+| isZoneRedundant | No | Flag to indicate whether or not this region is an AvailabilityZone region | `bool` |
+| locationName | No | The name of the region. | `string` |
 
 ### ManagedServiceIdentity
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| type | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | 'None'<br />'SystemAssigned'<br />'SystemAssigned,UserAssigned'<br />'UserAssigned' |
-| userAssignedIdentities | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [ManagedServiceIdentityUserAssignedIdentities](#managedserviceidentityuserassignedidentities-2) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | No | The type of identity used for the resource. The type 'SystemAssigned,UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the service. | `'None'`, `'SystemAssigned'`, `'SystemAssigned,UserAssigned'`, `'UserAssigned'` |
+| userAssignedIdentities | No | The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. | [`ManagedServiceIdentityUserAssignedIdentities`](#managedserviceidentityuserassignedidentities-2) |
 
 ### ManagedServiceIdentityUserAssignedIdentities
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### PeriodicModeBackupPolicy
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| periodicModeProperties | Configuration values for periodic mode backup | [PeriodicModeProperties](#periodicmodeproperties-2) |
-| type | Describes the mode of backups. | 'Periodic' (required) |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| type | Yes | Describes the mode of backups. | `'Periodic'` |
+| periodicModeProperties | No | Configuration values for periodic mode backup | [`PeriodicModeProperties`](#periodicmodeproperties-2) |
 
 ### PeriodicModeProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| backupIntervalInMinutes | An integer representing the interval in minutes between two backups | int <br /><br />Constraints:<br />Min value = 0 |
-| backupRetentionIntervalInHours | An integer representing the time (in hours) that each backup is retained | int <br /><br />Constraints:<br />Min value = 0 |
-| backupStorageRedundancy | Enum to indicate type of backup residency | 'Geo'<br />'Local'<br />'Zone' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| backupIntervalInMinutes | No | An integer representing the interval in minutes between two backups | `int`<br />Constraints: min value 0 |
+| backupRetentionIntervalInHours | No | An integer representing the time (in hours) that each backup is retained | `int`<br />Constraints: min value 0 |
+| backupStorageRedundancy | No | Enum to indicate type of backup residency | `'Geo'`, `'Local'`, `'Zone'` |
 
 ### RestoreParameters
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| databasesToRestore | List of specific databases available for restore. | [DatabaseRestoreResource](#databaserestoreresource-2)[] |
-| gremlinDatabasesToRestore | List of specific gremlin databases available for restore. | [GremlinDatabaseRestoreResource](#gremlindatabaserestoreresource-2)[] |
-| restoreMode | Describes the mode of the restore. | 'PointInTime' |
-| restoreSource | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | string |
-| restoreTimestampInUtc | Time to which the account has to be restored (ISO-8601 format). | string |
-| tablesToRestore | List of specific tables available for restore. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| databasesToRestore | No | List of specific databases available for restore. | [`DatabaseRestoreResource[]`](#databaserestoreresource-2) |
+| gremlinDatabasesToRestore | No | List of specific gremlin databases available for restore. | [`GremlinDatabaseRestoreResource[]`](#gremlindatabaserestoreresource-2) |
+| restoreMode | No | Describes the mode of the restore. | `'PointInTime'` |
+| restoreSource | No | The id of the restorable database account from which the restore has to be initiated. For example: /subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{restorableDatabaseAccountName} | `string` |
+| restoreTimestampInUtc | No | Time to which the account has to be restored (ISO-8601 format). | `string` |
+| tablesToRestore | No | List of specific tables available for restore. | `string[]` |
 
 ### Tags
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
 
 ### VirtualNetworkRule
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| id | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | string |
-| ignoreMissingVNetServiceEndpoint | Create firewall rule before the virtual network has vnet service endpoint enabled. | bool |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| id | No | Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}. | `string` |
+| ignoreMissingVNetServiceEndpoint | No | Create firewall rule before the virtual network has vnet service endpoint enabled. | `bool` |
 
 
 ::: zone-end

@@ -28,7 +28,7 @@
     {
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/configurations",
       "Path": "samples/flexibleservers/configurations/main.tf",
-      "Description": "A basic example of deploying Sets a MySQL Flexible Server Configuration value on a MySQL Flexible Server."
+      "Description": "A basic example of setting a MySQL Flexible Server Configuration value on a MySQL Flexible Server."
     },
     {
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/databases",
@@ -85,7 +85,7 @@
     {
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/configurations",
       "Path": "samples/flexibleservers/configurations/main.bicep",
-      "Description": "A basic example of deploying Sets a MySQL Flexible Server Configuration value on a MySQL Flexible Server."
+      "Description": "A basic example of setting a MySQL Flexible Server Configuration value on a MySQL Flexible Server."
     },
     {
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/databases",

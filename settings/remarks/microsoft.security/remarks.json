@@ -4,7 +4,7 @@
     {
       "ResourceType": "Microsoft.Security/advancedThreatProtectionSettings",
       "Path": "samples/advancedthreatprotectionsettings/main.tf",
-      "Description": "A basic example of deploying resources Advanced Threat Protection setting."
+      "Description": "A basic example of deploying a resource's Advanced Threat Protection setting."
     },
     {
       "ResourceType": "Microsoft.Security/assessmentMetadata",
@@ -34,19 +34,19 @@
     {
       "ResourceType": "Microsoft.Security/securityContacts",
       "Path": "samples/securitycontacts/main.tf",
-      "Description": "A basic example of deploying subscription's Security Center Contact."
+      "Description": "A basic example of deploying a subscription's Security Center Contact."
     },
     {
       "ResourceType": "Microsoft.Security/workspaceSettings",
       "Path": "samples/workspacesettings/main.tf",
-      "Description": "A basic example of deploying subscription's Security Center Workspace."
+      "Description": "A basic example of deploying a subscription's Security Center Workspace."
     }
   ],
   "BicepSamples": [
     {
       "ResourceType": "Microsoft.Security/advancedThreatProtectionSettings",
       "Path": "samples/advancedthreatprotectionsettings/main.bicep",
-      "Description": "A basic example of deploying resources Advanced Threat Protection setting."
+      "Description": "A basic example of deploying a resource's Advanced Threat Protection setting."
     },
     {
       "ResourceType": "Microsoft.Security/assessmentMetadata",
@@ -71,7 +71,7 @@
     {
       "ResourceType": "Microsoft.Security/securityContacts",
       "Path": "samples/securitycontacts/main.bicep",
-      "Description": "A basic example of deploying subscription's Security Center Contact."
+      "Description": "A basic example of deploying a subscription's Security Center Contact."
     },
     {
       "ResourceType": "Microsoft.Security/assessments",
@@ -86,12 +86,12 @@
     {
       "ResourceType": "Microsoft.Security/workspaceSettings",
       "Path": "samples/workspacesettings/main.bicep",
-      "Description": "A basic example of deploying subscription's Security Center Workspace."
+      "Description": "A basic example of deploying a subscription's Security Center Workspace."
     },
     {
       "ResourceType": "Microsoft.Security/workspaceSettings",
       "Path": "samples/workspacesettings/main-rg-module.bicep",
-      "Description": "A basic example of deploying subscription's Security Center Workspace."
+      "Description": "A basic example of deploying a subscription's Security Center Workspace."
     }
   ]
 }
