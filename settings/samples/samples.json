@@ -2053,7 +2053,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver application server",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-apps",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2066,7 +2066,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver ASCS",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-ascs",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2079,7 +2079,7 @@
     },
     {
       "Title": "SAP LaMa template for SAP NetWeaver database server",
-      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see https://docs.microsoft.com/azure/virtual-machines/workloads/sap/lama-installation.",
+      "Description": "This template deploys a virtual machine and installs the required applications to use this virtual machine for SAP LaMa. The template also creates the required disk layout. For more information about managing Azure virtual machines with SAP LaMa, see [Set up the SAP LaMa connector for Azure](https://learn.microsoft.com/azure/sap/workloads/lama-installation).",
       "Path": "application-workloads/sap/sap-lama-database",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -2133,8 +2133,8 @@
       "HasBicep": false
     },
     {
-      "Title": "SharePoint Subscription / 2019 / 2016 fully configured",
-      "Description": "Create a DC, a SQL Server 2025, and from 1 to 5 server(s) hosting a SharePoint Subscription / 2019 / 2016 farm with an extensive configuration, including trusted authentication, user profiles with personal sites, an OAuth trust (using a certificate), a dedicated IIS site for hosting high-trust add-ins, etc... The latest version of key softwares (including Fiddler, vscode, np++, 7zip, ULS Viewer) is installed. SharePoint machines have additional fine-tuning to make them immediately usable (remote administration tools, custom policies for Edge and Chrome, shortcuts, etc...).",
+      "Title": "SharePoint Subscription Edition fully configured",
+      "Description": "Create a DC, a SQL Server 2025, and from 1 to 5 server(s) hosting a SharePoint Subscription Edition farm with an extensive configuration, including trusted authentication, user profiles with personal sites, an OAuth trust (using a certificate), a dedicated IIS site for hosting high-trust add-ins, etc... The latest version of key softwares (including Fiddler, vscode, np++, 7zip, ULS Viewer) is installed. SharePoint machines have additional fine-tuning to make them immediately usable (remote administration tools, custom policies for Edge and Chrome, shortcuts, etc...).",
       "Path": "application-workloads/sharepoint/sharepoint-adfs",
       "ResourceTypes": [],
       "HasBicep": true
@@ -3541,6 +3541,15 @@
       "HasBicep": false
     },
     {
+      "Title": "Entitlement Management CDPR Logic App",
+      "Description": "Deploy a sample Logic App for custom-data-provided resources (CDPR) in Microsoft Entra Entitlement Management, with an authenticated HTTP trigger, event routing, and managed-identity assignment callbacks.",
+      "Path": "demos/identitygovernance-entitlementmanagement-extensibility-cdpr-sample-logicapp",
+      "ResourceTypes": [
+        "Microsoft.Logic/workflows"
+      ],
+      "HasBicep": false
+    },
+    {
       "Title": "Deploy a sample logic app, to use as Entitlement Management custom extensions",
       "Description": "This template creates a simple logic app with all the authorization policy settings, service now connetion to create tickets and schema to http trigger that is needed by Entitlement Management custom extension API.",
       "Path": "demos/identitygovernance-entitlementmanagement-extensibility-servicenow-sample-logicapp",
@@ -4458,7 +4467,7 @@
     },
     {
       "Title": "WinRM on a Windows VM",
-      "Description": "This template installs a certificate from Azure Key Vault on a Virtual Machine and opens up WinRM HTTP and HTTPS listeners. Prerequisite: A certificate uploaded to Azure Key Vault. Create the Key Vault using the template at http://azure.microsoft.com/en-us/documentation/templates/101-create-key-vault",
+      "Description": "This template installs a certificate from Azure Key Vault on a Virtual Machine and opens up WinRM HTTP and HTTPS listeners. Prerequisite: A certificate uploaded to Azure Key Vault.",
       "Path": "demos/vm-winrm-keyvault-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -4808,9 +4817,26 @@
       "Description": "This template demonstrates how to create a API Management service and configure sub-entities",
       "Path": "quickstarts/microsoft.apimanagement/api-management-create-all-resources",
       "ResourceTypes": [
-        "Microsoft.ApiManagement/service"
+        "Microsoft.ApiManagement/service",
+        "Microsoft.ApiManagement/service/apis",
+        "Microsoft.ApiManagement/service/apis/operations",
+        "Microsoft.ApiManagement/service/apis/operations/policies",
+        "Microsoft.ApiManagement/service/apis/policies",
+        "Microsoft.ApiManagement/service/certificates",
+        "Microsoft.ApiManagement/service/groups",
+        "Microsoft.ApiManagement/service/groups/users",
+        "Microsoft.ApiManagement/service/identityProviders",
+        "Microsoft.ApiManagement/service/loggers",
+        "Microsoft.ApiManagement/service/openidConnectProviders",
+        "Microsoft.ApiManagement/service/policies",
+        "Microsoft.ApiManagement/service/products",
+        "Microsoft.ApiManagement/service/products/apis",
+        "Microsoft.ApiManagement/service/products/policies",
+        "Microsoft.ApiManagement/service/properties",
+        "Microsoft.ApiManagement/service/subscriptions",
+        "Microsoft.ApiManagement/service/users"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy API Management with an external Azure Cache for Redis",
@@ -4842,7 +4868,7 @@
       "ResourceTypes": [
         "Microsoft.ApiManagement/service"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create API Management in Internal VNet with App Gateway",
@@ -4901,7 +4927,7 @@
       "ResourceTypes": [
         "Microsoft.ApiManagement/service"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an API Management service with SSL from KeyVault",
@@ -4925,7 +4951,7 @@
         "Microsoft.ApiManagement/service/providers/diagnosticSettings",
         "Microsoft.OperationalInsights/workspaces"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Moesif API Analytics and Monetization",
@@ -5171,7 +5197,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Azure Spring Apps microservice application",
@@ -5218,7 +5244,7 @@
       "ResourceTypes": [
         "Microsoft.Authorization/policyAssignments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Assign built-in policy to audit VM managed disks",
@@ -5265,7 +5291,7 @@
         "Microsoft.Maps/accounts",
         "Microsoft.Maps/accounts/providers/roleAssignments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure Automation account",
@@ -5361,10 +5387,10 @@
       "Path": "quickstarts/microsoft.azurebusinesscontinuity/business-continuity-latest-recovery-point-age-alerts",
       "ResourceTypes": [
         "Microsoft.Authorization/roleAssignments",
-        "microsoft.insights/scheduledqueryrules",
+        "Microsoft.Insights/scheduledQueryRules",
         "Microsoft.ManagedIdentity/userAssignedIdentities"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy Microsoft Purview account",
@@ -5396,8 +5422,17 @@
       "Title": "creates an Azure Stack HCI 23H2 cluster",
       "Description": "This template creates an Azure Stack HCI 23H2 cluster using an ARM template, using custom storage IP",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-2-node-switched-custom-storageip-2411.3",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 23H2 cluster",
@@ -5410,15 +5445,33 @@
       "Title": "creates an Azure Stack HCI 23H2 cluster",
       "Description": "This template creates an Azure Stack HCI 23H2 cluster using an ARM template.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-2411.3",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 23H2 cluster in Switchless-Dual-link Networking mode",
       "Description": "This template creates an Azure Stack HCI 23H2 cluster using an ARM template.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-3Nodes-Switchless-DualLink-2411.3",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 23H2 cluster in Switchless-Dual-link Networking mode",
@@ -5431,8 +5484,17 @@
       "Title": "creates an Azure Stack HCI 23H2 cluster in Switchless-SingleLink networking mode",
       "Description": "This template creates an Azure Stack HCI 23H2 cluster using an ARM template.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-3Nodes-Switchless-SingleLink-2411.3",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 23H2 cluster in Switchless-SingleLink networking mode",
@@ -5445,8 +5507,17 @@
       "Title": "creates a four nodes Azure Local instance in Switchless-Dual-link Networking mode",
       "Description": "This template creates a four nodes Azure Local instance using an ARM template.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-4Nodes-Switchless-DualLink-2411.3",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates a four nodes Azure Local instance in Switchless-Dual-link Networking mode",
@@ -5466,8 +5537,17 @@
       "Title": "Deploy a Confidential VM (CVM) ready Azure Stack HCI Cluster",
       "Description": "This template creates a Confidential VM (CVM) ready Azure Stack HCI cluster with confidentialVmIntent enabled.",
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-cvm-intent",
-      "ResourceTypes": [],
-      "HasBicep": false
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeDevices",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 23H2 cluster",
@@ -5489,6 +5569,23 @@
       "Path": "quickstarts/microsoft.azurestackhci/create-cluster-rac-enabled",
       "ResourceTypes": [],
       "HasBicep": false
+    },
+    {
+      "Title": "Create an Azure Local cluster with iSCSI SAN storage",
+      "Description": "This ARM template validates and deploys an Active Directory domain-joined Azure Local cluster with external iSCSI SAN storage, per-node iSCSI networking, and optional CHAP authentication backed by Azure Key Vault.",
+      "Path": "quickstarts/microsoft.azurestackhci/create-cluster-san-iscsi",
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+        "Microsoft.AzureStackHCI/edgeMachines",
+        "Microsoft.AzureStackHCI/edgeMachines/deploymentSettings",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/providers/diagnosticsettings",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Storage/storageAccounts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "creates an Azure Stack HCI 24H2 cluster with SAN Storage",
@@ -5610,7 +5707,7 @@
       "ResourceTypes": [
         "Microsoft.Batch/batchAccounts/certificates"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Batch Account using a template",
@@ -5629,7 +5726,7 @@
       "ResourceTypes": [
         "Microsoft.Blockchain/blockchainMembers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Redis Cache with Microsoft Entra Authentication.",
@@ -5703,10 +5800,10 @@
       "Description": "This template shows how to deploy two Premium tier Azure Cache for Redis instances into separate Virtual Networks and link them with geo-replication.",
       "Path": "quickstarts/microsoft.cache/redis-vnet-geo-replication",
       "ResourceTypes": [
-        "Microsoft.Cache/Redis",
-        "Microsoft.Cache/Redis/linkedServers"
+        "Microsoft.Cache/redis",
+        "Microsoft.Cache/redis/linkedServers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a CDN Profile and a CDN Endpoint with parameters",
@@ -5785,9 +5882,10 @@
       "Path": "quickstarts/microsoft.cdn/cdn-with-waf-custom-rules",
       "ResourceTypes": [
         "Microsoft.Cdn/CdnWebApplicationFirewallPolicies",
-        "Microsoft.Cdn/profiles"
+        "Microsoft.Cdn/profiles",
+        "Microsoft.Cdn/profiles/endpoints"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Apply a WAF Policy for the OWASP top 10 to a CDN Endpoint",
@@ -5795,9 +5893,10 @@
       "Path": "quickstarts/microsoft.cdn/cdn-with-waf-managed-rules",
       "ResourceTypes": [
         "Microsoft.Cdn/CdnWebApplicationFirewallPolicies",
-        "Microsoft.Cdn/profiles"
+        "Microsoft.Cdn/profiles",
+        "Microsoft.Cdn/profiles/endpoints"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Apply a WAF Policy with rate limit rules to a CDN Endpoint",
@@ -5805,9 +5904,10 @@
       "Path": "quickstarts/microsoft.cdn/cdn-with-waf-rate-limit-rules",
       "ResourceTypes": [
         "Microsoft.Cdn/CdnWebApplicationFirewallPolicies",
-        "Microsoft.Cdn/profiles"
+        "Microsoft.Cdn/profiles",
+        "Microsoft.Cdn/profiles/endpoints"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a CDN Profile, a CDN Endpoint and a Web App",
@@ -6148,9 +6248,9 @@
       "Description": "This template demonstrates how to create a Trusted Signing Account in Azure.",
       "Path": "quickstarts/microsoft.codesigning/codesigning-create-account",
       "ResourceTypes": [
-        "microsoft.codesigning/codesigningaccounts"
+        "Microsoft.CodeSigning/codeSigningAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an Azure AI Vision resource",
@@ -6261,7 +6361,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/availabilitySets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates an encrypted managed disk from an encrypted VHD",
@@ -6290,7 +6390,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Disable encryption on a running Linux VM",
@@ -6299,7 +6399,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Disable encryption on Windows VM encrypted without AAD",
@@ -6308,7 +6408,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Disable encryption on a running Windows VM",
@@ -6326,7 +6426,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "This template decrypts previously encrypted Windows VMSS",
@@ -6335,7 +6435,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Discover Private IP dynamically",
@@ -6363,9 +6463,9 @@
         "Microsoft.KeyVault/vaults",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/publicIPAddresses",
-        "Microsoft.Network/VirtualNetworks"
+        "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a new encrypted windows vm from gallery image",
@@ -6377,9 +6477,9 @@
         "Microsoft.KeyVault/vaults",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/publicIPAddresses",
-        "Microsoft.Network/VirtualNetworks"
+        "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Enable encryption on a running Linux VM without AAD",
@@ -6388,7 +6488,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Enable encryption on a running Linux VM",
@@ -6397,7 +6497,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Enable data volume encryption on a running Linux VMSS",
@@ -6406,7 +6506,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "This template encrypts a running Windows VMSS",
@@ -6416,7 +6516,7 @@
         "Microsoft.Compute/virtualMachineScaleSets/extensions",
         "Microsoft.KeyVault/vaults"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Enable encryption on a running Windows VM & AAD",
@@ -6434,7 +6534,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Enable encryption on a running Windows VM",
@@ -6444,7 +6544,7 @@
         "Microsoft.Compute/virtualMachines/extensions",
         "Microsoft.KeyVault/vaults"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create and encrypt a new Linux VMSS with jumpbox",
@@ -6458,7 +6558,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create and encrypt a new Windows VMSS with jumpbox",
@@ -6474,7 +6574,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "GlassFish on SUSE",
@@ -6534,7 +6634,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy multiple VM Scale Sets of Linux VMs",
@@ -6566,7 +6666,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Premium Windows VM",
@@ -6580,7 +6680,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Azure Compute Gallery",
@@ -6589,7 +6689,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/galleries"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Image Definition in a Azure Compute Gallery",
@@ -6598,7 +6698,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/galleries/images"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Image Version in a Azure Compute Gallery",
@@ -6607,7 +6707,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/galleries/images/versions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates an ultra managed disk with a specific sector size",
@@ -6616,7 +6716,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/disks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Linux VM and update private IP to static",
@@ -6712,12 +6812,13 @@
       "Path": "quickstarts/microsoft.compute/vm-diagnostics-extension-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
+        "Microsoft.Compute/virtualMachines/extensions",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/publicIPAddresses",
-        "Microsoft.Network/virtualNetworks",
+        "Microsoft.Network/virtualnetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a VM in a VNET in different Resource Group",
@@ -6729,7 +6830,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Joins an existing Windows VM to AD Domain",
@@ -6738,7 +6839,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Join a VM to an existing domain",
@@ -6764,7 +6865,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a VM from a EfficientIP VHD",
@@ -6777,7 +6878,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a VM from User Image",
@@ -6792,7 +6893,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a VM in a new or existing vnet from a generalized VHD",
@@ -6806,7 +6907,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "CentOS/UbuntuServer Auto Dynamic Disks & Docker 1.12(cs)",
@@ -6850,7 +6951,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Windows VM with monitoring and diagnostics",
@@ -6858,12 +6959,13 @@
       "Path": "quickstarts/microsoft.compute/vm-monitoring-diagnostics-extension",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
+        "Microsoft.Compute/virtualMachines/extensions",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Terraform on Azure",
@@ -6924,7 +7026,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a VM with multiple IPs",
@@ -6937,7 +7039,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Linux VM (Ubuntu) with multiple NICs",
@@ -6951,7 +7053,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Virtual Machine with Conditional Resources",
@@ -6979,11 +7081,11 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Push a certificate onto a Windows VM",
-      "Description": "Push a certificate onto a Windows VM. Create the Key Vault using the template at http://azure.microsoft.com/en-us/documentation/templates/101-create-key-vault",
+      "Description": "Push a certificate onto a Windows VM",
       "Path": "quickstarts/microsoft.compute/vm-push-certificate-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7007,7 +7109,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple FreeBSD VM in resource group location",
@@ -7021,7 +7123,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Linux VM with Accelerated Networking",
@@ -7035,7 +7137,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Ubuntu Linux VM 20.04-LTS",
@@ -7063,7 +7165,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Red Hat Enterprise Linux VM (RHEL 7.8)",
@@ -7076,7 +7178,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SUSE Linux Enterprise Server VM (SLES 12)",
@@ -7090,7 +7192,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Windows Server VM with Visual Studio",
@@ -7128,10 +7230,10 @@
         "Microsoft.Compute/virtualMachines",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
-        "Microsoft.Network/publicIpAddresses",
+        "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a VM in a new or existing vnet from a custom VHD",
@@ -7145,7 +7247,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Existing SQL Server Auto Backup setup",
@@ -7154,7 +7256,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Existing SQL Server Auto Patching setup",
@@ -7163,7 +7265,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Existing SQL Server credentials setup with Azure Key Vault",
@@ -7172,7 +7274,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL Server 2014 SP2 Enterprise with Auto Backup",
@@ -7202,7 +7304,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL Server 2014 SP1 Enterprise with Azure Key Vault",
@@ -7229,7 +7331,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple Windows VM with tags",
@@ -7248,7 +7350,7 @@
     },
     {
       "Title": "Deploy a trusted launch capable Linux virtual machine",
-      "Description": "This template allows you to deploy a trusted launch capable Linux virtual machine using a few different options for the Linux version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
+      "Description": "This template allows you to deploy a trusted launch capable Linux virtual machine using a few different options for the Linux version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
       "Path": "quickstarts/microsoft.compute/vm-trustedlaunch-linux",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7262,7 +7364,7 @@
     },
     {
       "Title": "Deploy a trusted launch capable Windows virtual machine",
-      "Description": "This template allows you to deploy a trusted launch capable Windows virtual machine using a few different options for the Windows version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
+      "Description": "This template allows you to deploy a trusted launch capable Windows virtual machine using a few different options for the Windows version, using the latest patched version. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VM. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud. By default, this will deploy an Standard_D2_v3 size virtual machine in the resource group location and return the FQDN of the virtual machine.",
       "Path": "quickstarts/microsoft.compute/vm-trustedlaunch-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -7285,7 +7387,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Virus attack on Virtual Machines Scenario",
@@ -7337,7 +7439,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Windows Server VM with SSH",
@@ -7419,7 +7521,7 @@
         "Microsoft.Network/loadBalancers",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "VM Scale Set Configuration managed by Azure Automation",
@@ -7461,7 +7563,7 @@
         "Microsoft.Network/loadBalancers",
         "Microsoft.Network/publicIPAddresses"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Add multiple VMs into a Virtual Machine Scale Set",
@@ -7475,7 +7577,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "VMSS Flexible Orchestration Mode Quickstart Linux",
@@ -7505,7 +7607,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a VM Scale Set with a Linux custom image",
@@ -7532,7 +7634,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple VM Scale Set with Linux VMs",
@@ -7544,7 +7646,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Linux VMSS wth primary/secondary architecture",
@@ -7556,7 +7658,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Linux or Windows VMSS with MSI",
@@ -7579,20 +7681,20 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Manually change the number of VMs in a Scale Set",
       "Description": "This template allows you to manually change the number of VMs in a Scale Set.",
       "Path": "quickstarts/microsoft.compute/vmss-scale-existing",
       "ResourceTypes": [
-        "Microsoft.Insights/autoscaleSettings"
+        "Microsoft.Insights/autoscalesettings"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a trusted launch capable Windows VM Scale Set",
-      "Description": "This template allows you to deploy a trusted launch capable VM Scale Set of Windows VMs using the latest patched version of Windows Server 2016, Windows Server 2019 or Windows Server 2022 Azure Edition. These VMs are behind a load balancer with NAT rules for RDP connections. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VMSS. This extension will perform remote [attestation](https://docs.microsoft.com/en-us/windows/security/information-protection/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud.",
+      "Description": "This template allows you to deploy a trusted launch capable VM Scale Set of Windows VMs using the latest patched version of Windows Server 2016, Windows Server 2019 or Windows Server 2022 Azure Edition. These VMs are behind a load balancer with NAT rules for RDP connections. If you enable Secureboot and vTPM, the Guest Attestation extension will be installed on your VMSS. This extension will perform remote [attestation](https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#measured-boot-with-support-for-attestation) by the cloud.",
       "Path": "quickstarts/microsoft.compute/vmss-trustedlaunch-windows",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets",
@@ -7613,7 +7715,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a VM Scale Set with Linux VMs and Auto Scale",
@@ -7626,7 +7728,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SSL enabled VM Scale Set",
@@ -7638,7 +7740,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Scale Set into an existing vnet on Windows",
@@ -7647,7 +7749,7 @@
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachineScaleSets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Windows VM scale set with Azure Application Gateway",
@@ -7685,7 +7787,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a VM Scale Set with Windows VMs in Availability Zones",
@@ -7698,7 +7800,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a simple VM Scale Set with Windows VMs",
@@ -7711,7 +7813,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "VMSS with Public IP Prefix",
@@ -7733,7 +7835,7 @@
       "ResourceTypes": [
         "Microsoft.ConfidentialLedger/ledgers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Budget with Filter",
@@ -7769,7 +7871,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Instances - Linux container with public IP",
@@ -7785,7 +7887,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Instances - Linux container with emptyDir",
@@ -7794,7 +7896,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Instances - Linux container with gitRepo",
@@ -7803,7 +7905,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Instances - container with secrets",
@@ -7821,7 +7923,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an on-demand SFTP Server with persistent storage",
@@ -7844,7 +7946,7 @@
         "Microsoft.ContainerInstance/containerGroups",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "UDP Container in ACI",
@@ -7853,7 +7955,7 @@
       "ResourceTypes": [
         "Microsoft.ContainerInstance/containerGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Instances - VNet",
@@ -7885,7 +7987,7 @@
         "Microsoft.ContainerService/managedClusters",
         "Microsoft.Network/virtualNetworks/subnets/providers/roleAssignments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an AKS cluster for Azure ML",
@@ -7895,7 +7997,7 @@
         "Microsoft.ContainerService/managedClusters",
         "Microsoft.ContainerService/managedClusters/agentPools"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Container Registry with Geo-replication Template",
@@ -7951,28 +8053,7 @@
       "Title": "FinOps hub",
       "Description": "This template creates a new FinOps hub instance, including Data Explorer, Data Lake storage, and Data Factory.",
       "Path": "quickstarts/microsoft.costmanagement/finops-hub",
-      "ResourceTypes": [
-        "Microsoft.Authorization/roleAssignments",
-        "Microsoft.DataFactory/factories",
-        "Microsoft.KeyVault/vaults",
-        "Microsoft.KeyVault/vaults/accessPolicies",
-        "Microsoft.KeyVault/vaults/secrets",
-        "Microsoft.Kusto/clusters",
-        "Microsoft.Kusto/clusters/databases",
-        "Microsoft.Kusto/clusters/databases/scripts",
-        "Microsoft.Kusto/clusters/principalAssignments",
-        "Microsoft.ManagedIdentity/userAssignedIdentities",
-        "Microsoft.Network/networkSecurityGroups",
-        "Microsoft.Network/privateDnsZones",
-        "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-        "Microsoft.Network/privateEndpoints",
-        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-        "Microsoft.Network/virtualNetworks",
-        "Microsoft.Resources/deploymentScripts",
-        "Microsoft.Storage/storageAccounts",
-        "Microsoft.Storage/storageAccounts/blobServices",
-        "Microsoft.Storage/storageAccounts/blobServices/containers"
-      ],
+      "ResourceTypes": [],
       "HasBicep": true
     },
     {
@@ -8002,7 +8083,7 @@
         "Microsoft.CustomProviders/resourceProviders",
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a function app and call it using a Custom Resource",
@@ -8025,7 +8106,7 @@
         "Microsoft.CustomProviders/resourceProviders/customResources",
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a database watcher",
@@ -8236,27 +8317,37 @@
       "Description": "This template creates a data factory pipeline for a copy activity from Azure Blob into an Azure SQL Database while invoking a stored procedure",
       "Path": "quickstarts/microsoft.datafactory/data-factory-blob-to-sql-copy-stored-proc",
       "ResourceTypes": [
-        "Microsoft.DataFactory/datafactories"
+        "Microsoft.DataFactory/datafactories",
+        "Microsoft.DataFactory/datafactories/dataPipelines",
+        "Microsoft.DataFactory/datafactories/datasets",
+        "Microsoft.DataFactory/datafactories/linkedservices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Data Factory, Blob source, SQL sink and Pipeline",
       "Description": "This template creates a data factory pipeline for a copy activity from Azure Blob into an Azure SQL Database",
       "Path": "quickstarts/microsoft.datafactory/data-factory-blob-to-sql-copy",
       "ResourceTypes": [
-        "Microsoft.DataFactory/datafactories"
+        "Microsoft.DataFactory/datafactories",
+        "Microsoft.DataFactory/datafactories/dataPipelines",
+        "Microsoft.DataFactory/datafactories/datasets",
+        "Microsoft.DataFactory/datafactories/linkedservices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Two-Activity chained Data Factory Pipeline",
       "Description": "This template deploys a new Data Factory and requisite objects (linked services, datasets, pipelines, gateways, etc.) to fascilitate a two-activity chained Data Factory pipeline. The first leg of the pipeline leverages data management gateway to pull data from an on-premises SQL server source into Azure Data Lake Store in Apache orc columnar storage format. The second leg of the pipeline pulls data from orc files in Azure Data Lake Store and inserts into Azure SQL as a final destination. This pipeline can be easily customized to accomodated a wide variety of additional sources and targets.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-chained-copy-activities",
       "ResourceTypes": [
-        "Microsoft.DataFactory/datafactories"
+        "Microsoft.DataFactory/datafactories",
+        "Microsoft.DataFactory/datafactories/dataPipelines",
+        "Microsoft.DataFactory/datafactories/datasets",
+        "Microsoft.DataFactory/datafactories/gateways",
+        "Microsoft.DataFactory/datafactories/linkedservices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a blob for the data factory copy data tool quickstart",
@@ -8274,9 +8365,12 @@
       "Description": "This template creates a data factory pipeline with Copy and HDInsight Hive activities.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-ftp-hive-blob",
       "ResourceTypes": [
-        "Microsoft.DataFactory/datafactories"
+        "Microsoft.DataFactory/datafactories",
+        "Microsoft.DataFactory/datafactories/datapipelines",
+        "Microsoft.DataFactory/datafactories/datasets",
+        "Microsoft.DataFactory/datafactories/linkedservices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "More is possible with Azure Data Factory - One click to try Azure Data Factory",
@@ -8298,18 +8392,24 @@
       "Description": "This template creates a data factory pipeline with a HDInsight Hive activity.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-hive-transformation",
       "ResourceTypes": [
-        "Microsoft.DataFactory/datafactories"
+        "Microsoft.DataFactory/datafactories",
+        "Microsoft.DataFactory/datafactories/datapipelines",
+        "Microsoft.DataFactory/datafactories/datasets",
+        "Microsoft.DataFactory/datafactories/linkedservices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Data Factory, copy from Salesforce to Blob",
       "Description": "This template uses Azure Data Factory to perform data movement from Salesforce to Azure Blobs",
       "Path": "quickstarts/microsoft.datafactory/data-factory-salesforce-to-blob-copy",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/datasets",
+        "Microsoft.DataFactory/factories/linkedservices",
+        "Microsoft.DataFactory/factories/pipelines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Bulk copy using Azure Data Factory",
@@ -8340,27 +8440,36 @@
       "Description": "This template creates a V2 data factory that copies data from a folder in an Azure Blob Storage to a table in an Azure Database for MySQL.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-v2-blob-to-mysql-copy",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/datasets",
+        "Microsoft.DataFactory/factories/linkedservices",
+        "Microsoft.DataFactory/factories/pipelines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a V2 data factory (PostGre)",
       "Description": "This template creates a V2 data factory that copies data from a folder in an Azure Blob Storage to a table in an Azure Database for PostgreSQL.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-v2-blob-to-postgresql-copy",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/datasets",
+        "Microsoft.DataFactory/factories/linkedservices",
+        "Microsoft.DataFactory/factories/pipelines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a V2 data factory (SQL)",
       "Description": "This template creates a V2 data factory that copies data from a folder in an Azure Blob Storage to a table in an Azure SQL database.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-v2-blob-to-sql-copy",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/datasets",
+        "Microsoft.DataFactory/factories/linkedservices",
+        "Microsoft.DataFactory/factories/pipelines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an empty data factory",
@@ -8398,18 +8507,21 @@
       "Description": "This template creates a V2 data factory and then provisions an Azure SSIS integration runtime",
       "Path": "quickstarts/microsoft.datafactory/data-factory-v2-provision-ssis-runtime",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/integrationRuntimes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a V2 data factory (Spark)",
       "Description": "This template creates a V2 data factory that copies data from a folder in an Azure Blob Storage to another folder in the storage.",
       "Path": "quickstarts/microsoft.datafactory/data-factory-v2-transform-using-spark",
       "ResourceTypes": [
-        "Microsoft.DataFactory/factories"
+        "Microsoft.DataFactory/factories",
+        "Microsoft.DataFactory/factories/linkedservices",
+        "Microsoft.DataFactory/factories/pipelines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Use script extensions to install Mongo DB on Ubuntu VM",
@@ -8443,7 +8555,7 @@
         "Microsoft.DataLakeAnalytics/accounts",
         "Microsoft.DataLakeStore/accounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy Data Lake Store account with encryption(Data Lake)",
@@ -8471,7 +8583,7 @@
       "ResourceTypes": [
         "Microsoft.DataLakeStore/accounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Performs ETL job using Azure services",
@@ -8801,7 +8913,7 @@
     },
     {
       "Title": "Configure Dev Box service",
-      "Description": "This template would create all Dev Box admin resources as per Dev Box quick start guide (https://learn.microsoft.com/en-us/azure/dev-box/quickstart-create-dev-box). You can view all resources created, or directly go to DevPortal.microsoft.com to create your first Dev Box.",
+      "Description": "This template would create all Dev Box admin resources as per the [Dev Box quick start guide](https://learn.microsoft.com/azure/dev-box/quickstart-create-dev-box). You can view all resources created, or directly go to DevPortal.microsoft.com to create your first Dev Box.",
       "Path": "quickstarts/microsoft.devcenter/devbox-with-customized-image",
       "ResourceTypes": [
         "Microsoft.Authorization/roleAssignments",
@@ -8905,9 +9017,11 @@
       "Description": "This template creates a new DevTest Lab / DTL instance with a Windows Server 2019 Datacenter VM in it. More Azure Resource Manager Quickstart Templates for Azure DevTest Labs available at https://github.com/Azure/azure-devtestlab/tree/master/ARMTemplates",
       "Path": "quickstarts/microsoft.devtestlab/dtl-create-lab-windows-vm",
       "ResourceTypes": [
-        "Microsoft.DevTestLab/labs"
+        "Microsoft.DevTestLab/labs",
+        "Microsoft.DevTestLab/labs/virtualMachines",
+        "Microsoft.DevTestLab/labs/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a new lab in Azure DevTest Labs",
@@ -8916,7 +9030,7 @@
       "ResourceTypes": [
         "Microsoft.DevTestLab/labs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Digital Twins with Function and Private Link service",
@@ -8967,6 +9081,8 @@
         "Microsoft.Discovery/workspaces/chatModelDeployments",
         "Microsoft.Discovery/workspaces/projects",
         "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.Network/natGateways",
+        "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts",
         "Microsoft.Storage/storageAccounts/blobServices",
@@ -9132,9 +9248,9 @@
       "ResourceTypes": [
         "Microsoft.DocumentDB/databaseAccounts",
         "Microsoft.DocumentDB/databaseAccounts/apis/databases",
-        "Microsoft.DocumentDb/databaseAccounts/apis/databases/containers"
+        "Microsoft.DocumentDB/databaseAccounts/apis/databases/containers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Cosmos DB SQL Account with data plane RBAC",
@@ -9228,7 +9344,7 @@
         "Microsoft.EventGrid/topics",
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Event Grid custom topic and event hub handler",
@@ -9237,9 +9353,10 @@
       "ResourceTypes": [
         "Microsoft.EventGrid/eventSubscriptions",
         "Microsoft.EventGrid/topics",
-        "Microsoft.EventHub/namespaces"
+        "Microsoft.EventHub/namespaces",
+        "Microsoft.EventHub/namespaces/eventhubs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Event Grid subscription for resource events",
@@ -9248,7 +9365,7 @@
       "ResourceTypes": [
         "Microsoft.EventGrid/eventSubscriptions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure Event Grid Custom Topic and Queue Subscription",
@@ -9269,9 +9386,10 @@
       "ResourceTypes": [
         "Microsoft.EventGrid/eventSubscriptions",
         "Microsoft.EventGrid/topics",
-        "Microsoft.ServiceBus/namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/topics"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Blob Storage and Event Grid subscription to the Blob",
@@ -9311,18 +9429,22 @@
       "Path": "quickstarts/microsoft.eventhub/eventhub-create-authrule-namespace-and-eventhub",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
-        "Microsoft.EventHub/namespaces/AuthorizationRules"
+        "Microsoft.EventHub/namespaces/authorizationRules",
+        "Microsoft.EventHub/namespaces/eventhubs",
+        "Microsoft.EventHub/namespaces/eventhubs/authorizationRules",
+        "Microsoft.EventHub/namespaces/eventhubs/consumergroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Eventhub namespace and geo-recovery configuration",
       "Description": "This template enables you to deploy a Service Bus namespace with a Basic/Standard SKU.",
       "Path": "quickstarts/microsoft.eventhub/eventhub-create-namespace-geo-recoveryconfiguration",
       "ResourceTypes": [
-        "Microsoft.EventHub/namespaces"
+        "Microsoft.EventHub/namespaces",
+        "Microsoft.EventHub/namespaces/disasterRecoveryConfigs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Eventhub namespace IP Filter rule",
@@ -9330,9 +9452,9 @@
       "Path": "quickstarts/microsoft.eventhub/eventhub-namespace-ipfilter",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
-        "Microsoft.EventHub/namespaces/IPFilterRules"
+        "Microsoft.EventHub/namespaces/ipfilterrules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Event Hubs namespace Virtual Network rule",
@@ -9340,10 +9462,10 @@
       "Path": "quickstarts/microsoft.eventhub/eventhub-namespace-vnet",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
-        "Microsoft.EventHub/namespaces/VirtualNetworkRules",
+        "Microsoft.EventHub/namespaces/virtualnetworkrules",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates Eventhub cluster, namesapce & eventhub",
@@ -9380,18 +9502,20 @@
       "Description": "This template enables you to deploy a EventHubs namespace with an event hub and enabling Capture on it",
       "Path": "quickstarts/microsoft.eventhub/eventhubs-create-namespace-and-enable-capture",
       "ResourceTypes": [
-        "Microsoft.EventHub/Namespaces"
+        "Microsoft.EventHub/namespaces",
+        "Microsoft.EventHub/namespaces/eventhubs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an EventHubs namespace and enable auto-inflate",
       "Description": "This template enables you to deploy an Event Hubs Standard namespace, an Event Hub, and a consumer group.This template also turns on the auto-inflate feature on your namespace.",
       "Path": "quickstarts/microsoft.eventhub/eventhubs-create-namespace-and-enable-inflate",
       "ResourceTypes": [
-        "Microsoft.EventHub/namespaces"
+        "Microsoft.EventHub/namespaces",
+        "Microsoft.EventHub/namespaces/eventhubs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an event hub",
@@ -9442,7 +9566,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Network/virtualNetworks/subnets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "HDInsight with Load-based Autoscale Enabled",
@@ -9452,7 +9576,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "HDInsight with schedule-based Autoscale Enabled",
@@ -9462,7 +9586,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "HDInsight with custom Ambari + Hive Metastore DB in VNET",
@@ -9472,7 +9596,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Sql/servers/databases"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy HDInsight on new Data Lake Store and Storage",
@@ -9483,7 +9607,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy Linux HBase cluster with enhanced writes in HDInsight",
@@ -9493,7 +9617,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a VNet, and a HBase cluster within the VNet",
@@ -9504,7 +9628,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Linux-based HBase cluster in HDInsight",
@@ -9529,7 +9653,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an Azure VNet and two HBase clusters within the VNet",
@@ -9540,7 +9664,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy HBase replication with two VNets in one region",
@@ -9552,11 +9676,11 @@
         "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
-      "Title": "Deploy an Interative Hive cluster in HDInsight",
-      "Description": "This template allows you to create an Interative Hive (LLAP) cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey",
+      "Title": "Deploy an Interactive Hive cluster in HDInsight",
+      "Description": "This template allows you to create an Interactive Hive (LLAP) cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-interactive-hive",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9566,7 +9690,7 @@
     },
     {
       "Title": "Deploy HDInsight cluster + Confluent Schema Registry node",
-      "Description": "This template allows you to create an HDInsight cluster running Linux with a schema registry edge node. For more information, see https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an HDInsight cluster running Linux with a schema registry edge node. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node)",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-kafka-with-edge-schema-registry",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9577,7 +9701,7 @@
     },
     {
       "Title": "Deploy Kafka on HDInsight in a virtual network",
-      "Description": "This template allows you to create an Azure Virtual Network and a Kafka on HDInsight cluster in the virtual network. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey/",
+      "Description": "This template allows you to create an Azure Virtual Network and a Kafka on HDInsight cluster in the virtual network. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-kafka",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9587,7 +9711,7 @@
     },
     {
       "Title": "Deploy an edge node to an existing HDInsight cluster",
-      "Description": "This template allows you to create an empty edge node and add it to an existing HDInsight cluster. For more information, see https://docs.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an empty edge node and add it to an existing HDInsight cluster. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-add-edge-node",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters/applications"
@@ -9596,7 +9720,7 @@
     },
     {
       "Title": "Deploy HDInsight cluster with Storage and SSH password",
-      "Description": "This template allows you to create a Linux-based Hadoop cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey/",
+      "Description": "This template allows you to create a Linux-based Hadoop cluster in HDInsight and the dependent Azure Storage account. The SSH authentication method for the cluster is username and password. For a template using SSH public key authentication, see [Deploy HDInsight on Linux](https://learn.microsoft.com/samples/azure/azure-quickstart-templates/hdinsight-linux-ssh-publickey).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-ssh-password",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9611,7 +9735,7 @@
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy HDInsight on Linux (w/ Azure Storage, SSH key)",
@@ -9621,11 +9745,11 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a HDInsight cluster with an edge node",
-      "Description": "This template allows you to create an HDInsight cluster running Linux with an empty edge node. For more information, see https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-apps-use-edge-node",
+      "Description": "This template allows you to create an HDInsight cluster running Linux with an empty edge node. For more information, see [Use empty edge nodes in HDInsight](https://learn.microsoft.com/azure/hdinsight/hdinsight-apps-use-edge-node).",
       "Path": "quickstarts/microsoft.hdinsight/hdinsight-linux-with-edge-node",
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters",
@@ -9641,7 +9765,7 @@
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy HDInsight cluster with existing linked storage",
@@ -9671,7 +9795,7 @@
       "ResourceTypes": [
         "Microsoft.HDInsight/clusters"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an R-server HDInsight cluster",
@@ -9681,7 +9805,7 @@
         "Microsoft.HDInsight/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a secure VNet and a HDInsight cluster within the VNet",
@@ -9693,7 +9817,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Spark cluster in a VNet",
@@ -9704,7 +9828,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a Spark cluster in Azure HDInsight",
@@ -9751,7 +9875,7 @@
       "ResourceTypes": [
         "Microsoft.Insights/dataCollectionRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy Application Insight and create alert in it",
@@ -9807,7 +9931,7 @@
       "ResourceTypes": [
         "Microsoft.Insights/metricAlerts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Metric alert rule with a static threshold",
@@ -9816,7 +9940,7 @@
       "ResourceTypes": [
         "Microsoft.Insights/metricAlerts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Metric alert rule for an availability test",
@@ -9826,7 +9950,7 @@
         "Microsoft.Insights/metricAlerts",
         "Microsoft.Insights/webtests"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Key Vault and a certificate",
@@ -9908,7 +10032,7 @@
       "Description": "This template creates a SQL Server and uses an admin password from Key Vault.  The reference parameter for the Key Vault secret is created at deployment time using a nested template.  This allows the user to simply pass parameter values to the template rather than create a reference parameter in the parameter file.",
       "Path": "quickstarts/microsoft.keyvault/key-vault-use-dynamic-id",
       "ResourceTypes": [],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Key Vault with logging enabled",
@@ -9929,7 +10053,7 @@
       "ResourceTypes": [
         "Microsoft.KeyVault/vaults/accessPolicies"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Key Vault Managed HSM",
@@ -10096,13 +10220,13 @@
       "Description": "This template allows you deploy a cluster into your VNet.",
       "Path": "quickstarts/microsoft.kusto/kusto-vnet",
       "ResourceTypes": [
-        "Microsoft.Kusto/Clusters",
+        "Microsoft.Kusto/clusters",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/routeTables",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure Lab Services lab plan",
@@ -10137,10 +10261,11 @@
       "Path": "quickstarts/microsoft.logic/integration-service-environment",
       "ResourceTypes": [
         "Microsoft.Logic/integrationServiceEnvironments",
-        "Microsoft.Logic/integrationServiceEnvironments/ManagedApis",
-        "Microsoft.Network/virtualNetworks"
+        "Microsoft.Logic/integrationServiceEnvironments/managedApis",
+        "Microsoft.Network/virtualNetworks",
+        "Microsoft.Network/virtualNetworks/subnets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Logic App with Function",
@@ -10150,9 +10275,10 @@
         "Microsoft.Logic/workflows",
         "Microsoft.Storage/storageAccounts",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/sourcecontrols"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Logic Apps - AS2 Send Receive",
@@ -10174,9 +10300,9 @@
       "ResourceTypes": [
         "Microsoft.Logic/integrationAccounts",
         "Microsoft.Logic/workflows",
-        "MICROSOFT.WEB/CONNECTIONS"
+        "Microsoft.Web/connections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Correlating messages over Logic Apps using Service Bus",
@@ -10191,7 +10317,7 @@
         "Microsoft.ServiceBus/namespaces/topics/subscriptions/rules",
         "Microsoft.Web/connections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Consumption logic app",
@@ -10209,9 +10335,10 @@
       "ResourceTypes": [
         "Microsoft.Logic/workflows",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Copy FTP files to Azure Blob logic app",
@@ -10231,7 +10358,7 @@
         "Microsoft.Logic/workflows",
         "Microsoft.Web/connections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Run a SQL stored procedure on a schedule via a logic app",
@@ -10241,7 +10368,7 @@
         "Microsoft.Logic/workflows",
         "Microsoft.Web/connections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Logic Apps - VETER Pipeline",
@@ -10253,7 +10380,7 @@
         "Microsoft.Logic/integrationAccounts/schemas",
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Logic Apps - XSLT with parameters",
@@ -10264,7 +10391,7 @@
         "Microsoft.Logic/integrationAccounts/maps",
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Run timer jobs that execute on a schedule using Logic Apps",
@@ -10273,7 +10400,7 @@
       "ResourceTypes": [
         "Microsoft.Logic/workflows"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure AI Foundry basic setup",
@@ -10396,7 +10523,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Machine Learning Service Aks Compute",
@@ -10405,7 +10532,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Machine Learning Service DSVM Compute",
@@ -10414,7 +10541,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Machine Learning Service HDInsight cluster",
@@ -10423,7 +10550,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Machine Learning aks compute",
@@ -10432,7 +10559,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Machine Learning compute cluster",
@@ -10441,7 +10568,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/computes"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Machine Learning compute instance",
@@ -10469,7 +10596,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datasets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create File Dataset in AML workspace from Web URL",
@@ -10478,7 +10605,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datasets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Tabular Dataset from Relative Path in Datastore",
@@ -10487,7 +10614,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datasets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Tabular Dataset from SQL/PostgreSQL/MySQL Datastore",
@@ -10496,7 +10623,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datasets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Tabular Dataset in AML workspace from Web URL",
@@ -10505,7 +10632,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datasets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create AML workspace with multiple Datasets & Datastores",
@@ -10517,9 +10644,10 @@
         "Microsoft.MachineLearningServices/workspaces",
         "Microsoft.MachineLearningServices/workspaces/datasets",
         "Microsoft.MachineLearningServices/workspaces/datastores",
-        "Microsoft.Storage/storageAccounts"
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/blobServices/containers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure ADLS Gen2 Datastore",
@@ -10528,7 +10656,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure ADLS Datastore",
@@ -10537,7 +10665,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Blob Storage Datastore",
@@ -10546,7 +10674,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Databricks File System Datastore",
@@ -10555,7 +10683,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a File Share Datastore",
@@ -10564,7 +10692,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure MySQL Datastore",
@@ -10573,7 +10701,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure PostgreSQL Datastore",
@@ -10582,7 +10710,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure SQL Datastore",
@@ -10591,7 +10719,7 @@
       "ResourceTypes": [
         "Microsoft.MachineLearningServices/workspaces/datastores"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Data Version from File URI",
@@ -10706,7 +10834,7 @@
         "Microsoft.MachineLearningServices/workspaces/computes",
         "Microsoft.MachineLearningServices/workspaces/linkedServices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure AI Studio Network Restricted",
@@ -10793,7 +10921,7 @@
       "ResourceTypes": [
         "Microsoft.Portal/dashboards"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Machine Learning service workspace (legacy)",
@@ -10881,15 +11009,15 @@
       "Description": "This template creates an Azure Migrate project that will be used for discovering, assessing and migrating servers, apps, data",
       "Path": "quickstarts/microsoft.migrate/migrate-project-create",
       "ResourceTypes": [
-        "Microsoft.Migrate/MigrateProjects",
+        "Microsoft.Migrate/migrateProjects",
         "Microsoft.Migrate/MigrateProjects/Solutions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy private Key Vault for Azure Enclave workload",
       "Description": "This sample deploys a private Azure Key Vault at subscription scope with private endpoint networking and optional Azure Enclave workload association.",
-      "Path": "quickstarts/microsoft.mission/azure-enclave-keyvault",
+      "Path": "quickstarts/microsoft.mission/enclave-keyvault",
       "ResourceTypes": [
         "Microsoft.Insights/diagnosticSettings",
         "Microsoft.KeyVault/vaults",
@@ -10899,8 +11027,33 @@
         "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
         "Microsoft.Network/privateEndpoints",
         "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+        "Microsoft.OperationalInsights/workspaces",
+        "Microsoft.OperationalInsights/workspaces/linkedStorageAccounts",
         "Microsoft.Resources/resourceGroups",
         "Microsoft.Resources/tags"
+      ],
+      "HasBicep": true
+    },
+    {
+      "Title": "Deploy private Storage account for Azure Enclave workload",
+      "Description": "This sample deploys a private Azure Storage account at subscription scope with private endpoints, CMK encryption, and optional Azure Enclave workload association.",
+      "Path": "quickstarts/microsoft.mission/enclave-storage-account",
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.Insights/diagnosticSettings",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/keys",
+        "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.Mission/virtualEnclaves/workloads",
+        "Microsoft.Network/privateDnsZones",
+        "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+        "Microsoft.Network/privateEndpoints",
+        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+        "Microsoft.Resources/resourceGroups",
+        "Microsoft.Resources/tags",
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/blobServices",
+        "Microsoft.Storage/storageAccounts/blobServices/containers"
       ],
       "HasBicep": true
     },
@@ -10996,7 +11149,7 @@
         "Microsoft.NetApp/netAppAccounts/capacityPools/volumes",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "ORACLE Azure NetApp Files storage",
@@ -11035,7 +11188,7 @@
         "Microsoft.NetApp/netAppAccounts/capacityPools/volumes",
         "Microsoft.Network/virtualNetworks/subnets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Managed Azure Active Directory Domain Services",
@@ -11103,7 +11256,7 @@
         "Microsoft.Network/applicationGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an IPv6 Application Gateway",
@@ -11132,7 +11285,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Application Gateway for Multi Hosting",
@@ -11143,7 +11296,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Path Override",
@@ -11154,7 +11307,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Probe",
@@ -11165,7 +11318,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Public IP (Offload)",
@@ -11176,7 +11329,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Public IP",
@@ -11187,7 +11340,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Redirect",
@@ -11198,7 +11351,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway with Rewrite",
@@ -11209,7 +11362,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway (Custom SSL)",
@@ -11220,7 +11373,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Application Gateway (SSL Policy)",
@@ -11231,7 +11384,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Application Gateway for Url Path Based Routing",
@@ -11279,7 +11432,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Application Gateway for a Web App with IP Restriction",
@@ -11304,7 +11457,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Application Security Groups",
@@ -11442,6 +11595,7 @@
         "Microsoft.Compute/virtualMachines",
         "Microsoft.Network/azureFirewalls",
         "Microsoft.Network/firewallPolicies",
+        "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
         "Microsoft.Network/ipGroups",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
@@ -11450,7 +11604,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Firewall with FirewallPolicy and IpGroups",
@@ -11460,6 +11614,7 @@
         "Microsoft.Compute/virtualMachines",
         "Microsoft.Network/azureFirewalls",
         "Microsoft.Network/firewallPolicies",
+        "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
         "Microsoft.Network/ipGroups",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
@@ -11468,7 +11623,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Firewall with IpGroups",
@@ -11496,7 +11651,27 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
+    },
+    {
+      "Title": "Azure Firewall for Containers with AKS",
+      "Description": "This template deploys an AKS cluster, an Azure Firewall Premium with a firewall policy, and the identity and routing for Azure Firewall for Containers. Optionally, it installs the Azure Firewall Controller and a sample label-based security policy.",
+      "Path": "quickstarts/microsoft.network/azurefirewall-for-containers-aks",
+      "ResourceTypes": [
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.ContainerService/managedClusters",
+        "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials",
+        "Microsoft.Network/azureFirewalls",
+        "Microsoft.Network/firewallPolicies",
+        "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
+        "Microsoft.Network/publicIPAddresses",
+        "Microsoft.Network/routeTables",
+        "Microsoft.Network/virtualNetworks",
+        "Microsoft.Network/virtualNetworks/subnets",
+        "Microsoft.Resources/deploymentScripts"
+      ],
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Firewall sandbox with forced tunneling",
@@ -11513,7 +11688,7 @@
         "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Testing environment for Azure Firewall Premium",
@@ -11562,6 +11737,7 @@
         "Microsoft.Compute/virtualMachines",
         "Microsoft.Network/azureFirewalls",
         "Microsoft.Network/firewallPolicies",
+        "Microsoft.Network/firewallPolicies/ruleGroups",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/publicIPAddresses",
@@ -11569,7 +11745,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a sandbox setup of Azure Firewall with Zones",
@@ -11636,7 +11812,7 @@
       "ResourceTypes": [
         "Microsoft.Network/expressRouteCircuits"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Connect an ExpressRoute circuit to a VNET",
@@ -11648,7 +11824,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "ExpressRoute circuit with private peering and Azure VNet",
@@ -11674,7 +11850,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a virtual machine in an Extended Zone",
@@ -11687,7 +11863,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure Front Door in front of Azure API Management",
@@ -11695,17 +11871,24 @@
       "Path": "quickstarts/microsoft.network/front-door-api-management",
       "ResourceTypes": [
         "Microsoft.ApiManagement/service",
+        "Microsoft.ApiManagement/service/apis",
+        "Microsoft.ApiManagement/service/apis/diagnostics",
+        "Microsoft.ApiManagement/service/apis/operations",
+        "Microsoft.ApiManagement/service/apis/operations/policies",
+        "Microsoft.ApiManagement/service/apis/policies",
         "Microsoft.ApiManagement/service/loggers",
+        "Microsoft.ApiManagement/service/products",
+        "Microsoft.ApiManagement/service/products/apis",
         "Microsoft.ApiManagement/service/providers/diagnosticsettings",
         "Microsoft.Insights/components",
-        "Microsoft.Network/frontdoors",
+        "Microsoft.Network/frontDoors",
         "Microsoft.Network/frontdoors/providers/diagnosticsettings",
         "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/virtualNetworks",
         "Microsoft.OperationalInsights/workspaces"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a basic Front Door",
@@ -11723,7 +11906,7 @@
       "ResourceTypes": [
         "Microsoft.Network/frontDoors"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Front Door with multiple backends and backend pools",
@@ -11732,7 +11915,7 @@
       "ResourceTypes": [
         "Microsoft.Network/frontDoors"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Front Door with HTTP to HTTPS redirection",
@@ -11770,7 +11953,7 @@
       "ResourceTypes": [
         "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Control Health Probes for your backends on Front Door",
@@ -11797,7 +11980,7 @@
       "ResourceTypes": [
         "Microsoft.Network/frontDoors"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Configure WAF rate liming rule for Azure Front Door endpoint",
@@ -11806,7 +11989,7 @@
       "ResourceTypes": [
         "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Configure Session Affinity for your Front Door host names",
@@ -11815,7 +11998,7 @@
       "ResourceTypes": [
         "Microsoft.Network/frontDoors"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Configure WAF client IP restriction for Azure Front Door",
@@ -11824,7 +12007,7 @@
       "ResourceTypes": [
         "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Configure WAF rules with http parameters for Front Door",
@@ -11833,7 +12016,7 @@
       "ResourceTypes": [
         "Microsoft.Network/FrontDoorWebApplicationFirewallPolicies"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Firewall with multiple IP public addresses",
@@ -11924,7 +12107,7 @@
     },
     {
       "Title": "Standard Load Balancer with Backend Pool by IP Addresses",
-      "Description": "This template is used to demonstrate how ARM Templates can be used to configure the Backend Pool of a Load Balancer by IP Address as outlined in the [Backend Pool management](https://docs.microsoft.com/azure/load-balancer/backend-pool-management) document.",
+      "Description": "This template is used to demonstrate how ARM Templates can be used to configure the Backend Pool of a Load Balancer by IP Address as outlined in the [Backend Pool management](https://learn.microsoft.com/azure/load-balancer/backend-pool-management) document.",
       "Path": "quickstarts/microsoft.network/load-balancer-ip-configured-backend-pool",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
@@ -11938,7 +12121,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Network/virtualNetworks/subnets"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a load-balancer with a Public IPv6 address",
@@ -11953,7 +12136,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a standard load-balancer",
@@ -11983,7 +12166,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Load Balancer with Inbound NAT Rule",
@@ -11995,7 +12178,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Virtual Network NAT with VM",
@@ -12087,7 +12270,7 @@
         "Microsoft.Network/publicIPAddresses",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Apply a NSG to an existing subnet",
@@ -12117,7 +12300,7 @@
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "NSG Flow Logs with traffic analytics",
@@ -12157,7 +12340,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure private DNS domain hosting example",
@@ -12206,7 +12389,7 @@
         "Microsoft.Network/loadBalancers",
         "Microsoft.Network/publicIPAddresses"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Route Server in BGP peering with Quagga",
@@ -12223,7 +12406,7 @@
         "Microsoft.Network/virtualHubs/ipConfigurations",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Route Server in a New Subnet",
@@ -12257,7 +12440,7 @@
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Site-to-Site VPN Connection",
@@ -12270,7 +12453,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Site-to-Site VPN with active-active VPN Gateways with BGP",
@@ -12302,7 +12485,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Add a subnet to an existing VNET",
@@ -12320,7 +12503,7 @@
       "ResourceTypes": [
         "Microsoft.Network/TrafficManagerProfiles/ExternalEndpoints"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Traffic Manager external endpoint example",
@@ -12332,13 +12515,24 @@
       "HasBicep": true
     },
     {
+      "Title": "Traffic Manager linked record",
+      "Description": "This template creates an Azure DNS zone, a strictly typed Azure Traffic Manager profile with two priority-routed external endpoints, and an Azure DNS A record linked directly to the Traffic Manager profile.",
+      "Path": "quickstarts/microsoft.network/traffic-manager-linked-record",
+      "ResourceTypes": [
+        "Microsoft.Network/dnsZones",
+        "Microsoft.Network/dnsZones/A",
+        "Microsoft.Network/trafficmanagerprofiles"
+      ],
+      "HasBicep": true
+    },
+    {
       "Title": "Azure Traffic Manager multi-value routing",
       "Description": "This template shows how to create an Azure Traffic Manager profile using nested endpoints with min-child and multi-value routing.",
       "Path": "quickstarts/microsoft.network/traffic-manager-minchild",
       "ResourceTypes": [
-        "Microsoft.Network/trafficManagerProfiles"
+        "Microsoft.Network/trafficmanagerprofiles"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Traffic Manager VM example with Availability Zones",
@@ -12392,14 +12586,14 @@
         "Microsoft.Network/routeTables",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "vWAN P2S deployment with multi address pool and user groups",
       "Description": "This template deploys Azure Virtual WAN (vWAN) with a P2S configured with multiple address pool and user groups",
       "Path": "quickstarts/microsoft.network/virtual-wan-multiple-address-pool",
       "ResourceTypes": [
-        "Microsoft.Network/p2sVpnGateways",
+        "Microsoft.Network/p2svpnGateways",
         "Microsoft.Network/virtualHubs",
         "Microsoft.Network/virtualHubs/hubRouteTables",
         "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
@@ -12408,7 +12602,7 @@
         "Microsoft.Network/vpnServerConfigurations",
         "Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Virtual WAN Routing Intent and Policies",
@@ -12423,7 +12617,7 @@
       "Path": "quickstarts/microsoft.network/virtual-wan-with-all-gateways",
       "ResourceTypes": [
         "Microsoft.Network/expressRouteGateways",
-        "Microsoft.Network/p2sVpnGateways",
+        "Microsoft.Network/p2svpnGateways",
         "Microsoft.Network/virtualHubs",
         "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
         "Microsoft.Network/virtualNetworks",
@@ -12431,7 +12625,7 @@
         "Microsoft.Network/vpnGateways",
         "Microsoft.Network/vpnServerConfigurations"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure vWAN Multi-Hub Deployment with Custom Routing Tables",
@@ -12439,7 +12633,7 @@
       "Path": "quickstarts/microsoft.network/virtual-wan-with-route-tables",
       "ResourceTypes": [
         "Microsoft.Network/expressRouteGateways",
-        "Microsoft.Network/p2sVpnGateways",
+        "Microsoft.Network/p2svpnGateways",
         "Microsoft.Network/virtualHubs",
         "Microsoft.Network/virtualHubs/hubRouteTables",
         "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
@@ -12448,7 +12642,7 @@
         "Microsoft.Network/vpnGateways",
         "Microsoft.Network/vpnServerConfigurations"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates Virtual WAN resources",
@@ -12475,7 +12669,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Virtual Network with diagnostic logs",
@@ -12530,7 +12724,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create three vNets to demonstrate transitive BGP connections",
@@ -12542,7 +12736,7 @@
         "Microsoft.Network/virtualNetworkGateways",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Virtual Network with two Subnets",
@@ -12560,7 +12754,7 @@
       "ResourceTypes": [
         "Microsoft.Network/connections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure Notification Hub",
@@ -12598,7 +12792,7 @@
       "ResourceTypes": [
         "Microsoft.Portal/dashboards"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a PowerBI Workspace Collection using a template",
@@ -12607,7 +12801,7 @@
       "ResourceTypes": [
         "Microsoft.PowerBI/workspaceCollections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Power BI Embedded capacity",
@@ -12616,7 +12810,7 @@
       "ResourceTypes": [
         "Microsoft.PowerBIDedicated/capacities"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Backup existing IaasVM using Recovery Services",
@@ -12792,54 +12986,64 @@
       "Description": "This template enables you to deploy an Azure Relay namespace with standard SKU, a WCF Relay and a HybridConnection.",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-all-resources",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces",
+        "Microsoft.Relay/namespaces/hybridConnections",
+        "Microsoft.Relay/namespaces/wcfRelays"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Relay namespace with SAS Policies",
       "Description": "This template enables you to deploy an Azure Relay namespace with standard SKU, a HybridConnection entity and authorization rules for both the namespace and HybridConnection.",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-authrule-namespace-and-hybridconnection",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces",
+        "Microsoft.Relay/namespaces/authorizationRules",
+        "Microsoft.Relay/namespaces/hybridConnections",
+        "Microsoft.Relay/namespaces/hybridConnections/authorizationRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Relay namespace with SAS Policies and WCF",
       "Description": "This template enables you to deploy an Azure Relay namespace with standard SKU, a WcfRealy entity and authorization rules for both the namespace and WcfRealy.",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-authrule-namespace-and-wcfrelay",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces",
+        "Microsoft.Relay/namespaces/authorizationRules",
+        "Microsoft.Relay/namespaces/wcfRelays",
+        "Microsoft.Relay/namespaces/wcfRelays/authorizationRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Relay namespace and HybridConnection",
       "Description": "This template enables you to deploy an Azure Relay namespace with standard SKU and a HybridConnection.",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-hybridconnection",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces",
+        "Microsoft.Relay/namespaces/hybridConnections"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Relay namespace",
       "Description": "This template enables you to deploy an Azure Relay namespace with a Standard SKU.",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-namespace",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Azure Relay namespace with a WCF Relay",
       "Description": "This template enables you to deploy an Azure Relay namespace with standard SKU and a WCF Relay",
       "Path": "quickstarts/microsoft.relay/azure-relay-create-wcfrelay",
       "ResourceTypes": [
-        "Microsoft.Relay/Namespaces"
+        "Microsoft.Relay/namespaces",
+        "Microsoft.Relay/namespaces/wcfRelays"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Build container images with ACR Tasks",
@@ -12918,7 +13122,7 @@
       "Description": "This sample creates and deploys a templateSpec resource within the same template.  This is not a typical pattern just meant to show how the templateSpec and the deployment resources are meant to work together.",
       "Path": "quickstarts/microsoft.resources/templatespec-create",
       "ResourceTypes": [],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create TemplateSpecs from Template Gallery Templates",
@@ -12939,7 +13143,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Search/searchServices"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Cognitive Search service",
@@ -12975,7 +13179,7 @@
       "ResourceTypes": [
         "Microsoft.Security/automations"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create A Security Automation for any Recommendation",
@@ -12984,7 +13188,7 @@
       "ResourceTypes": [
         "Microsoft.Security/automations"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create A Security Automation for a Recommendation",
@@ -12993,7 +13197,7 @@
       "ResourceTypes": [
         "Microsoft.Security/automations"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates a new Microsoft Sentinel Automation Rule",
@@ -13002,7 +13206,7 @@
       "ResourceTypes": [
         "Microsoft.SecurityInsights/automationRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Creates a new Microsoft Sentinel Scheduled Analytics Rule",
@@ -13011,7 +13215,7 @@
       "ResourceTypes": [
         "Microsoft.SecurityInsights/alertRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace and queue authorization rule",
@@ -13019,18 +13223,21 @@
       "Path": "quickstarts/microsoft.servicebus/servicebus-create-authrule-namespace-and-queue",
       "ResourceTypes": [
         "Microsoft.ServiceBus/namespaces",
-        "Microsoft.ServiceBus/namespaces/authorizationRules"
+        "Microsoft.ServiceBus/namespaces/AuthorizationRules",
+        "Microsoft.ServiceBus/namespaces/queues",
+        "Microsoft.ServiceBus/namespaces/queues/authorizationRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus Geo-recovery",
       "Description": "This template allows you to configure Service Bus Geo-disaster recovery alias on premium SKU Namespaces.",
       "Path": "quickstarts/microsoft.servicebus/servicebus-create-namespace-geo-recoveryconfiguration",
       "ResourceTypes": [
-        "Microsoft.ServiceBus/Namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace",
@@ -13039,7 +13246,7 @@
       "ResourceTypes": [
         "Microsoft.ServiceBus/namespaces"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace and queue",
@@ -13056,18 +13263,23 @@
       "Description": "This template enables you to deploy a Service Bus Standard namespace, a topic, and a subscription.",
       "Path": "quickstarts/microsoft.servicebus/servicebus-create-topic-and-subscription",
       "ResourceTypes": [
-        "Microsoft.ServiceBus/namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/topics",
+        "Microsoft.ServiceBus/namespaces/topics/subscriptions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace, topic, subscription and Rule",
       "Description": "This template enables you to deploy a Service Bus Standard namespace, a topic, a subscription and a rule.",
       "Path": "quickstarts/microsoft.servicebus/servicebus-create-topic-subscription-rule",
       "ResourceTypes": [
-        "Microsoft.ServiceBus/namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/topics",
+        "Microsoft.ServiceBus/namespaces/topics/subscriptions",
+        "Microsoft.ServiceBus/namespaces/topics/subscriptions/rules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace IP Filter rule",
@@ -13075,9 +13287,9 @@
       "Path": "quickstarts/microsoft.servicebus/servicebus-namespace-ipfilter",
       "ResourceTypes": [
         "Microsoft.ServiceBus/namespaces",
-        "Microsoft.ServiceBus/namespaces/IPFilterRules"
+        "Microsoft.ServiceBus/namespaces/ipfilterrules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus namespace Virtual Network rule",
@@ -13096,9 +13308,9 @@
       "Path": "quickstarts/microsoft.servicebus/servicebus-pn-ar",
       "ResourceTypes": [
         "Microsoft.ServiceBus/namespaces",
-        "Microsoft.ServiceBus/namespaces/authorizationRules"
+        "Microsoft.ServiceBus/namespaces/AuthorizationRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Connect to a Service Bus namespace via private endpoint",
@@ -13126,18 +13338,22 @@
       "Description": "This template creates a Service Bus Namespace and Topic with a Subscription using a SQL Filter expression to recieve only the messages that match the defined SQL Filter Expression.",
       "Path": "quickstarts/microsoft.servicebus/servicebus-topic-subscription-sqlfilter",
       "ResourceTypes": [
-        "Microsoft.ServiceBus/namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/topics",
+        "Microsoft.ServiceBus/namespaces/topics/subscriptions",
+        "Microsoft.ServiceBus/namespaces/topics/subscriptions/rules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Service Bus Namespace and Topic",
       "Description": "This template creates a Service Bus Namespace and Topic.",
       "Path": "quickstarts/microsoft.servicebus/servicebus-topic",
       "ResourceTypes": [
-        "Microsoft.ServiceBus/namespaces"
+        "Microsoft.ServiceBus/namespaces",
+        "Microsoft.ServiceBus/namespaces/topics"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a 5 Node Ubuntu Service Fabric Cluster",
@@ -13151,7 +13367,7 @@
         "Microsoft.ServiceFabric/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy a 5 Node Secure Cluster",
@@ -13180,7 +13396,7 @@
         "Microsoft.ServiceFabric/clusters",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an Azure SignalR service",
@@ -13199,7 +13415,7 @@
         "Microsoft.Solutions/applicationDefinitions",
         "Microsoft.Solutions/applications"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a managed application with metrics and alerts",
@@ -13209,7 +13425,7 @@
         "Microsoft.Solutions/applicationDefinitions",
         "Microsoft.Solutions/applications"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a managed application with a customized view",
@@ -13219,7 +13435,7 @@
         "Microsoft.Solutions/applicationDefinitions",
         "Microsoft.Solutions/applications"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Private Endpoint example",
@@ -13246,9 +13462,12 @@
       "Path": "quickstarts/microsoft.sql/sql-auditing-server-policy-to-blob-storage",
       "ResourceTypes": [
         "Microsoft.Sql/servers",
-        "Microsoft.Storage/storageAccounts"
+        "Microsoft.Sql/servers/auditingSettings",
+        "Microsoft.Sql/servers/devOpsAuditingSettings",
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/providers/roleAssignments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure SQL Server with Auditing written to Event Hub",
@@ -13256,9 +13475,14 @@
       "Path": "quickstarts/microsoft.sql/sql-auditing-server-policy-to-eventhub",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
-        "Microsoft.Sql/servers"
+        "Microsoft.EventHub/namespaces/eventhubs",
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/auditingSettings",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/databases/providers/diagnosticSettings",
+        "Microsoft.Sql/servers/devOpsAuditingSettings"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure SQL Server with Auditing written to Log Analytics",
@@ -13288,13 +13512,27 @@
       "HasBicep": true
     },
     {
+      "Title": "Create an Azure SQL Database with the free tier",
+      "Description": "Deploys an Azure SQL logical server with Microsoft Entra-only authentication, a firewall rule for one client IPv4 address, and a General Purpose serverless database using the free tier. The database pauses when its monthly free allowance is exhausted instead of enabling paid overages.",
+      "Path": "quickstarts/microsoft.sql/sql-database-free-tier",
+      "ResourceTypes": [
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/firewallRules"
+      ],
+      "HasBicep": true
+    },
+    {
       "Title": "Provision a SQL Database with TDE",
       "Description": "This template provisions a SQL Server with firewall opened for Azure traffic and a SQL database with Transparent Data Encryption (TDE).",
       "Path": "quickstarts/microsoft.sql/sql-database-transparent-encryption-create",
       "ResourceTypes": [
-        "Microsoft.Sql/servers"
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/databases/transparentDataEncryption",
+        "Microsoft.Sql/servers/firewallRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a SQL Server and Database",
@@ -13314,9 +13552,9 @@
         "Microsoft.Sql/servers",
         "Microsoft.Sql/servers/databases",
         "Microsoft.Sql/servers/elasticPools",
-        "Microsoft.Sql/servers/firewallrules"
+        "Microsoft.Sql/servers/firewallRules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL server with Azure AD-only authentication",
@@ -13325,7 +13563,7 @@
       "ResourceTypes": [
         "Microsoft.Sql/servers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL logical server",
@@ -13349,16 +13587,18 @@
         "Microsoft.Network/routeTables",
         "Microsoft.Network/virtualNetworks"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create Azure SQL Servers and Database with Failover Group",
       "Description": "Creates two Azure SQL servers, a database, and a failover group.",
       "Path": "quickstarts/microsoft.sql/sql-with-failover-group",
       "ResourceTypes": [
-        "Microsoft.Sql/servers"
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/failoverGroups"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create SQL MI with configured sending of logs and metrics",
@@ -13366,7 +13606,8 @@
       "Path": "quickstarts/microsoft.sql/sqlmi-new-vnet-w-diagnostic-settings",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
-        "Microsoft.Insights/diagnosticSettings",
+        "Microsoft.EventHub/namespaces/eventhubs",
+        "microsoft.insights/diagnosticSettings",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/routeTables",
         "Microsoft.Network/virtualNetworks",
@@ -13374,7 +13615,7 @@
         "Microsoft.Sql/managedInstances",
         "Microsoft.Storage/storageAccounts"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create SQL MI with jumpbox inside new virtual network",
@@ -13403,7 +13644,7 @@
         "Microsoft.Network/virtualNetworks",
         "Microsoft.Sql/managedInstances"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create SQL MI inside the new virtual network",
@@ -13433,9 +13674,9 @@
       "Description": "Deploy SQL AvailabilityGroup listener on existing Always ON setup. This creates Listener on an existing SQL Availability Group, sets up corresponding load balancer rules and probe ports on Azure Load balancer to get the listener connections working.",
       "Path": "quickstarts/microsoft.sqlvirtualmachine/sql-vm-aglistener-setup",
       "ResourceTypes": [
-        "Microsoft.SqlVirtualMachine/SqlVirtualMachineGroups/availabilityGroupListeners"
+        "Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL VM Performance Optimized Storage Settings on UltraSSD",
@@ -13446,10 +13687,10 @@
         "Microsoft.Compute/virtualMachines",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
-        "Microsoft.Network/publicIpAddresses",
-        "Microsoft.SqlVirtualMachine/SqlVirtualMachines"
+        "Microsoft.Network/publicIPAddresses",
+        "Microsoft.SqlVirtualMachine/sqlVirtualMachines"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SQL Server VM with performance optimized storage settings",
@@ -13667,12 +13908,13 @@
       "Path": "quickstarts/microsoft.timeseriesinsights/timeseriesinsights-environment-payg-with-iothub",
       "ResourceTypes": [
         "Microsoft.Devices/IotHubs",
-        "Microsoft.Devices/iotHubs/eventhubEndpoints/ConsumerGroups",
+        "Microsoft.Devices/IotHubs/eventHubEndpoints/ConsumerGroups",
         "Microsoft.Storage/storageAccounts",
         "Microsoft.TimeSeriesInsights/environments",
-        "Microsoft.TimeSeriesInsights/environments/accesspolicies"
+        "Microsoft.TimeSeriesInsights/environments/accessPolicies",
+        "Microsoft.TimeSeriesInsights/environments/eventSources"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an Environment with an Event Hub Event Source",
@@ -13680,10 +13922,14 @@
       "Path": "quickstarts/microsoft.timeseriesinsights/timeseriesinsights-environment-with-eventhub",
       "ResourceTypes": [
         "Microsoft.EventHub/namespaces",
+        "Microsoft.EventHub/namespaces/eventhubs",
+        "Microsoft.EventHub/namespaces/eventhubs/authorizationRules",
+        "Microsoft.EventHub/namespaces/eventhubs/consumergroups",
         "Microsoft.TimeSeriesInsights/environments",
-        "Microsoft.TimeSeriesInsights/environments/accessPolicies"
+        "Microsoft.TimeSeriesInsights/environments/accessPolicies",
+        "Microsoft.TimeSeriesInsights/environments/eventSources"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Function App",
@@ -13707,7 +13953,7 @@
         "Microsoft.Web/sites",
         "Microsoft.Web/sites/domainOwnershipIdentifiers"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create and assign a wildcard App Service Certificate",
@@ -13720,11 +13966,11 @@
         "Microsoft.Web/certificates",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "App Service Quickstart - Linux App",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-linux).",
       "Path": "quickstarts/microsoft.web/app-service-docs-linux",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -13735,7 +13981,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows container app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows-container).",
       "Path": "quickstarts/microsoft.web/app-service-docs-windows-container",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -13745,7 +13991,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows).",
       "Path": "quickstarts/microsoft.web/app-service-docs-windows",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -13761,7 +14007,7 @@
       "ResourceTypes": [
         "Microsoft.Web/certificates"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Deploy an app service with regional VNet integration",
@@ -13888,9 +14134,10 @@
       "ResourceTypes": [
         "Microsoft.Storage/storageAccounts",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/sourcecontrols"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Function App Hosted on Dedicated Plan",
@@ -13903,7 +14150,7 @@
         "Microsoft.Web/sites",
         "Microsoft.Web/sites/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Function App with a Deployment Slot",
@@ -13965,7 +14212,7 @@
         "Microsoft.Web/sites",
         "Microsoft.Web/sites/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Function App Hosted on Linux Consumption Plan",
@@ -13990,7 +14237,7 @@
         "Microsoft.Web/sites",
         "Microsoft.Web/sites/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Private Function App and private endpoint-secured Storage",
@@ -14055,7 +14302,7 @@
         "Microsoft.Web/sites",
         "Microsoft.Web/sites/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure Function app and an HTTP-triggered function",
@@ -14137,7 +14384,7 @@
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Azure function with transform capabilites",
@@ -14146,7 +14393,7 @@
       "ResourceTypes": [
         "Microsoft.Web/sites/functions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Provision a Mobile App with a SQL Database",
@@ -14177,7 +14424,7 @@
         "Microsoft.Web/sites/config",
         "Microsoft.Web/sites/hostNameBindings"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Application Gateway with internal API Management and Web App",
@@ -14214,7 +14461,7 @@
       "ResourceTypes": [
         "Microsoft.Web/hostingEnvironments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SSL certificate for an ILB ASE or an ILB ASE v2",
@@ -14224,7 +14471,7 @@
         "Microsoft.Web/certificates",
         "Microsoft.Web/hostingEnvironments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create App Service Environment with an ILB Address",
@@ -14233,7 +14480,7 @@
       "ResourceTypes": [
         "Microsoft.Web/hostingEnvironments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an App Service Environment v2",
@@ -14251,7 +14498,7 @@
       "ResourceTypes": [
         "Microsoft.Web/hostingEnvironments"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an AppServicePlan and App in an ASE",
@@ -14271,7 +14518,7 @@
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create an AppServicePlan and App in an ASEv3",
@@ -14294,9 +14541,11 @@
       "Path": "quickstarts/microsoft.web/web-app-blob-connection",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config",
+        "Microsoft.Web/sites/extensions"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Web App integration with Key Vault",
@@ -14306,7 +14555,7 @@
         "Microsoft.Web/certificates",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Web App with a custom domain and optional SSL binding",
@@ -14316,9 +14565,9 @@
         "Microsoft.Web/certificates",
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites",
-        "Microsoft.Web/sites/hostnameBindings"
+        "Microsoft.Web/sites/hostNameBindings"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Web App with diagnostics logging to Blob Container",
@@ -14326,10 +14575,12 @@
       "Path": "quickstarts/microsoft.web/web-app-diagnostics-logs-blob-container",
       "ResourceTypes": [
         "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/blobServices/containers",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Web App Deployment from GitHub",
@@ -14391,7 +14642,7 @@
       "ResourceTypes": [
         "Microsoft.Web/sites/publicCertificates"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a web app on Azure with Python enabled",
@@ -14401,7 +14652,7 @@
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Web App + Redis Cache + SQL DB with a template",
@@ -14410,10 +14661,13 @@
       "ResourceTypes": [
         "Microsoft.Cache/Redis",
         "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/firewallrules",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Provision a Web App with a SQL Database",
@@ -14436,13 +14690,16 @@
       "Path": "quickstarts/microsoft.web/web-app-vm-dsc",
       "ResourceTypes": [
         "Microsoft.Compute/virtualMachines",
+        "Microsoft.Compute/virtualMachines/extensions",
         "Microsoft.Network/networkInterfaces",
         "Microsoft.Network/networkSecurityGroups",
         "Microsoft.Network/publicIPAddresses",
-        "Microsoft.Network/virtualNetworks",
-        "Microsoft.Sql/servers"
+        "Microsoft.Network/virtualnetworks",
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/firewallrules"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Web App protected by Application Gateway v2",
@@ -14455,7 +14712,7 @@
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Create a Web App plus Redis Cache using a template",
@@ -14481,7 +14738,7 @@
     },
     {
       "Title": "App Service Quickstart - Windows app",
-      "Description": "This template is to be used with http://docs.microsoft.com/azure/app-service/quickstart-arm-template",
+      "Description": "This template is to be used with [Create an App Service app using an ARM template](https://learn.microsoft.com/azure/app-service/quickstart-arm-template?pivots=platform-windows).",
       "Path": "quickstarts/microsoft.web/webapp-basic-windows",
       "ResourceTypes": [
         "Microsoft.Web/serverfarms",
@@ -14500,7 +14757,7 @@
         "Microsoft.Web/sites/config",
         "Microsoft.Web/sites/slots"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Airflow Docker Web App on Linux with PostgreSQL",
@@ -14508,10 +14765,13 @@
       "Path": "quickstarts/microsoft.web/webapp-linux-airflow-postgresql",
       "ResourceTypes": [
         "Microsoft.DBforPostgreSQL/servers",
+        "Microsoft.DBforPostgreSQL/servers/databases",
+        "Microsoft.DBforPostgreSQL/servers/firewallRules",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Django app",
@@ -14553,10 +14813,12 @@
       "Path": "quickstarts/microsoft.web/webapp-linux-managed-postgresql",
       "ResourceTypes": [
         "Microsoft.DBforPostgreSQL/servers",
+        "Microsoft.DBforPostgreSQL/servers/databases",
+        "Microsoft.DBforPostgreSQL/servers/firewallRules",
         "Microsoft.Web/serverfarms",
         "Microsoft.Web/sites"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Node App Service",
@@ -14588,10 +14850,13 @@
       "Path": "quickstarts/microsoft.web/webapp-linux-sonarqube-mysql",
       "ResourceTypes": [
         "Microsoft.DBforMySQL/servers",
+        "Microsoft.DBforMySQL/servers/databases",
+        "Microsoft.DBforMySQL/servers/firewallRules",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "SonarQube on Web App with PostgreSQL and VNet integration",
@@ -14642,10 +14907,13 @@
       "Path": "quickstarts/microsoft.web/webapp-managed-postgresql",
       "ResourceTypes": [
         "Microsoft.DBforPostgreSQL/servers",
+        "Microsoft.DBforPostgreSQL/servers/databases",
+        "Microsoft.DBforPostgreSQL/servers/firewallRules",
         "Microsoft.Web/serverfarms",
-        "Microsoft.Web/sites"
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config"
       ],
-      "HasBicep": false
+      "HasBicep": true
     },
     {
       "Title": "Highly Available Multi-region Web App",
@@ -15503,6 +15771,13 @@
     },
     {
       "Type": "Bicep",
+      "Title": "Health Models",
+      "Description": "This module deploys an Azure Monitor Health Model.",
+      "ResourceType": "Microsoft.CloudHealth/healthmodels",
+      "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/cloud-health/healthmodel"
+    },
+    {
+      "Type": "Bicep",
       "Title": "Azure Artifact Signing",
       "Description": "AVM Resource Module for Azure Artifact Signing",
       "ResourceType": "Microsoft.CodeSigning/codeSigningAccounts",
@@ -15792,7 +16067,7 @@
       "Type": "Bicep",
       "Title": "Data Protection Backup Vault - Backup Instance",
       "Description": "AVM Child Module for Data Protection Backup Vault - Backup Instance",
-      "ResourceType": "Microsoft.Authorization/roleAssignments",
+      "ResourceType": "Microsoft.DataProtection/backupVaults/backupInstances",
       "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/data-protection/backup-vault/backup-instance"
     },
     {
@@ -15829,6 +16104,13 @@
       "Description": "AVM Child Module for DB for MySQL Flexible Server - Administrator",
       "ResourceType": "Microsoft.DBforMySQL/flexibleServers/administrators",
       "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/db-for-my-sql/flexible-server/administrator"
+    },
+    {
+      "Type": "Bicep",
+      "Title": "DB for MySQL Flexible Server - Advanced Threat Protection",
+      "Description": "AVM Child Module for DB for MySQL Flexible Server - Advanced Threat Protection",
+      "ResourceType": "Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings",
+      "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/db-for-my-sql/flexible-server/advanced-threat-protection-setting"
     },
     {
       "Type": "Bicep",
@@ -17876,6 +18158,13 @@
     },
     {
       "Type": "Bicep",
+      "Title": "Sql Virtual Machine",
+      "Description": "AVM Resource Module for SQL Virtual Machine",
+      "ResourceType": "Microsoft.SqlVirtualMachine/sqlVirtualMachines",
+      "RepoUrl": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/res/sql-virtual-machine/sql-virtual-machine"
+    },
+    {
+      "Type": "Bicep",
       "Title": "SQL Instance Pool",
       "Description": "AVM Resource Module for SQL Instance Pool",
       "ResourceType": "Microsoft.Sql/instancePools",
@@ -18317,6 +18606,13 @@
     },
     {
       "Type": "Terraform",
+      "Title": "Azure SRE Agent",
+      "Description": "AVM resource module for Azure SRE Agent.",
+      "ResourceType": "Microsoft.App/agents",
+      "RepoUrl": "https://github.com/Azure/terraform-azure-avm-res-app-agent"
+    },
+    {
+      "Type": "Terraform",
       "Title": "Container App",
       "Description": "AVM Resource Module for Container App",
       "ResourceType": "Microsoft.App/containerApps",
@@ -18481,7 +18777,7 @@
       "Title": "Proximity Placement Group",
       "Description": "AVM Resource Module for Proximity Placement Group",
       "ResourceType": "Microsoft.Compute/proximityPlacementGroups",
-      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-compute-proximityplacementgroup"
+      "RepoUrl": "https://github.com/Azure/avm/tree/main/tf/res/compute/proximity-placement-group"
     },
     {
       "Type": "Terraform",
@@ -18524,6 +18820,13 @@
       "Description": "AVM Resource Module for AKS Managed Cluster",
       "ResourceType": "Microsoft.ContainerService/managedClusters",
       "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-containerservice-managedcluster"
+    },
+    {
+      "Type": "Terraform",
+      "Title": "Azure Managed Grafana",
+      "Description": "AVM Resource Module for Azure Managed Grafana",
+      "ResourceType": "Microsoft.Dashboard/grafana",
+      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-dashboard-grafana"
     },
     {
       "Type": "Terraform",
@@ -18719,7 +19022,7 @@
       "Title": "Data Collection Endpoint",
       "Description": "AVM Resource Module for Data Collection Endpoint",
       "ResourceType": "Microsoft.Insights/dataCollectionEndpoints",
-      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-insights-datacollectionendpoint"
+      "RepoUrl": "https://github.com/Azure/avm/tree/main/tf/res/insights/data-collection-endpoint"
     },
     {
       "Type": "Terraform",
@@ -18727,6 +19030,13 @@
       "Description": "AVM Resource Module for Data Collection Rule",
       "ResourceType": "Microsoft.Insights/dataCollectionRules",
       "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-insights-datacollectionrule"
+    },
+    {
+      "Type": "Terraform",
+      "Title": "Metric Alert",
+      "Description": "AVM Resource Module for Metric Alert",
+      "ResourceType": "Microsoft.Insights/metricAlerts",
+      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-insights-metricalert"
     },
     {
       "Type": "Terraform",
@@ -18964,7 +19274,7 @@
       "Title": "Public IP Prefix",
       "Description": "AVM Resource Module for Public IP Prefix",
       "ResourceType": "Microsoft.Network/publicIPPrefixes",
-      "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-network-publicipprefix"
+      "RepoUrl": "https://github.com/Azure/avm/tree/main/tf/res/network/public-ip-prefix"
     },
     {
       "Type": "Terraform",
@@ -19014,6 +19324,13 @@
       "Description": "AVM Resource Module for Azure Portal Dashboard",
       "ResourceType": "Microsoft.Portal/dashboards",
       "RepoUrl": "https://github.com/Azure/terraform-azurerm-avm-res-portal-dashboard"
+    },
+    {
+      "Type": "Terraform",
+      "Title": "Purview Account",
+      "Description": "AVM Terraform resource module for Purview Account.",
+      "ResourceType": "Microsoft.Purview/accounts",
+      "RepoUrl": "https://github.com/Azure/terraform-azure-avm-res-purview-account"
     },
     {
       "Type": "Terraform",
