@@ -34,6 +34,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 
 A basic example of deploying custom Role Definition.
 
+> [!NOTE]
+> This sample uses API version `2018-01-01-preview`, but this page documents API version `2022-04-01`. Some properties might differ between versions.
+
 ```bicep
 targetScope = 'subscription'
 
@@ -111,30 +114,30 @@ resource symbolicname 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
 ## Property Values
 ### Microsoft.Authorization/roleDefinitions
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The resource name | string (required) |
-| properties | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties) |
-| scope | Use when creating a resource at a scope that is different than the deployment scope. | Set this property to the symbolic name of a resource to apply the [extension resource](/azure/azure-resource-manager/bicep/scope-extension-resources). |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The resource name | `string` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties) |
+| scope | No | Use when creating a resource at a scope that is different than the deployment scope. | Set this property to the symbolic name of a resource to apply the [extension resource](/azure/azure-resource-manager/bicep/scope-extension-resources). |
 
 ### Permission
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| actions | Allowed actions. | string[] |
-| dataActions | Allowed Data actions. | string[] |
-| notActions | Denied actions. | string[] |
-| notDataActions | Denied Data actions. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| assignableScopes | Role definition assignable scopes. | string[] |
-| description | The role definition description. | string |
-| permissions | Role definition permissions. | [Permission](#permission)[] |
-| roleName | The role name. | string |
-| type | The role type. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end
@@ -192,31 +195,31 @@ To create a Microsoft.Authorization/roleDefinitions resource, add the following 
 ## Property Values
 ### Microsoft.Authorization/roleDefinitions
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| apiVersion | The api version | '2022-04-01' |
-| name | The resource name | string (required) |
-| properties | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties-1) |
-| type | The resource type | 'Microsoft.Authorization/roleDefinitions' |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| apiVersion | Yes | The api version | `'2022-04-01'` |
+| name | Yes | The resource name | `string` |
+| type | Yes | The resource type | `'Microsoft.Authorization/roleDefinitions'` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties-1) |
 
 ### Permission
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| actions | Allowed actions. | string[] |
-| dataActions | Allowed Data actions. | string[] |
-| notActions | Denied actions. | string[] |
-| notDataActions | Denied Data actions. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| assignableScopes | Role definition assignable scopes. | string[] |
-| description | The role definition description. | string |
-| permissions | Role definition permissions. | [Permission](#permission-1)[] |
-| roleName | The role name. | string |
-| type | The role type. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission-1) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end
@@ -234,6 +237,9 @@ For a list of changed properties in each API version, see [change log](~/microso
 ### Terraform Samples
 
 A basic example of deploying custom Role Definition.
+
+> [!NOTE]
+> This sample uses API version `2018-01-01-preview`, but this page documents API version `2022-04-01`. Some properties might differ between versions.
 
 ```terraform
 terraform {
@@ -347,31 +353,31 @@ resource "azapi_resource" "symbolicname" {
 ## Property Values
 ### Microsoft.Authorization/roleDefinitions
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| name | The resource name | string (required) |
-| parent_id | The ID of the resource to apply this extension resource to. | string (required) |
-| properties | Role definition properties. | [RoleDefinitionProperties](#roledefinitionproperties-2) |
-| type | The resource type | "Microsoft.Authorization/roleDefinitions@2022-04-01" |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| name | Yes | The resource name | `string` |
+| parent_id | Yes | The ID of the resource to apply this extension resource to. | `string` |
+| type | Yes | The resource type | `"Microsoft.Authorization/roleDefinitions@2022-04-01"` |
+| properties | No | Role definition properties. | [`RoleDefinitionProperties`](#roledefinitionproperties-2) |
 
 ### Permission
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| actions | Allowed actions. | string[] |
-| dataActions | Allowed Data actions. | string[] |
-| notActions | Denied actions. | string[] |
-| notDataActions | Denied Data actions. | string[] |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| actions | No | Allowed actions. | `string[]` |
+| dataActions | No | Allowed Data actions. | `string[]` |
+| notActions | No | Denied actions. | `string[]` |
+| notDataActions | No | Denied Data actions. | `string[]` |
 
 ### RoleDefinitionProperties
 
-| Name | Description | Value |
-| ---- | ----------- | ------------ |
-| assignableScopes | Role definition assignable scopes. | string[] |
-| description | The role definition description. | string |
-| permissions | Role definition permissions. | [Permission](#permission-2)[] |
-| roleName | The role name. | string |
-| type | The role type. | string |
+| Name | Required | Description | Value |
+| ---- | -------- | ----------- | ----- |
+| assignableScopes | No | Role definition assignable scopes. | `string[]` |
+| description | No | The role definition description. | `string` |
+| permissions | No | Role definition permissions. | [`Permission[]`](#permission-2) |
+| roleName | No | The role name. | `string` |
+| type | No | The role type. | `string` |
 
 
 ::: zone-end

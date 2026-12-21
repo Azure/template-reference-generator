@@ -4,14 +4,14 @@
     {
       "ResourceType": "Microsoft.GuestConfiguration/guestConfigurationAssignments",
       "Path": "samples/guestconfigurationassignments/main.tf",
-      "Description": "A basic example of deploying Applies a Guest Configuration Policy to a Virtual Machine."
+      "Description": "A basic example of applying a Guest Configuration Policy to a Virtual Machine."
     }
   ],
   "BicepSamples": [
     {
       "ResourceType": "Microsoft.GuestConfiguration/guestConfigurationAssignments",
       "Path": "samples/guestconfigurationassignments/main.bicep",
-      "Description": "A basic example of deploying Applies a Guest Configuration Policy to a Virtual Machine."
+      "Description": "A basic example of applying a Guest Configuration Policy to a Virtual Machine."
     }
   ]
 }
